@@ -31,6 +31,7 @@ for (const d of race.drivers) {
   for (let lap = 2; lap < d.laps - 2; lap++) {
     const a = pos(d.code, lap - 1), b = pos(d.code, lap), c = pos(d.code, lap + 2);
     const held = [2, 3].every((k) => lap - k < 1 || pos(d.code, lap - k) === a);
+    if ((d.gap[lap - 1] ?? 0) > 150) continue; // laps behind: its place moves as others stop, not as it races
     if (held && a && b && c && Math.sign(b - a) && Math.sign(c - a) === Math.sign(b - a) && !all.some((m) => m.kind !== "start" && Math.abs(m.lap - lap) <= 3)) fails.push(`${d.code}: ${a} to ${b} on lap ${lap} has no moment`);
   }
 }

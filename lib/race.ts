@@ -4,6 +4,8 @@ export type Driver = { team: string;
   code: string; name: string; grid: number; finish: number | null;
   /** Official result: laps driven, and the winner's race time or the gap to whoever won. */
   laps: number; time: number | null;
+  /** Seconds the stewards added after the flag. */
+  added: number;
   /** A tyre of null was not recorded. */
   stints: { tyre: string | null; from: number; to: number }[];
   end: number[]; pos: (number | null)[]; gap: (number | null)[]; lap: (number | null)[];

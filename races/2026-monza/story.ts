@@ -143,7 +143,7 @@ export const story: Story = {
 
     { type: "still", pic: filmed("finish", "A lone car approaching the chequered flag", { focus: "78% 50%" }), title: "Antonelli wins",
       text: "He finishes 3.857 seconds ahead of Russell. Verstappen is third." },
-    { type: "result", title: "The final result", link: { href: "/2026-monza/replay", label: "Watch any driver's race" } },
+    { type: "result", title: "The final result", link: { href: "/2026-monza/replay?driver=ANT", label: "Watch any driver's race" } },
     { type: "statement", text: "Russell never slowed down. Antonelli changed tyres when it cost the least, and the new ones made him faster." },
     { type: "notes", title: "What is measured, and what is not", notes: [
       { title: "Measured", text: "Positions, gaps, lap times, tyres and car locations come from Formula 1 timing data, read with FastF1. Between lap ends, gaps are drawn as a straight line. Speed, accelerator and brake come from the cars, about four times a second. The average lap uses laps 38 to 45, when Antonelli was not yet close enough for Russell to hold him up. Corner 3 is taken at full speed, so it counts as a straight." },

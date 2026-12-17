@@ -3,11 +3,13 @@ import { useState } from "react";
 import { Car } from "./Car";
 import type { Driver } from "@/lib/race";
 import { useRace } from "@/lib/RaceContext";
+import { highlights } from "@/races/highlights";
 
 const clock = (s: number) => `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, "0")}:${(s % 60).toFixed(3).padStart(6, "0")}`;
 
 export function Result({ title, link }: { title: string; link?: { href: string; label: string } }) {
-  const { drivers, LAPS, hero } = useRace();
+  const { drivers, LAPS, hero, meta } = useRace();
+  const video = highlights(meta.date);
   const [all, setAll] = useState(false);
   /** The winner's time, then how far behind everyone else was, as Formula 1 publishes it. */
   const behind = (d: Driver) => {
@@ -34,6 +36,7 @@ export function Result({ title, link }: { title: string; link?: { href: string; 
       </table>
       <div className="result-acts">
         {link && <a className="btn" href={link.href}>{link.label}</a>}
+        {video && <a className="btn plain" href={video} target="_blank" rel="noreferrer">Official highlights</a>}
         <button className={link ? "btn plain" : "btn"} aria-expanded={all} onClick={() => setAll(!all)}>{all ? "Show the top ten" : `Show all ${drivers.length}`}</button>
       </div>
     </section>

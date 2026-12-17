@@ -58,7 +58,10 @@ def path(track, pos_t, x, y, car_t, kmh, ends, until):
     if known:
         te, se = np.array(known).T; de = np.interp(te, t, d)
         fix = np.interp(d, de, se - de)
-    else: fix = -100
+    else:
+        # Never finished a lap: it starts where it was recorded on the grid, which may be either side of the line
+        i = np.searchsorted(pos_t, 0); near = ((track.p - [x[i], y[i]]) ** 2).sum(1).argmin() * track.L / track.n
+        fix = near - track.L if near > track.L / 2 else near
     base = d + fix
     ok = (pos_t >= 0) & (pos_t <= until); pt, x, y = pos_t[ok], x[ok], y[ok]
     # A position that has not been renewed while the car moves says nothing
@@ -66,7 +69,9 @@ def path(track, pos_t, x, y, car_t, kmh, ends, until):
     s, off = track.project(x, y, np.interp(pt, t, base))
     r = s - np.interp(pt, t, base)
     # Positions that arrived seconds late are far from where the car had got to: leave them out, with their place across the track
-    good = (np.abs(r - median_filter(r, 61, mode="nearest")) < 20) & (np.abs(r) < track.near - 5); pt, r, off = pt[good], r[good], off[good]
+    good = (np.abs(r - median_filter(r, 61, mode="nearest")) < 20) & (np.abs(r) < track.near - 5)
+    # So are ones that jump to somewhere else on the map for a moment
+    good &= np.abs(off - median_filter(off, 61, mode="nearest")) < 40; pt, r, off = pt[good], r[good], off[good]
     r = median_filter(r, 15, mode="nearest")
     r = gaussian_filter1d(np.interp(t, pt, r), 1.0 / STEP, mode="nearest")
     off = gaussian_filter1d(np.interp(t, pt, median_filter(off, 5, mode="nearest")), 0.4 / STEP, mode="nearest")

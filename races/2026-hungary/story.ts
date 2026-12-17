@@ -75,7 +75,7 @@ export const story: Story = {
 
     { type: "still", pic: pic("finish", "An orange car alone on the main straight as the chequered flag waves and the team cheers on the wall"), title: "Norris wins",
       text: "He finishes 15.08 seconds ahead of Verstappen. Antonelli is third." },
-    { type: "result", title: "The final result", link: { href: "/2026-hungary/replay", label: "Watch any driver's race" } },
+    { type: "result", title: "The final result", link: { href: "/2026-hungary/replay?driver=NOR", label: "Watch any driver's race" } },
     { type: "statement", text: "Piastri led most of the race. Norris was in front after the second stops, by less than Piastri lost behind Sainz." },
     { type: "notes", title: "What is measured, and what is not", notes: [
       { title: "Measured", text: "Positions, gaps, lap times, tyres and car locations come from Formula 1 timing data, read with FastF1. Between lap ends, gaps are drawn as a straight line. FastF1 did not record which tyre Sergio Pérez used from lap 22 to 46. Lewis Hamilton crossed the line fourth, but a five-second penalty for speeding in the pit lane put him fifth." },

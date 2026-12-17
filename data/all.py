@@ -1,4 +1,4 @@
-"""Get and build every race that has a config but no replay yet: export, build, check, replay, check. One line per race.
+"""Get and build every race that has a config but no replay yet: export, fill in what is missing, build, check, replay, check. One line per race.
 Run: .venv/bin/python data/all.py            (after: .venv/bin/python -m fastf1 auth f1tv --authenticate)
      .venv/bin/python data/all.py --rebuild  (build again from what was already fetched)
 """
@@ -25,7 +25,7 @@ for name in names:
         if "No F1 account credentials" in err or "Failed to authenticate" in err: sys.exit("Not signed in to F1TV. Sign in, then run this again.")
         if code: print(f"{name:20} could not be fetched: {err.strip().splitlines()[-1][:140]}", flush=True); continue
     bin_.parent.mkdir(parents=True, exist_ok=True); said = []
-    for script in ("build.py", "check_json.py", "replay.py", "check_replay.py", "check_moments.mjs"):
+    for script in ("fill.py", "build.py", "check_json.py", "replay.py", "check_replay.py", "check_moments.mjs"):
         code, out, err = run(script, name)
         if code: said.append(f"{script} stopped: {err.strip().splitlines()[-1][:160]}"); break
         if "fails:" in out:

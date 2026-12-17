@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
+import { Opening } from "@/components/Opening";
+import { type RaceRow, Races } from "@/components/Races";
 import { Season } from "@/components/Season";
 import { Still } from "@/components/Still";
 import { ordinal } from "@/lib/race";
+import { circuitLine } from "@/lib/story";
 import { listed } from "@/races";
+import { highlights } from "@/races/highlights";
 import { watches } from "@/races/replays";
 import season from "@/races/season-2026.json";
 
@@ -29,49 +33,27 @@ const far = season.races.reduce((a, r) => (r.grid > a.grid ? r : a));
 const rows = season.races.map((r) => ({ ...r, watch: watches.find((w) => w.data.meta.date === r.date), told: listed.find((s) => s.data.meta.date === r.date)?.story })).reverse();
 const links = Object.fromEntries(rows.flatMap((r) => (r.watch ? [[r.date, `/${r.watch.slug}/replay`]] : [])));
 
+const races: RaceRow[] = rows.filter((r) => r.watch || r.told).map((r) => ({
+  round: r.round, place: r.place, race: r.race, date: day(r.date).replace(/ \d+$/, ""), line: `${r.surname} ${r.grid === 1 ? "starts first and wins" : `starts ${ordinal(r.grid)} and wins`}.`,
+  watch: r.watch?.slug, story: r.told && `/${r.told.slug}`, video: highlights(r.date), circuit: r.watch && circuitLine(r.watch.data.track.outline),
+}));
+
 export default function Home() {
   return (
     <>
-      <Nav chapters={[]} />
+      <Nav chapters={[]} late />
       <main id="top">
+        <Opening text={description}><a className="btn" href="#races">Pick a race</a></Opening>
+        <Races rows={races} />
+        <Still pic={latest.card.pic} title={latest.card.title} text={latest.card.text} link={{ href: `/${latest.slug}`, label: "Read the story" }} />
         <section className="front wrap">
-          <div className="front-head">
-            <h1 className="display">Race Story</h1>
-            <div className="front-intro">
-              <p>{description}</p>
-              <div className="front-acts">
-                <a className="btn" href="#races">Pick a race</a>
-                <a className="btn plain" href={`/${latest.slug}`}>Read the latest story</a>
-              </div>
-            </div>
-          </div>
           <div className="front-chart">
-            <h2 className="card-title">Where each {season.year} winner started</h2>
+            <h2 className="heading">Where each {season.year} winner started</h2>
             <p className="quiet">
               {front} of {season.races.length} winners started first or second. In {far.place}, {far.surname} started {ordinal(far.grid)}, and still won.
             </p>
           </div>
           <Season races={season.races} cars={season.cars} links={links} named={listed.map((s) => s.data.meta.date)} />
-        </section>
-        <Still pic={latest.card.pic} title={latest.card.title} text={latest.card.text} link={{ href: `/${latest.slug}`, label: "Read the story" }} />
-        <section className="wrap block" id="races">
-          <h2 className="heading" style={{ marginBottom: 48 }}>Every race</h2>
-          <ol className="races">
-            {rows.filter((r) => r.watch || r.told).map((r) => (
-              <li key={r.round}>
-                <span className="num">{day(r.date)}</span>
-                <span>{r.race}</span>
-                <div>
-                  <h3 className="card-title">{r.told ? r.told.card.title : `${r.surname} ${r.grid === 1 ? "starts first and wins" : `wins from ${ordinal(r.grid)}`}`}</h3>
-                  {r.told && <p>{r.told.card.text}</p>}
-                  <div className="races-acts">
-                    {r.watch && <a href={`/${r.watch.slug}/replay`} aria-label={`Watch the ${r.race}`}>Watch the race</a>}
-                    {r.told && <a href={`/${r.told.slug}`} aria-label={`Read the story of the ${r.race}`}>Read the story</a>}
-                  </div>
-                </div>
-              </li>
-            ))}
-          </ol>
         </section>
       </main>
       <Footer />

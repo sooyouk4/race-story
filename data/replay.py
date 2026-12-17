@@ -45,6 +45,12 @@ speed = {c: np.hypot(np.diff(np.interp(sec, g.t, g.X)), np.diff(np.interp(sec, g
 car = pd.read_pickle(F / "car.pkl"); car["t"] = car.SessionTime.dt.total_seconds() - ZERO
 kmh = {c: g.drop_duplicates("t").sort_values("t") for c, g in car.groupby("Driver")}
 pace = {c: np.interp(sec, g.t, g.Speed) / 3.6 for c, g in kmh.items()}
+fine, poor = sparse.healthy(xy, kmh, drivers)
+for c, v in pace.items() if fine else ():
+    # A car's speed can freeze at its last value when the car stops sending: then its position says whether it moves
+    for a, b in runs(np.r_[False, (np.abs(np.diff(v)) < 1e-6) & (v[1:] > 0)], 15):
+        moved = np.r_[speed[c], 0][a - 1:b]; v[a - 1:b] = np.where(moved < 1, 0, moved)
+        k = kmh[c].t.between(sec[a - 1], sec[b - 1]); kmh[c]["Speed"] = kmh[c].Speed.astype(float).mask(k, np.interp(kmh[c].t, sec, v) * 3.6)
 field = runs(np.median(np.array(list(pace.values())), axis=0) < 1, 5)  # most of the field is standing
 cuts = [(a + KEEP, b - KEEP) for a, b in field if b - a > 60]
 
@@ -63,26 +69,57 @@ def real(p):
 P_END = play(END)
 p = np.arange(0, P_END, 1 / HZ); t = real(p); tg = t[::GAP_EVERY]
 
-# A car that retired stops being shown where it first stands still for good
+# A car that retired stops being shown where it first stands still after the last lap it finished
 out = {}
 for d in drivers:
-    if d["finish"] is None:
-        stood = [a for a, b in runs((speed[d["code"]] < 1) & (pace[d["code"]][:-1] < 1), 20) if a > 5 and not any(x - 2 <= a <= y for x, y in field)]
+    if d["finish"] is None or d["status"] == "Retired":
+        done = max([e for e in d["end"][:d["laps"]] if e is not None], default=0)
+        stood = [max(a, done) for a, b in runs((speed[d["code"]] < 1) & (pace[d["code"]][:-1] < 1), 20) if a > 5 and b > done + 5 and not any(x - 2 <= a <= y for x, y in field)]
         out[d["code"]] = round(play(stood[0] if stood else d["end"][-1]), 1)
+
+# The live timing sometimes loses a car that is racing on: within seconds it falls to the back, and a lap later it is where it
+# was. Leave the fall out, and give the cars behind it back the places they were said to have gained
+def lost():
+    for c, g in st[(st.t > 0) & st.Driver.isin(codes)].sort_values("t").groupby("Driver"):
+        d = next(d for d in drivers if d["code"] == c); g = g[g.t > (d["end"][0] or 0)]  # places really change that fast on lap one
+        t, q = g.t.values, g.Position.values; i = 1
+        while i < len(t):
+            was, end = q[i - 1], np.searchsorted(t, t[i] + 6); low = q[i:end].max(initial=0)
+            if low < was + 5 or q[i] == was: i += 1; continue
+            j = next((k for k in range(end, len(t)) if q[k] <= was + 2), None)
+            in_pits = any(x["in"] is not None and x["in"] - 30 < t[i] < (x["out"] or x["in"]) + 30 for x in d["pits"])
+            if j is None or t[j] - t[i] > 150 or in_pits or t[j] - t[i] < 1: i = end; continue
+            yield c, t[i], t[j], was, low; i = j + 1
+
+
+held = list(lost())
+for c, a, b, was, low in held:
+    st = st[~((st.Driver == c) & (st.t >= a) & (st.t < b))]
+    up = (st.Driver != c) & (st.t >= a) & (st.t < b) & (st.Position >= was) & (st.Position < low); st.loc[up, "Position"] += 1
 
 # The running order, once every time it changes
 live = {c: g.sort_values("t") for c, g in st[st.Driver.isin(codes)].groupby("Driver", sort=False)}
 place = {d["code"]: d["grid"] for d in drivers}; since = dict.fromkeys(codes, 0.0)
-row = lambda: [codes.index(c) for c in sorted(codes, key=lambda c: (place[c], -since[c]))]
+# The live places keep a car that stopped where it was, sometimes to the end. Once it has been out a while it goes to the back
+LEFT = 60; gone = {c: float(real(np.float64(o))) + LEFT for c, o in out.items()}; left = {}
+row = lambda: [codes.index(c) for c in sorted(codes, key=lambda c: (c in left, -left.get(c, 0), place[c], -since[c]))]
 order = [[0, row()]]
-for q in st[(st.t > 0) & (st.t < END) & st.Driver.isin(codes)].sort_values("t").itertuples():
-    if place[q.Driver] != q.Position:
-        place[q.Driver] = int(q.Position); since[q.Driver] = q.t
-        now = row(); at = round(play(q.t), 1)
+news = [(q.t, q.Driver, int(q.Position)) for q in st[(st.t > 0) & (st.t < END) & st.Driver.isin(codes)].itertuples()] + [(g, c, None) for c, g in gone.items() if g < END]
+for when, who, to in sorted(news, key=lambda x: x[0]):
+    if to is None or place[who] != to:
+        if to is None: left[who] = when
+        else: place[who] = to; since[who] = when
+        now = row(); at = round(play(when), 1)
         if now == order[-1][1]: continue
         # Cars trade places over a few messages: keep the last order of any half second
         if at - order[-1][0] < 0.5 and len(order) > 1: order[-1][1] = now
         else: order.append([at, now])
+
+
+# The stewards can still move cars after the flag, some of them long after it: the last order is the official one
+last = round(play(max(d["end"][-1] for d in drivers if d["finish"] and d["end"][-1] is not None)) + AFTER / 2, 1); order = [o for o in order if o[0] < last]
+result = [codes.index(d["code"]) for d in sorted(drivers, key=lambda d: d["finish"] or 99)]; n = sum(1 for d in drivers if d["finish"])
+order.append([last, result[:n] + [i for i in order[-1][1] if i not in result[:n]]])
 
 
 def gaps(c, col):
@@ -115,13 +152,13 @@ def slow(c, n):
     return any(a < e[n] and b + 15 > e[n - 1] for a, b in slowed)
 
 
-fine, poor = sparse.healthy(xy, kmh, drivers)
 rebuilt = None
 columns = []; worst = []
 for c in codes:
     g = xy[c]
     d = drivers[codes.index(c)]; stop = float(real(np.float64(out[c]))) if c in out else END
-    ends = [e if e is None or e <= stop else None for e in d["end"]]
+    # A lap end after it stopped, or beyond the laps it is credited with, is not one it drove to
+    ends = [e if e is not None and e <= stop and (c not in out or n < d["laps"]) else None for n, e in enumerate(d["end"])]
     if fine: pt, q, _ = path(line, g.t.values, g.X.values / 10, g.Y.values / 10, kmh[c].t.values, kmh[c].Speed.values.astype(float), ends, stop)
     else:
         rebuilt = rebuilt or sparse.Field(line, xy, drivers, slow, race["track"]["from"])
@@ -140,7 +177,7 @@ for i, s in enumerate(status):
     if s["status"] == "Red":
         # Over when the cars race again: after the last start signal before a long run of racing, once the grid has gone
         again = next((n["t"] for n in status[i + 1:] if n["status"] == "Red"), END)  # a race can be stopped more than once
-        go = max((r.t for r in rc.itertuples() if s["t"] < r.t < min(s["t"] + 7200, again) and re.match(r"(STANDING|ROLLING) START", r.Message)), default=to)
+        go = max((r.t + 60 * r.Message.startswith("EXTRA") for r in rc.itertuples() if s["t"] < r.t < min(s["t"] + 7200, again) and re.match(r"(STANDING|ROLLING) START|EXTRA FORMATION", r.Message)), default=to)
         to = next((b for a, b in field if go < b < go + 240), go)
         back = next((b for a, b in cuts if s["t"] < b < to), None)
         if back: flags.append({"kind": "red", "from": play(s["t"]), "to": play(back)}); flags.append({"kind": "restart", "from": play(back), "to": play(to)}); continue
@@ -161,4 +198,5 @@ if __name__ == "__main__":
     print(f"{poor:.0%} of laps short of positions: {'as recorded' if fine else 'rebuilt by sparse.py'}")
     print(f"{DEST.stat().st_size / 1024:.0f} KB, {p[-1] / 60:.0f} min, {len(order)} orders, cuts {cuts}, out {out}")
     for f in flags: print(f)
+    if held: print("lost by the live timing:", [(c, round(a), round(b - a)) for c, a, b, _, _ in held])
     w = np.concatenate(worst); print(f"from the recorded positions: median {np.median(w):.1f} m, 95% within {np.percentile(w, 95):.0f} m, 99.9% within {np.percentile(w, 99.9):.0f} m")

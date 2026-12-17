@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Replay } from "@/components/Replay";
 import { RaceProvider } from "@/lib/RaceContext";
-import { findWatch, watches } from "@/races/replays";
+import { highlights } from "@/races/highlights";
+import { findWatch, formBefore, watches } from "@/races/replays";
 
 type Props = { params: Promise<{ race: string }> };
 
@@ -21,15 +22,19 @@ export default async function Page({ params }: Props) {
   const watch = findWatch((await params).race);
   if (!watch) notFound();
   const { slug, data, hero, frame, pic, story } = watch;
+  const video = highlights(data.meta.date);
   return (
     <RaceProvider data={data} cast={{ hero, rival: "", also: [] }}>
       <header className="nav solid">
         <nav className="wrap" aria-label="Site">
           <a className="mark" href="/">Race Story</a>
-          {story ? <a href={`/${slug}`}>Read the story</a> : <a href="/#races">Every race</a>}
+          <div className="nav-links">
+            {video && <a href={video} target="_blank" rel="noreferrer">Official highlights</a>}
+            {story ? <a href={`/${slug}`}>Read the story</a> : <a href="/#races">Every race</a>}
+          </div>
         </nav>
       </header>
-      <Replay slug={slug} frame={frame} pic={pic} />
+      <Replay slug={slug} frame={frame} pic={pic} form={formBefore(data.meta.date)} />
     </RaceProvider>
   );
 }

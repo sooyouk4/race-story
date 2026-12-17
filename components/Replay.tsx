@@ -1,7 +1,8 @@
 "use client";
 import Image from "next/image";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Car, useCarImage } from "./Car";
+import { Guess } from "./Guess";
 import { type Moment, momentsOf } from "@/lib/moments";
 import { clamp, lerp, ordinal } from "@/lib/race";
 import { useRace } from "@/lib/RaceContext";
@@ -19,16 +20,39 @@ const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matche
 
 const say = (g: Gap) => (g == null ? "–" : "laps" in g ? `${g.laps} ${g.laps > 1 ? "laps" : "lap"}` : `${g.s.toFixed(1)} s`);
 
-/** The whole race from above. Time runs outside React: the cars, the camera and the playhead are moved on every frame,
- *  and the numbers around them are redrawn five times a second. */
-export function Replay({ slug, pic, frame }: { slug: string; pic?: Pic; frame: Frame }) {
-  const race = useRace();
-  const { drivers, surname, driver, outline, hero, tyreOn, LAPS, meta } = race;
-  const image = useCarImage();
+/** First the guess, then the race. The recording loads while the reader is guessing. An address that names a driver goes straight to the race. */
+export function Replay({ slug, pic, frame, form }: { slug: string; pic?: Pic; frame: Frame; form: Record<string, (number | null)[]> }) {
+  const { drivers, hero, meta } = useRace();
   const [data, setData] = useState<Data | null>(null);
   const [failed, setFailed] = useState(false);
-  const [me, setMe] = useState(hero);
-  const [playing, setPlaying] = useState(false);
+  /** Whose finish to ask about, or who to watch. Null until the address has been read. */
+  const [scene, setScene] = useState<{ ask: string } | { watch: string; play: boolean } | null>(null);
+
+  useEffect(() => {
+    const who = new URLSearchParams(location.search).get("driver")?.toUpperCase();
+    // Someone whose race says something: not the winner, whom the front page names, and not someone who stayed where they began
+    const far = drivers.filter((d) => d.finish && d.finish > 1 && d.code !== hero && Math.abs(d.finish - d.grid) > 2);
+    setScene(who && drivers.some((d) => d.code === who) ? { watch: who, play: false } : { ask: (far[+meta.date.replace(/\D/g, "") % far.length] ?? drivers[1]).code });
+    loadReplay(`/races/${slug}/replay.bin`).then(setData, () => setFailed(true));
+  }, [slug, drivers, hero, meta.date]);
+
+  if (!scene) return <main className="replay" style={{ visibility: "hidden" }}><h1>{meta.circuit} {meta.year}</h1></main>;
+  if ("ask" in scene) return <Guess first={scene.ask} form={form} watch={(code) => {
+    setScene({ watch: code, play: true });
+    history.replaceState(null, "", `?driver=${code}`);
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }} />;
+  return <Player data={data} failed={failed} first={scene.watch} play={scene.play} pic={pic} frame={frame} />;
+}
+
+/** The whole race from above. Time runs outside React: the cars, the camera and the playhead are moved on every frame,
+ *  and the numbers around them are redrawn five times a second. */
+function Player({ data, failed, first, play, pic, frame }: { data: Data | null; failed: boolean; first: string; play: boolean; pic?: Pic; frame: Frame }) {
+  const race = useRace();
+  const { drivers, surname, driver, outline, tyreOn, LAPS, meta } = race;
+  const image = useCarImage();
+  const [me, setMe] = useState(first);
+  const [playing, setPlaying] = useState(play);
   const [speed, setSpeed] = useState(5);
   const [close, setClose] = useState(false);
   const [now, setNow] = useState(0);
@@ -38,12 +62,6 @@ export function Replay({ slug, pic, frame }: { slug: string; pic?: Pic; frame: F
   const cars = useRef<Record<string, HTMLImageElement | null>>({}), names = useRef<(HTMLSpanElement | null)[]>([]);
   // What the frame loop reads. `zoom` runs 0 to 1, `slip` is how far the camera still lags behind the car it follows
   const live = useRef({ p: 0, zoom: 0, slip: [0, 0], at: [0, 0], raf: 0, last: 0, told: 0 });
-
-  useEffect(() => {
-    const who = new URLSearchParams(location.search).get("driver")?.toUpperCase();
-    if (who && drivers.some((d) => d.code === who)) setMe(who);
-    loadReplay(`/races/${slug}/replay.bin`).then(setData, () => setFailed(true));
-  }, [slug, drivers]);
 
   const map = useMemo(() => onFrame(frame), [frame]);
   const unit = 1920 / frame.width; // picture units in a metre
@@ -295,6 +313,28 @@ export function Replay({ slug, pic, frame }: { slug: string; pic?: Pic; frame: F
   );
 }
 
+/** Lays the names of the slowed periods out so none overlap: each starts or ends with its own period, or sits inside it.
+ *  Where there is no room for all of them, the least serious one is left out. */
+function spread(marks: HTMLElement[], bands: { kind: string; from: number; to: number }[], end: number) {
+  const full = (marks[0]?.parentElement?.clientWidth ?? 0) + 24, scale = (full - 24) / end;
+  const weight = (kind: string) => (kind === "red" ? 9000 : kind === "sc" ? 600 : 400);
+  type Plan = { cost: number; at: (number | null)[] };
+  const plan = (i: number, free: number): Plan => {
+    if (i === marks.length) return { cost: 0, at: [] };
+    const w = marks[i].offsetWidth, a = bands[i].from * scale, b = bands[i].to * scale;
+    const rest = plan(i + 1, free);
+    let best: Plan = { cost: weight(bands[i].kind) + rest.cost, at: [null, ...rest.at] };
+    for (const [left, cost] of [[a, 0], [b - w, 1], [free, 2]]) {
+      const inside = left === free && left >= a && left + w <= b;
+      if (left < free || left < 0 || left + w > full || (cost === 2 && !inside)) continue;
+      const next = plan(i + 1, left + w + 12);
+      if (cost + next.cost < best.cost) best = { cost: cost + next.cost, at: [left - a, ...next.at] };
+    }
+    return best;
+  };
+  plan(0, 0).at.forEach((by, i) => { marks[i].style.translate = `${by ?? 0}px 0`; marks[i].style.visibility = by === null ? "hidden" : ""; });
+}
+
 /** One driver's place through the whole race, with the moments the field was slowed and where they changed tyres. */
 function Line({ data, places, me, done }: { data: Data; places: [number, number][]; me: string; done: React.RefObject<SVGRectElement | null> }) {
   const { drivers, LAPS } = useRace();
@@ -302,6 +342,15 @@ function Line({ data, places, me, done }: { data: Data; places: [number, number]
   const until = data.out[me] ?? data.end;
   const path = places.map(([t, n], i) => (i ? `H${x(t)}V${y(n)}` : `M0 ${y(n)}`)).join("") + `H${x(until)}`;
   const bands = data.flags.filter((f) => f.kind === "vsc" || f.kind === "red" || (f.kind === "sc" && !data.flags.some((g) => g.kind === "red" && g.from === f.to)));
+  const marks = useRef<(HTMLSpanElement | null)[]>([]);
+  useLayoutEffect(() => {
+    const all = marks.current.slice(0, bands.length).filter((m) => m !== null);
+    if (!all.length) return;
+    const lay = () => spread(all, bands, data.end), watcher = new ResizeObserver(lay);
+    lay(); all.forEach((m) => watcher.observe(m)); watcher.observe(all[0].parentElement!);
+    return () => watcher.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the periods come from the race, which is what data is
+  }, [data]);
   return (
     <>
       <svg viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden>
@@ -309,7 +358,7 @@ function Line({ data, places, me, done }: { data: Data; places: [number, number]
         {data.flags.map((f) => <rect key={f.from} className="band" x={x(f.from)} width={x(f.to) - x(f.from)} y={-0.1} height={1.2} />)}
         <path d={path} /><path d={path} className="done" clipPath="url(#played)" />
       </svg>
-      {bands.map((f) => <span key={f.from} className="mark small" style={{ left: `${x(f.from) * 100}%` }}>{f.kind === "red" ? "Race stopped" : f.kind === "vsc" ? "Everyone slowed" : "Safety car"}</span>)}
+      {bands.map((f, i) => <span key={f.from} ref={(m) => { marks.current[i] = m; }} className="mark small" style={{ left: `${x(f.from) * 100}%` }}>{f.kind === "red" ? "Race stopped" : f.kind === "vsc" ? "Everyone slowed" : "Safety car"}</span>)}
       {data.stops[me].map(([lap, t]) => <span key={lap} className="stop" style={{ left: `${x(t) * 100}%`, top: `${y(places.filter(([a]) => a <= t).at(-1)?.[1] ?? 1) * 100}%` }} title={`New tyres, lap ${lap}`} />)}
       {Array.from({ length: Math.floor(LAPS / 10) }, (_, n) => (n + 1) * 10).map((l) => <span key={l} className="x small num" style={{ left: `${x(data.lapEnds[l - 2]) * 100}%` }}>Lap {l}</span>)}
     </>

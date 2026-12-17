@@ -1,8 +1,9 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 
-/** The bar along the top: the name of the series, which leads to every story, and this story's chapters. */
-export function Nav({ chapters }: { chapters: [id: string, name: string][] }) {
+/** The bar along the top: the name of the series, which leads to every story, and this story's chapters.
+ *  `late` leaves the name out until the page's opening has brought it there. */
+export function Nav({ chapters, late }: { chapters: [id: string, name: string][]; late?: boolean }) {
   const [solid, setSolid] = useState(false);
   const [here, setHere] = useState("");
   const menu = useRef<HTMLDetailsElement>(null);
@@ -24,7 +25,7 @@ export function Nav({ chapters }: { chapters: [id: string, name: string][] }) {
   return (
     <header className={solid ? "nav solid" : "nav"}>
       <nav className="wrap" aria-label="Chapters">
-        <a className="mark" href="/">Race Story</a>
+        <a className="mark" href="/" style={late && !solid ? { visibility: "hidden" } : undefined}>Race Story</a>
         {links.length > 0 && <>
           <ul className="links">{links}</ul>
           <details ref={menu}><summary>Menu</summary><ul>{links}</ul></details>

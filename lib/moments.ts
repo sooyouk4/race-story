@@ -42,7 +42,8 @@ export function momentsOf(race: Race, data: Replay, me: string): Moment[] {
       const mineEnd = d.pos[ends.length - 1], theirEnd = driver(who).finish ? driver(who).pos.at(-1) : null;
       if (d.finish && b === last && mineEnd && theirEnd && theirEnd > mineEnd !== after.indexOf(who) > is) continue;
       if (b + 60 > gone && after.indexOf(who) < is) continue; // rolling to a stop: the retirement says it
-      const up = after.indexOf(who) > is, mine = stopped(me, a, b), theirs = stopped(who, a, b);
+      const up = after.indexOf(who) > is;
+      const mine = stopped(me, a, b), theirs = stopped(who, a, b);
       // A car that comes to rest within the next minute was already in trouble: nobody passed it
       const left = data.isOut(who, b + 60);
       if (left && data.isOut(who, a) && !up) continue;
@@ -56,6 +57,9 @@ export function momentsOf(race: Race, data: Replay, me: string): Moment[] {
         if (order.indexOf(data.codes.indexOf(who)) > order.indexOf(data.codes.indexOf(me)) !== up) break;
         t = at;
       }
+      // The live timing can be seconds late at the end of lap one, when everyone is close: the official places say who was already ahead
+      const mine1 = d.pos[0], their1 = driver(who).pos[0];
+      if (a === ends[0] && t - a < 15 && mine1 && their1 && mine1 < their1 === up) continue;
       swaps.push({ t, lap: lapAt(t - 0.5), who, up, why: left && up ? "out" : theirs ? "stop" : "track" });
     }
   }
@@ -103,10 +107,11 @@ export function momentsOf(race: Race, data: Replay, me: string): Moment[] {
     i = j;
   }
 
-  if (gone < Infinity) out.push({ t: gone, lap: lapAt(gone - 1), kind: "out", text: "Stops, and is out of the race" });
+  if (gone < Infinity) out.push({ t: gone, lap: lapAt(gone - 1), kind: "out", text: d.finish ? `Stops, and is out of the race. So late that it still counts as finishing ${ordinal(d.finish)}` : "Stops, and is out of the race" });
   else if (d.finish) {
     const n = d.grid - d.finish, by = Math.abs(n), line = d.pos.at(-1);
-    out.push({ t: ends.at(-1)!, lap: d.laps, kind: "end", text: `${line && line !== d.finish ? `Crosses the line ${ordinal(line)}. With time penalties added, finishes` : "Finishes"} ${ordinal(d.finish)}, ${n ? `${by} ${by > 1 ? "places" : "place"} ${n > 0 ? "higher" : "lower"} than at the start` : "the same place as at the start"}` });
+    const after = d.added ? `A penalty adds ${d.added} seconds, so finishes` : d.laps < d.pos.length ? `Only ${d.laps} laps are counted, so finishes` : line && line > d.finish ? "Others get penalties, so finishes" : "After the officials' decisions, finishes";
+    out.push({ t: ends.at(-1)!, lap: d.laps, kind: "end", text: `${line && line !== d.finish ? `Crosses the line ${ordinal(line)}. ${after}` : "Finishes"} ${ordinal(d.finish)}, ${n ? `${by} ${by > 1 ? "places" : "place"} ${n > 0 ? "higher" : "lower"} than at the start` : "the same place as at the start"}` });
   }
   return out.sort((a, b) => a.t - b.t);
 }

@@ -21,3 +21,10 @@ export const watches: Watch[] = readdirSync(join(ROOT, "races"), { withFileTypes
   .sort((a, b) => b.data.meta.date.localeCompare(a.data.meta.date));
 
 export const findWatch = (slug: string) => watches.find((w) => w.slug === slug);
+
+/** Where every driver finished in their last three races before a date, the latest first. Null is a race they did not finish. */
+export const formBefore = (date: string) => {
+  const form: Record<string, (number | null)[]> = {};
+  for (const w of watches) if (w.data.meta.date < date) for (const d of w.data.drivers) if ((form[d.code] ??= []).length < 3) form[d.code].push(d.finish);
+  return form;
+};

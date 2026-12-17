@@ -23,3 +23,6 @@ design/**/*.mp4
 design/**/*.mov
 design/**/*.mp3
 design/**/*.wav
+
+# My own recordings, as they came off the phone
+/IMG_*

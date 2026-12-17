@@ -32,6 +32,19 @@ export function fitFrame(outline: [number, number][]): Frame {
   return best;
 }
 
+/** The circuit as a line in a square of 1000, turned so that it is as large as it can be. */
+export function circuitLine(outline: [number, number][]) {
+  let best: { span: number; points: number[][] } | undefined;
+  for (let turn = 0; turn < 180; turn += 3) {
+    const a = (turn * Math.PI) / 180, cos = Math.cos(a), sin = Math.sin(a);
+    const us = outline.map(([x, y]) => cos * x - sin * y), vs = outline.map(([x, y]) => -sin * x - cos * y);
+    const [u0, u1, v0, v1] = [Math.min(...us), Math.max(...us), Math.min(...vs), Math.max(...vs)], span = Math.max(u1 - u0, v1 - v0);
+    if (!best || span < best.span) best = { span, points: us.map((u, i) => [u - (u0 + u1) / 2, vs[i] - (v0 + v1) / 2]) };
+  }
+  const { span, points } = best!;
+  return `M${points.map((p) => p.map((v) => Math.round((v / span) * 9600 + 5000) / 10).join(" ")).join("L")}Z`;
+}
+
 /** A picture, and optionally the short film made from it (its path without `.mp4`). */
 export type Pic = { src: string; alt: string; film?: string; focus?: string };
 /** From `at` onwards, show `text`. `at` is a lap, or how far through the scene (0 to 1). */
