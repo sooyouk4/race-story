@@ -9,7 +9,7 @@ import { ordinal } from "@/lib/race";
 import { circuitLine } from "@/lib/story";
 import { listed } from "@/races";
 import { highlights } from "@/races/highlights";
-import { watches } from "@/races/replays";
+import { watches, yearsOf } from "@/races/replays";
 import season from "@/races/season-2026.json";
 
 const title = "Race Story";
@@ -32,6 +32,7 @@ const far = season.races.reduce((a, r) => (r.grid > a.grid ? r : a));
 /** Every race of the season, newest first, with its story and its replay where there is one. */
 const rows = season.races.map((r) => ({ ...r, watch: watches.find((w) => w.data.meta.date === r.date), told: listed.find((s) => s.data.meta.date === r.date)?.story })).reverse();
 const links = Object.fromEntries(rows.flatMap((r) => (r.watch ? [[r.date, `/${r.watch.slug}/replay`]] : [])));
+const years = yearsOf(season.races.map((r) => r.date));
 
 const races: RaceRow[] = rows.filter((r) => r.watch || r.told).map((r) => ({
   round: r.round, place: r.place, race: r.race, date: day(r.date).replace(/ \d+$/, ""), line: `${r.surname} ${r.grid === 1 ? "starts first and wins" : `starts ${ordinal(r.grid)} and wins`}.`,
@@ -46,15 +47,9 @@ export default function Home() {
         <Opening text={description}><a className="btn" href="#races">Pick a race</a></Opening>
         <Races rows={races} />
         <Still pic={latest.card.pic} title={latest.card.title} text={latest.card.text} link={{ href: `/${latest.slug}`, label: "Read the story" }} />
-        <section className="front wrap">
-          <div className="front-chart">
-            <h2 className="heading">Where each {season.year} winner started</h2>
-            <p className="quiet">
-              {front} of {season.races.length} winners started first or second. In {far.place}, {far.surname} started {ordinal(far.grid)}, and still won.
-            </p>
-          </div>
-          <Season races={season.races} cars={season.cars} links={links} named={listed.map((s) => s.data.meta.date)} />
-        </section>
+        <Season title={`Where each ${season.year} winner started`}
+          text={`${front} of ${season.races.length} winners started first or second. In ${far.place}, ${far.surname} started ${ordinal(far.grid)}, and still won.`}
+          races={season.races} cars={season.cars} links={links} named={listed.map((s) => s.data.meta.date)} years={years} />
       </main>
       <Footer />
     </>

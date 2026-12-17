@@ -3,6 +3,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { type RaceData, pageData } from "@/lib/race";
+import type { Year } from "@/lib/season";
 import { type Frame, type Pic, type Story, fitFrame } from "@/lib/story";
 import { listed } from "./index";
 
@@ -28,3 +29,17 @@ export const formBefore = (date: string) => {
   for (const w of watches) if (w.data.meta.date < date) for (const d of w.data.drivers) if ((form[d.code] ??= []).length < 3) form[d.code].push(d.finish);
   return form;
 };
+
+/** Every driver's season, by surname: where they started and finished in the races on these dates. */
+export function yearsOf(dates: string[]): Year[] {
+  const years = new Map<string, Year>();
+  for (const w of watches) {
+    const i = dates.indexOf(w.data.meta.date);
+    if (i < 0) continue;
+    for (const { code, name, grid, finish, team } of w.data.drivers) {
+      if (!years.has(code)) years.set(code, { code, name, surname: name.split(" ").slice(1).join(" "), runs: dates.map(() => null) });
+      years.get(code)!.runs[i] = { grid, finish, team };
+    }
+  }
+  return [...years.values()].sort((a, b) => a.surname.localeCompare(b.surname));
+}

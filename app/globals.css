@@ -91,15 +91,26 @@ ul, ol { list-style: none; padding: 0; }
 .front { min-height: 100svh; display: flex; flex-direction: column; padding-top: calc(var(--nav) + 40px); padding-bottom: 40px; }
 .result-acts a { display: inline-flex; align-items: center; }
 .front-acts, .result-acts { display: flex; flex-wrap: wrap; gap: 8px; }
-.front-chart { display: grid; gap: 8px; padding-top: 32px; }
+.front-chart { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 32px; padding-top: 32px; }
+.front-chart p { grid-column: 1 / -1; }
+.front-chart label { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--slate-mid); }
+.front-chart select { min-height: 44px; padding: 0 12px; border: 1px solid var(--charcoal); border-radius: var(--r-sharp); background: var(--black); color: var(--white); font: 500 14px/1 var(--face); letter-spacing: inherit; }
 .season { flex: 1; min-height: 300px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 16px; margin-top: 24px; }
 .season-axis { display: flex; flex-direction: column; justify-content: space-between; padding-block: 12px 44px; }
 .season-races { display: grid; grid-template-columns: repeat(23, minmax(0, 1fr)); }
-.season-races > li > * { display: grid; grid-template-rows: minmax(0, 1fr) 32px; height: 100%; }
-.season-lane { position: relative; margin-block: 26px; }
+.season-races > li > * { display: grid; grid-template: minmax(0, 1fr) 32px / minmax(0, 1fr); height: 100%; }
+.season-lane { position: relative; container-type: size; margin-block: 26px; }
 .season-lane::before { content: ""; position: absolute; inset: 0 auto 0 50%; width: 1px; background: var(--line); }
-.season-climb { position: absolute; left: 50%; top: 0; width: 2px; height: calc(var(--at) * 100%); translate: -50% 0; background: var(--white); }
-.season-car { position: absolute; left: 50%; top: calc(var(--at) * 100%); width: 48px; height: auto; translate: -50% -50%; rotate: -90deg; }
+.season-climb, .season-start, .season-car { transition: translate 500ms cubic-bezier(0.65, 0, 0.2, 1), scale 500ms cubic-bezier(0.65, 0, 0.2, 1); }
+.season-climb { position: absolute; left: 50%; top: 0; width: 2px; height: 100%; translate: -50% calc(var(--top) * 100cqh); scale: 1 var(--long); transform-origin: 0 0; background: var(--white); }
+.season-climb.lost { background: var(--charcoal); }
+.season-start { position: absolute; left: 50%; top: 0; width: 9px; height: 9px; translate: -50% calc(var(--start) * 100cqh - 50%); border: 2px solid var(--white); border-radius: 50%; background: var(--black); }
+.season-climb.lost + .season-start { border-color: var(--slate); }
+.season-car { position: absolute; left: 50%; top: 0; width: 48px; height: auto; max-width: none; translate: -50% calc(var(--at) * 100cqh - 50%); rotate: -90deg; }
+.season .season-car.out { opacity: 0.35; }
+.season.one .season-races > li > * { grid-template-rows: minmax(0, 1fr) 20px 32px; }
+.season.one .season-axis { padding-bottom: 64px; }
+.season-end { justify-self: center; color: var(--silver); }
 .season-place { align-self: end; justify-self: center; white-space: nowrap; color: var(--slate-mid); visibility: hidden; transition: color 150ms ease-out; }
 .season .far .season-place { visibility: visible; }
 /* Every other name shows while its race is pointed at, over the names beside it */
@@ -117,8 +128,14 @@ ul, ol { list-style: none; padding: 0; }
   .season-place { visibility: visible; order: -1; justify-self: start; align-self: center; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
   .season-lane { margin: 0 14px; height: 100%; }
   .season-lane::before { inset: 50% 0 auto 0; width: auto; height: 1px; }
-  .season-climb { left: 0; top: 50%; width: calc(var(--at) * 100%); height: 2px; translate: 0 -50%; }
-  .season-car { left: calc(var(--at) * 100%); top: 50%; width: 30px; rotate: 180deg; }
+  .season-climb { left: 0; top: 50%; width: 100%; height: 2px; translate: calc(var(--top) * 100cqw) -50%; scale: var(--long) 1; }
+  .season-start { left: 0; top: 50%; translate: calc(var(--start) * 100cqw - 50%) -50%; }
+  .season.one .season-races > li > * { grid-template-rows: none; grid-template-columns: 96px minmax(0, 1fr) 32px; }
+  .season.one .season-axis { padding: 0 40px 0 104px; }
+  .season-end { justify-self: end; }
+  .front-chart { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .front-chart select { flex: 1; font-size: 16px; }
+  .season-car { left: 0; top: 50%; width: 30px; translate: calc(var(--at) * 100cqw - 50%) -50%; rotate: 180deg; }
 }
 
 /* The front page opens on a film with the name across the screen */
