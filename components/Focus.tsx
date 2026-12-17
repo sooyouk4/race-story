@@ -1,10 +1,13 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { teamStyle } from "@/lib/livery";
 import { clamp } from "@/lib/race";
+import { useRace } from "@/lib/RaceContext";
 
-/** One sentence that comes into focus a word at a time as it rises up the screen.
- *  Every word is sharp until the script runs, and stays sharp when motion is turned down. */
+/** One sentence that fills in a word at a time as it rises up the screen.
+ *  Every word is solid until the script runs, and stays solid when motion is turned down. */
 export function Focus({ text }: { text: string }) {
+  const { hero, driver } = useRace();
   const ref = useRef<HTMLParagraphElement>(null);
   const [q, setQ] = useState<number | null>(null);
   useEffect(() => {
@@ -24,11 +27,11 @@ export function Focus({ text }: { text: string }) {
   }, []);
   const words = text.split(" ");
   return (
-    <p ref={ref} className="sub focus">
+    <section className="statement team" style={teamStyle(driver(hero).team)}><p ref={ref} className="heading focus">
       {words.map((w, i) => {
         const s = q == null ? 1 : clamp(q * (words.length + 3) - i, 0, 3) / 3; // each word takes three words' time
-        return <span key={i} style={{ opacity: 0.15 + 0.85 * s, filter: s < 1 ? `blur(${((1 - s) * 8).toFixed(1)}px)` : undefined }}>{w}{i < words.length - 1 ? " " : ""}</span>;
+        return <span key={i} style={{ opacity: 0.15 + 0.85 * s }}>{w}{i < words.length - 1 ? " " : ""}</span>;
       })}
-    </p>
+    </p></section>
   );
 }

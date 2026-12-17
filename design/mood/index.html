@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Race Story, mood study</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&display=block">
+<style>
+:root{--ink:#0b0b0d;--paper:#f4f2ee;--red:#ff2413;--team:#00c2a8;--on:#0b0b0d;--out:cubic-bezier(.16,1,.3,1);--slant:-12deg}
+*{box-sizing:border-box;margin:0}html,body{overflow-x:clip;background:var(--ink);color:var(--paper)}body{font:500 17px/1.35 Archivo,sans-serif}
+.big{font-weight:900;font-stretch:125%;font-style:italic;text-transform:uppercase;line-height:.82;letter-spacing:-.035em}
+button{font:800 17px/1 Archivo;font-stretch:115%;font-style:italic;text-transform:uppercase;min-height:56px;padding:0 28px;border:0;background:var(--red);color:#fff;cursor:pointer;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);transition:transform .15s}
+button:hover{transform:translateX(6px)}button:active{transform:scale(.97)}:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+
+/* 1. Lights out */
+.start{position:relative;height:100svh;min-height:600px;overflow:clip;background:#000}
+.start video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.go .start video{opacity:1;animation:punch 1.1s var(--out) 1.2s both}@keyframes punch{from{transform:scale(1.35)}}
+.start::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgb(0 0 0/.7));opacity:0}.go .start::after{opacity:1}
+.lights{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:clamp(6px,1.6vw,26px);z-index:3}
+.lights i{--l:min(11vw,170px);flex:none;width:calc(var(--l)*1.3);padding:calc(var(--l)*.15);background:#141416;border-radius:10px;display:grid;gap:calc(var(--l)*.15)}
+.lights i::before,.lights i::after{content:"";width:var(--l);height:var(--l);border-radius:50%;background:#26262a}
+.lights i.on::before,.lights i.on::after{background:var(--red);box-shadow:0 0 90px 10px rgb(255 36 19/.55)}
+.go .lights{display:none}
+.title{position:absolute;z-index:2;inset:auto 0 5vh;padding:0 3vw;font-size:min(17.4vw,38svh);visibility:hidden}
+.title span{display:block}.title span:last-child{margin-left:.35em}
+.go .title{visibility:visible}.go .title span{animation:slam .75s var(--out) 1.35s both}.go .title span:last-child{animation-delay:1.47s}
+@keyframes slam{from{transform:translateX(-110vw) skewX(-35deg)}60%{transform:translateX(1.5vw) skewX(6deg)}}
+.field{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:clip;visibility:hidden}.field::before{content:"";position:absolute;inset:0 -30vw;background:var(--red)}.go .field{visibility:visible}.go .field::before{animation:wipe .5s cubic-bezier(.7,0,.3,1) 1.15s both}@keyframes wipe{from{transform:skewX(var(--slant))}to{transform:translateX(175vw) skewX(var(--slant))}}.field b{position:absolute;left:0;width:34vw;transform:translateX(-60vw)}
+.field img{width:100%;display:block}.field img{position:relative;z-index:1}.field img+img{z-index:0;position:absolute;inset:0;opacity:.3;translate:-9% 0;filter:blur(4px)}.field img+img+img{opacity:.16;translate:-20% 0;filter:blur(9px)}
+.go .field b{animation:blast var(--d) cubic-bezier(.3,.1,.7,.9) var(--w) both}@keyframes blast{to{transform:translateX(130vw)}}
+.cta{position:absolute;z-index:2;right:3vw;bottom:6vh;display:none}.go .cta{display:block;animation:up .5s var(--out) 2.1s both}@keyframes up{from{opacity:0;transform:translateY(40px)}}
+
+/* Results running past, as on a circuit's screens */
+.tape{overflow:clip;background:var(--red);color:#fff;padding:14px 0;white-space:nowrap;display:flex}.tape p{flex:none;font:italic 800 24px/1 Archivo;font-stretch:118%;text-transform:uppercase;animation:run 46s linear infinite}.tape em{opacity:.65;margin:0 34px 0 12px}@keyframes run{to{transform:translateX(-100%)}}
+
+/* 2. Races */
+.races{padding:9vh 0 12vh;background:var(--paper);color:var(--ink)}.races h2{font-size:min(12vw,190px);padding:0 3vw 5vh}
+.races a{position:relative;display:flex;align-items:center;gap:2vw;padding:1.1vw 3vw;border-top:2px solid var(--ink);color:inherit;text-decoration:none;overflow:clip;cursor:pointer}
+.races a::before{content:"";position:absolute;inset:0 -6vw;background:var(--c);transform:translateX(-112%) skewX(var(--slant));transition:transform .45s var(--out)}
+.races a>*{position:relative}.races .r{width:3.6em;flex:none;white-space:nowrap;font-weight:700}.races a .big{line-height:1}.races .big{font-size:clamp(34px,6.2vw,104px);transition:transform .45s var(--out)}
+.races .w{margin-left:auto;text-align:right;font-weight:600}.races img{position:absolute;right:20vw;top:50%;width:clamp(120px,21vw,330px);translate:0 -50%;transform:translateX(-110vw);transition:transform .6s var(--out)}
+.races a:is(.hot,:hover)::before{transform:skewX(var(--slant))}.races a:is(.hot,:hover){color:var(--o)}.races a:is(.hot,:hover) .big{transform:translateX(1.4vw)}.races a:is(.hot,:hover) img{transform:none}
+
+/* 3. Guess */
+.guess{position:relative;min-height:100svh;overflow:clip;background:var(--team);color:var(--on);display:flex;flex-direction:column;justify-content:space-between;padding:4vh 3vw 4vh}
+.slab{position:absolute;top:-10%;height:120%;background:#000;opacity:.13;transform:skewX(var(--slant))}.s1{left:46%;width:22%}.s2{left:72%;width:7%}
+.num{position:absolute;right:1vw;top:-3vh;font-size:min(50vw,92svh);color:transparent;-webkit-text-stroke:4px var(--on);opacity:.35}
+.guess h2{position:relative;font-size:min(10.4vw,20svh);z-index:2}.guess h2 small{display:block;font:700 18px/1.3 Archivo;letter-spacing:0;text-transform:none;font-style:normal;margin-bottom:18px}
+.hero{position:relative;z-index:1;align-self:flex-end;width:min(64vw,1080px);margin:-5vh 2vw -1vh 0}.hero img{width:100%;display:block;rotate:-7deg}
+.in .hero{animation:arrive .8s var(--out)}@keyframes arrive{from{transform:translateX(-120vw)}}.in h2 span{display:block;animation:slam .6s var(--out)}.in .num{animation:numin .7s var(--out)}@keyframes numin{from{transform:translateX(40vw);opacity:0}}
+.slots{position:relative;z-index:2;display:flex;gap:5px;margin-bottom:22px}.slots button{flex:1;min-width:0;min-height:clamp(44px,8vh,76px);padding:0;font-size:clamp(11px,1.5vw,24px);background:rgb(0 0 0/.16);color:inherit;clip-path:none;transform:skewX(var(--slant))}
+.slots button:hover{background:rgb(0 0 0/.32)}.slots .start-at{box-shadow:inset 0 0 0 3px currentColor}.slots .pick{background:var(--on);color:var(--team)}.slots .real{background:var(--on);color:var(--team)}.told .slots .pick:not(.real){background:none;color:inherit;box-shadow:inset 0 0 0 3px currentColor}.told .slots .start-at:not(.pick){box-shadow:none}
+.acts{position:relative;z-index:2;display:flex;gap:12px;flex-wrap:wrap;align-items:center}.acts button{background:var(--on);color:var(--team)}.acts .alt{background:none;color:inherit}
+.told h2{font-size:min(15vw,30svh)}
+@media(max-width:700px){.title{font-size:18.6vw}.field b{width:60vw}.races .w{display:none}.races img{right:-4vw}.hero{width:108vw;margin:0 -12vw 0 0}.guess h2{font-size:12vw}.guess h2 small{font-size:16px}.slots{flex-wrap:wrap}.slots button{flex:0 0 calc(9.09% - 5px)}.cta{bottom:auto;top:20px}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.field{display:none}}
+</style>
+<section class="start"><video src="fast.mp4" muted loop playsinline preload="auto"></video><div class="lights"><i></i><i></i><i></i><i></i><i></i></div><div class="field"></div><h1 class="title big"><span>Race</span><span>Story</span></h1><div class="cta"><button onclick="document.querySelector('.races').scrollIntoView({behavior:'smooth'})">Pick a race</button></div></section>
+<div class="tape" aria-hidden="true"></div>
+<section class="races"><h2 class="big">23 races</h2><div class="list"></div></section>
+<section class="guess"><div class="slab s1"></div><div class="slab s2"></div><div class="num big"></div><h2 class="big"></h2><div class="hero"><img alt=""></div><div><div class="slots"></div><div class="acts"></div></div></section>
+<script>
+const $=q=>document.querySelector(q),still=matchMedia('(prefers-reduced-motion:reduce)').matches,wait=t=>new Promise(r=>setTimeout(r,t));
+const T={'Mercedes':['mercedes','#12d3b8'],'Red Bull Racing':['red-bull','#2036e8'],'Ferrari':['ferrari','#f0121c'],'McLaren':['mclaren','#ff8000'],'Alpine':['alpine','#ff7fc2'],'Racing Bulls':['racing-bulls','#5f86ff'],'Audi':['audi','#d5d9dd'],'Williams':['williams','#1a73ff'],'Haas F1 Team':['haas','#f2f2f2'],'Cadillac':['cadillac','#e0b65c'],'Aston Martin':['aston-martin','#0b9a74']};
+const on=c=>{const n=parseInt(c.slice(1),16);return (.3*(n>>16)+.59*(n>>8&255)+.11*(n&255))>118?'#0b0b0d':'#ffffff'},car=t=>`cars/${T[t][0]}.webp`,ord=n=>n+(['th','st','nd','rd'][n%100>10&&n%100<14?0:n%10]||'th');
+const NUM={ALB:23,ALO:14,ANT:12,BEA:87,BOR:5,BOT:77,COL:43,GAS:10,HAD:6,HAM:44,HUL:27,LAW:30,LEC:16,LIN:41,NOR:1,OCO:31,PER:11,PIA:81,RUS:63,SAI:55,STR:18,TSU:22,VER:3};
+$('.field').innerHTML=Object.keys(T).map((t,i)=>`<b style="top:${[58,30,72,12,46,80,22,64,38,4,52][i]}%;--d:${.62+(i*37%50)/100}s;--w:${(i*.06).toFixed(2)}s">${`<img src="${car(t)}" alt="">`.repeat(3)}</b>`).join('');
+(async()=>{const L=[...document.querySelectorAll('.lights i')],v=$('video');if(!still){await wait(500);for(const l of L){l.classList.add('on');await wait(480)}await wait(650)}document.body.classList.add('go');v.currentTime=0;if(!still)v.play()})();
+(async()=>{const S=await(await fetch('../../races/season-2026.json')).json();
+ $('.tape').innerHTML=`<p>${S.races.map(r=>`${r.place} ${r.surname}<em>${ord(r.grid)} to 1st</em>`).join('')}</p>`.repeat(2);
+ $('.list').innerHTML=[...S.races].reverse().map(r=>{const c=T[r.team][1];return`<a style="--c:${c};--o:${on(c)}"><span class="r">${new Date(r.date+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'})}</span><span class="big">${r.place}</span><img src="${car(r.team)}" alt=""><span class="w">${r.surname}<br>${ord(r.grid)} to 1st</span></a>`}).join('');
+ const R=await(await fetch('../../races/2026-monza/race.json')).json(),D=R.drivers,G=['ANT','HAM','NOR','GAS','VER','COL'];let k=0,g=0;
+ const show=()=>{const d=D.find(x=>x.code===G[k%G.length]),c=T[d.team][1],s=$('.guess'),last=d.name.split(' ').slice(1).join(' ');s.style.setProperty('--team',c);s.style.setProperty('--on',on(c));s.className='guess';void s.offsetWidth;s.classList.add('in');
+  $('.num').textContent=NUM[d.code];$('.hero img').src=car(d.team);$('.guess h2').innerHTML=`<small>Monza 2026. Starts ${ord(d.grid)} of ${D.length}. Where does it end?</small><span>${last}</span>`;g=0;
+  $('.slots').innerHTML=D.map((_,i)=>`<button class="${i+1===d.grid?'start-at':''}" aria-label="${ord(i+1)}">${i+1}</button>`).join('');
+  const B=[...document.querySelectorAll('.slots button')];B.forEach((b,i)=>b.onclick=()=>{if(s.classList.contains('told'))return;g=i+1;B.forEach(x=>x.classList.toggle('pick',x===b));acts()});
+  const acts=()=>{$('.acts').innerHTML=`<button ${g?'':'disabled style="opacity:.45"'}>${g?`I say ${ord(g)}`:'Pick a place'}</button><button class="alt">Another driver</button>`;const[a,b]=$('.acts').children;b.onclick=()=>{k++;show()};a.onclick=async()=>{s.classList.add('told');const h=$('.guess h2 span')||$('.guess h2');const end=d.finish||D.length;for(let n=d.grid;!still&&n!==end;n+=Math.sign(end-n)){h.textContent=ord(n);B.forEach((x,i)=>x.classList.toggle('real',i+1===n));await wait(55)}h.textContent=d.finish?ord(d.finish):'Out';B.forEach((x,i)=>x.classList.toggle('real',i+1===end));$('.guess h2 small').textContent=`${last}, ${d.finish===g?'exactly as you said':`you said ${ord(g)}`}`;a.textContent='Watch how'}};acts()};show();
+})();
+</script></html>

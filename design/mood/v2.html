@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Race Story, study 2</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@900&family=Sofia+Sans:wght@400..700&display=block">
+<style>
+/* After the Nike system in the design library: photographs and colour speak, everything else is black, white and one grey. */
+:root{--ink:#111;--paper:#fff;--cloud:#f5f5f5;--mute:#707072;--line:#cacacb;--red:#d30005;--head:"Sofia Sans Extra Condensed",Impact,sans-serif;--text:"Sofia Sans",Helvetica,sans-serif;--edge:clamp(16px,2.8vw,48px);--out:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;margin:0}html,body{overflow-x:clip}body{font:500 18px/1.4 var(--text);color:var(--ink);background:var(--paper)}a{color:inherit;text-decoration:none}
+.head{font-family:var(--head);font-weight:900;text-transform:uppercase;line-height:.8;letter-spacing:-.01em}
+.h2{font-size:clamp(64px,10vw,176px)}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;border:0;border-radius:30px;font:600 18px/1 var(--text);background:var(--paper);color:var(--ink);cursor:pointer;transition:transform .12s;white-space:nowrap}
+.pill:active{transform:scale(.96)}.pill.dark{background:var(--ink);color:var(--paper)}.pill[disabled]{opacity:.35;cursor:default}:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+
+.open{position:relative;height:100svh;min-height:560px;background:#000;color:var(--paper);display:flex;flex-direction:column;justify-content:space-between;overflow:clip}
+.open video{filter:contrast(1.12) saturate(1.15) brightness(.9);position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.open>:not(video){position:relative}
+nav{display:flex;gap:28px;padding:22px var(--edge);font-weight:600}nav a:first-child{margin-right:auto}nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.open .foot{padding:0 var(--edge) 28px}.fit{white-space:nowrap;display:block;transform-origin:0 100%}
+.row{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:22px}.row p{font-size:20px;max-width:34em}
+
+.line{height:260vh;position:relative}.stick{position:sticky;top:0;height:100svh;min-height:560px;display:flex;flex-direction:column;overflow:clip;padding-top:var(--edge)}
+.line .top{display:flex;justify-content:space-between;align-items:flex-start;gap:30px;padding:0 var(--edge) 26px}.line .top p{max-width:21em;font-size:20px}
+.lanes{position:relative;flex:1;display:grid;grid-template-rows:repeat(5,1fr);border-top:1px solid var(--line)}
+.lane{position:relative;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 var(--edge);overflow:clip}
+.lane b{font-family:var(--head);font-weight:900;font-size:clamp(30px,5vw,84px);line-height:.9;text-transform:uppercase}.lane span{margin-left:auto;font-size:clamp(17px,1.7vw,26px);font-weight:600;font-variant-numeric:tabular-nums;opacity:0}.lane.in span{opacity:1}
+.lane img{position:absolute;left:0;top:50%;height:86%;will-change:transform}
+.flag{position:absolute;left:66vw;top:0;bottom:0;width:clamp(16px,2.2vw,36px);background:conic-gradient(var(--ink) 25%,var(--paper) 0 50%,var(--ink) 0 75%,var(--paper) 0) 0 0/100% clamp(16px,2.2vw,36px)}
+
+.races{padding:clamp(72px,10vw,150px) var(--edge)}.races .h2{margin-bottom:clamp(24px,3vw,48px)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.grid a{background:var(--cloud);padding:20px;display:flex;flex-direction:column;min-width:0;transition:background-color .15s,color .15s}.grid .head{font-size:clamp(34px,3.7vw,62px);line-height:.85}.grid p{margin-top:6px}.grid p:last-child{color:var(--mute)}
+.grid svg{width:100%;aspect-ratio:1.25;margin-top:20px;overflow:visible}.grid path{fill:none;stroke:currentColor;stroke-width:22;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+.grid a:is(:hover,:focus-visible,.hot){background:var(--c);color:var(--o)}.grid a:is(:hover,:focus-visible,.hot) p:last-child{color:inherit}.grid a:is(:hover,:focus-visible,.hot) path{animation:lap .9s cubic-bezier(.45,0,.15,1)}@keyframes lap{from{stroke-dashoffset:1}}
+
+.guess{background:var(--c);color:var(--o);min-height:100svh;padding:var(--edge) var(--edge) 32px;display:flex;flex-direction:column;position:relative;overflow:clip}
+.guess .ask{font-size:clamp(20px,2vw,30px);font-weight:600;line-height:1.25;margin-bottom:18px}.name{height:min(40vh,30vw);display:flex;align-items:flex-start}.name span{display:block;white-space:nowrap;line-height:.74;padding-top:.04em}
+.guess .car{width:min(72vw,112vh);margin:min(-12vh,-5vw) -3vw 0 auto;display:block;position:relative;z-index:1}.in .car{animation:park .7s var(--out)}@keyframes park{from{transform:translateX(-120vw)}}
+.slots{display:grid;grid-template-columns:repeat(22,1fr);margin:auto 0 22px;padding-bottom:22px;position:relative;z-index:2}.slots button{height:50px;margin:0 3px;border:3px solid currentColor;border-right:0;border-bottom-width:0;border-top-width:0;background:none;color:inherit;font:700 18px/1 var(--text);cursor:pointer;padding:0;font-variant-numeric:tabular-nums;border-right:3px solid;border-top:3px solid}
+.slots button:nth-child(even){transform:translateY(22px)}.slots button:hover{background:color-mix(in srgb,var(--o) 18%,transparent)}.slots .pick{background:var(--o);color:var(--c);border-color:var(--o)}.slots .real{background:var(--red);color:#fff;border-color:var(--red)}.ferrari .slots .real{background:var(--ink);border-color:var(--ink)}
+.acts{display:flex;gap:10px;align-items:center;min-height:52px;z-index:2}.acts .pill{background:var(--o);color:var(--c)}.acts .text{background:none;color:inherit;text-decoration:underline;text-underline-offset:5px;padding:0 16px}
+.lights{display:flex;gap:8px;margin-left:auto}.lights i{width:36px;height:36px;border-radius:50%;background:var(--ink)}.lights i.on{background:#ff1e14}
+footer{padding:36px var(--edge);display:flex;justify-content:space-between;gap:24px;font-size:16px;color:var(--mute)}
+@media(max-width:760px){nav{gap:18px}.row{flex-direction:column;align-items:flex-start;gap:18px}.row p{font-size:18px}.line .top{flex-direction:column;gap:14px}.line .top p{font-size:18px}.lane img{height:70%}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid a{padding:14px}.grid p{font-size:16px}
+.name{height:38vw}.guess .car{width:125vw;margin:6vh -42vw 5vh auto}.slots{grid-template-columns:repeat(11,1fr);row-gap:26px}.slots button{height:46px;margin:0 2px;font-size:16px}.slots button:nth-child(even){transform:translateY(12px)}.acts{flex-wrap:wrap}.lights{margin:0;width:100%;order:-1}footer{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.line{height:auto}.stick{position:relative}}
+</style>
+<header class="open"><video muted loop playsinline autoplay preload="auto"></video><nav><a href="#">Race Story</a><a href="#races">Races</a><a href="#guess">Guess</a></nav>
+<div class="foot"><h1 class="head"></h1><div class="row"><p>Pick a Formula 1 race, follow any driver, and see how they got to the finish.</p><a class="pill" href="#races">Pick a race</a></div></div></header>
+<section class="line"><div class="stick"><div class="top"><h2 class="head h2">Five cars<br>in 2.9 seconds</h2><p>Las Vegas, after 50 laps. Scroll to bring them over the finish line. The gaps between the cars are the real ones.</p></div><div class="lanes"></div></div></section>
+<section class="races" id="races"><h2 class="head h2">All 23 races of 2026</h2><div class="grid"></div></section>
+<section class="guess" id="guess"><p class="ask"></p><h2 class="head name"><span></span></h2><img class="car" alt=""><div class="slots"></div><div class="acts"></div></section>
+<footer><span>Opening film recorded from the grandstand in Las Vegas.</span><span>Race data from FastF1. Not connected with Formula 1.</span></footer>
+<script>
+const $=(q,e=document)=>e.querySelector(q),$$=(q,e=document)=>[...e.querySelectorAll(q)],still=matchMedia('(prefers-reduced-motion:reduce)').matches,small=innerWidth<innerHeight*.8,wait=t=>new Promise(r=>setTimeout(r,t)),ord=n=>n+({1:'st',2:'nd',3:'rd'}[n%100>10&&n%100<14?0:n%10]||'th'),SITE='http://localhost:3010/';
+const T={'Mercedes':['mercedes','#00d7b6'],'Red Bull Racing':['red-bull','#1e41c8'],'Ferrari':['ferrari','#e3000f'],'McLaren':['mclaren','#ff8000'],'Alpine':['alpine','#ff87bc'],'Racing Bulls':['racing-bulls','#6692ff'],'Audi':['audi','#c9ced2'],'Williams':['williams','#1868db'],'Haas F1 Team':['haas','#dcdcdc'],'Cadillac':['cadillac','#d8b465'],'Aston Martin':['aston-martin','#00755e']};
+const lum=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0),on=c=>(lum(c)+.05)/.056>1.05/(lum(c)+.05)?'#111111':'#ffffff',car=t=>`cars/${T[t][0]}.webp`;
+/** Sets a line so that it runs from edge to edge, but never taller than `most`. */
+const fit=(el,room,most=1e9)=>{el.style.fontSize='100px';el.style.display='inline-block';el.style.fontSize=Math.min(most,100*room/el.getBoundingClientRect().width)+'px';el.style.display='block'};
+const v=$('video');v.poster=small?'tall.jpg':'wide.jpg';v.src=small?'tall.mp4':'wide.mp4';if(still)v.removeAttribute('autoplay'),v.pause();
+$('h1').innerHTML=(small?['Every lap','of 2026']:['Every lap of 2026']).map(t=>`<span class="fit">${t}</span>`).join('');
+Promise.all([fetch('data.json').then(r=>r.json()),document.fonts.load('900 40px "Sofia Sans Extra Condensed"')]).then(([D])=>{
+ const room=()=>$('.foot').clientWidth-2*parseFloat(getComputedStyle($('.foot')).paddingLeft);
+ $('.lanes').innerHTML='<div class="flag"></div>'+D.vegas.map((d,i)=>`<div class="lane"><b>${d.name}</b><span>${i?`+${d.time.toFixed(1)} seconds`:'Winner'}</span></div>`).join('');
+ $$('.lane').forEach((l,i)=>l.insertAdjacentHTML('beforeend',`<img src="${car(D.vegas[i].team)}" alt="">`));
+ const lanes=$$('.lane'),last=D.vegas.at(-1).time;
+ const run=()=>{const b=$('.line').getBoundingClientRect(),p=still?1:Math.min(1,Math.max(0,-b.top/(b.height-innerHeight))),t=-.25+p*(last+.35),W=innerWidth,pace=W*.42,end=$('.flag').offsetLeft;lanes.forEach((l,i)=>{const im=l.lastChild,gap=i?D.vegas[i].time:0;im.style.transform=`translate(${end+(t-gap)*pace-im.clientWidth}px,-50%)`;l.classList.toggle('in',t>=gap)})};
+ $('.grid').innerHTML=[...D.races].reverse().map(r=>{const c=T[r.team][1];return`<a href="${SITE+r.slug}/replay" style="--c:${c};--o:${on(c)}"><h3 class="head">${r.place}</h3><p>${new Date(r.date+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric'})}</p><svg viewBox="0 0 1000 1000" aria-hidden="true"><path pathLength="1" d="${r.line}"/></svg><p>${r.who} won from ${ord(r.grid)}</p></a>`}).join('');
+ const G=['ANT','HAM','NOR','GAS','VER','SAI','LAW'];let k=0,g=0;const s=$('.guess'),who=()=>D.monza.find(x=>x.code===G[k%G.length]);
+ const big=t=>{const e=$('.name span');e.textContent=t;fit(e,room(),$('.name').clientHeight/.74)};
+ const acts=h=>{$('.acts').innerHTML=h};
+ const show=()=>{const d=who(),c=T[d.team][1];g=0;s.style.cssText=`--c:${c};--o:${on(c)}`;s.className='guess '+T[d.team][0];void s.offsetWidth;s.classList.add('in');$('.car').src=car(d.team);big(d.name);$('.ask').textContent=`Monza. ${d.first} starts ${ord(d.grid)} of 22. Where will they finish?`;
+  $('.slots').innerHTML=D.monza.map((_,i)=>`<button aria-label="${ord(i+1)}">${i+1}</button>`).join('');const B=$$('.slots button');B.forEach((b,i)=>b.onclick=()=>{if(s.dataset.busy)return;g=i+1;B.forEach(x=>x.classList.toggle('pick',x===b));ready()});ready()};
+ const other=()=>{if(!s.dataset.busy){k++;show()}};
+ const ready=()=>{acts(`<button class="pill" ${g?'':'disabled'}>${g?`Guess ${ord(g)}`:'Pick a place'}</button><button class="pill text">Another driver</button>`);const[a,b]=$('.acts').children;b.onclick=other;a.onclick=tell};
+ const tell=async()=>{const d=who(),B=$$('.slots button');s.dataset.busy=1;acts(`<div class="lights">${'<i></i>'.repeat(5)}</div>`);if(!still){for(const l of $$('.lights i')){await wait(260);l.classList.add('on')}await wait(520);$$('.lights i').forEach(l=>l.classList.remove('on'))}
+  for(let n=d.grid;!still&&n!==d.finish;n+=Math.sign(d.finish-n)){big(ord(n));B.forEach((x,i)=>x.classList.toggle('real',i+1===n));await wait(60)}
+  big(ord(d.finish));B.forEach((x,i)=>x.classList.toggle('real',i+1===d.finish));$('.ask').textContent=`${d.first} started ${ord(d.grid)} and finished ${ord(d.finish)}. ${g===d.finish?'You got it.':`You said ${ord(g)}.`}`;
+  acts(`<a class="pill" href="${SITE}2026-monza/replay?driver=${d.code}">See how it happened</a><button class="pill text">Another driver</button>`);delete s.dataset.busy;$('.acts button').onclick=other};
+ const size=()=>{$$('.fit').forEach(e=>fit(e,room(),innerHeight*.5));big($('.name span').textContent);run()};show();size();addEventListener('resize',size);addEventListener('scroll',run,{passive:true});$$('.lane img').forEach(i=>i.onload=run);document.body.dataset.ready=1});
+</script></html>

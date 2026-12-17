@@ -2,14 +2,14 @@
 import { useEffect, useRef, useState } from "react";
 
 /** The bar along the top: the name of the series, which leads to every story, and this story's chapters.
- *  `late` leaves the name out until the page's opening has brought it there. */
-export function Nav({ chapters, late }: { chapters: [id: string, name: string][]; late?: boolean }) {
+ *  `few` is for a page with only a few links, which then stay out of the menu on a phone. */
+export function Nav({ chapters, few }: { chapters: [id: string, name: string][]; few?: boolean }) {
   const [solid, setSolid] = useState(false);
   const [here, setHere] = useState("");
   const menu = useRef<HTMLDetailsElement>(null);
   useEffect(() => {
     const read = () => {
-      setSolid(window.scrollY > window.innerHeight - 56);
+      setSolid(window.scrollY > window.innerHeight - 60);
       const passed = chapters.filter(([id]) => document.getElementById(id)!.getBoundingClientRect().top < window.innerHeight / 2);
       setHere(passed.at(-1)?.[0] ?? "");
     };
@@ -25,10 +25,10 @@ export function Nav({ chapters, late }: { chapters: [id: string, name: string][]
   return (
     <header className={solid ? "nav solid" : "nav"}>
       <nav className="wrap" aria-label="Chapters">
-        <a className="mark" href="/" style={late && !solid ? { visibility: "hidden" } : undefined}>Race Story</a>
+        <a className="mark" href="/">Race Story</a>
         {links.length > 0 && <>
-          <ul className="links">{links}</ul>
-          <details ref={menu}><summary>Menu</summary><ul>{links}</ul></details>
+          <ul className={few ? "links few" : "links"}>{links}</ul>
+          {!few && <details ref={menu}><summary>Menu</summary><ul>{links}</ul></details>}
         </>}
       </nav>
     </header>

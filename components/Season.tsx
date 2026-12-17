@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { carImage } from "@/lib/livery";
+import { bigCar, teamStyle } from "@/lib/livery";
 import { clamp, ordinal } from "@/lib/race";
 import { type Year, climb, sumUp } from "@/lib/season";
 
@@ -24,18 +24,19 @@ export function Season({ title, text, races, cars, links, named, years }: { titl
     history.replaceState(null, "", code ? `?season=${code}#season` : location.pathname);
   };
   const at = (n: number) => (clamp(n, 1, cars) - 1) / (cars - 1);
+  const team = year?.runs.findLast((r) => r)?.team;
   const best = year ? climb(year) : -1;
 
   return (
-    <section className="front wrap" id="season" aria-labelledby="season-title">
+    <section className={team ? "front team" : "front dark"} style={team ? teamStyle(team) : undefined} id="season" aria-labelledby="season-title">
       <div className="front-chart">
         <h2 className="heading" id="season-title">{year ? `${year.surname}’s season` : title}</h2>
-        <label>Show <select value={who} onChange={(e) => choose(e.target.value)}>
-          <option value="">Every winner</option>
-          {years.map((y) => <option key={y.code} value={y.code}>{y.name}</option>)}
-        </select></label>
-        <p className="quiet" aria-live="polite">{year ? sumUp(year, races.map((r) => r.place)) : text}</p>
-        {year && <p className="quiet small">Each car is where {year.surname} finished, and the ring is the start. A faded car did not finish.</p>}
+        <p aria-live="polite">{year ? sumUp(year, races.map((r) => r.place)) : text}</p>
+        {year && <p className="quiet small">Each car is where {year.surname} finished, and the ring is the start, where it was more than three places away. A faded car did not finish.</p>}
+      </div>
+      <div className="front-names" role="group" aria-label="Whose season to show">
+        <button aria-pressed={!who} onClick={() => choose("")}>Every winner</button>
+        {years.map((y) => <button key={y.code} aria-pressed={who === y.code} aria-label={y.name} onClick={() => choose(y.code)}>{y.surname}</button>)}
       </div>
       <figure className={year ? "season one" : "season"}>
         <div className="season-axis small quiet" aria-hidden><span>{year ? "1st" : "Started 1st"}</span><span>{ordinal(cars)}</span></div>
@@ -50,10 +51,10 @@ export function Season({ title, text, races, cars, links, named, years }: { titl
                 <span className="season-lane" style={{ "--at": at(car ?? 1).toFixed(4), "--start": at(run?.grid ?? 1).toFixed(4), "--top": top.toFixed(4), "--long": long.toFixed(4) } as React.CSSProperties}>
                   {run && <>
                     <span className={year && run.finish && run.finish > run.grid ? "season-climb lost" : "season-climb"} />
-                    {/* A start one place away would hide under the car */}
-                    {year && run.finish && Math.abs(run.grid - run.finish) > 1 && <span className="season-start" />}
+                    {/* A start close to the finish would hide under the car */}
+                    {year && run.finish && Math.abs(run.grid - run.finish) > 3 && <span className="season-start" />}
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img className={run.finish ? "season-car" : "season-car out"} src={carImage(run.team)} alt="" width={640} height={256} draggable={false} />
+                    <img className={run.finish ? "season-car" : "season-car out"} src={bigCar(run.team)} alt="" width={1174} height={419} draggable={false} />
                   </>}
                 </span>
                 {year && <span className="season-end small num">{run ? (run.finish ? ordinal(run.finish) : "Out") : "–"}</span>}
@@ -64,7 +65,7 @@ export function Season({ title, text, races, cars, links, named, years }: { titl
               : !run ? `${year.name} did not race.` : `${year.name} started ${ordinal(run.grid)} and ${run.finish ? `finished ${ordinal(run.finish)}` : "did not finish"}.`);
             const label = year ? i === best || ((i === 0 || i === races.length - 1) && Math.abs(i - best) > 1) : r.grid > 3 || named.includes(r.date);
             return (
-              <li key={r.round} className={[href && run && "told", label && "far"].filter(Boolean).join(" ")}>
+              <li key={r.round} style={year ? undefined : teamStyle(r.team)} className={[href && run && "told", label && "far"].filter(Boolean).join(" ")}>
                 {href && run ? <a href={href} aria-label={`${said} Watch the race.`}>{body}</a> : <div role="img" aria-label={said}>{body}</div>}
               </li>
             );

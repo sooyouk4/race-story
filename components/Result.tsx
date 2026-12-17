@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Car } from "./Car";
+import { teamStyle } from "@/lib/livery";
 import type { Driver } from "@/lib/race";
 import { useRace } from "@/lib/RaceContext";
 import { highlights } from "@/races/highlights";
@@ -25,7 +26,7 @@ export function Result({ title, link }: { title: string; link?: { href: string; 
         <thead className="small"><tr><th scope="col">Finished</th><th scope="col">Driver</th><th scope="col">Started</th><th scope="col">Time</th></tr></thead>
         <tbody>
           {drivers.map((d) => (
-            <tr key={d.code} className={d.code === hero ? "hero" : undefined}>
+            <tr key={d.code} className={d.code === hero ? "hero team" : undefined} style={d.code === hero ? teamStyle(d.team) : undefined}>
               <td>{d.finish ?? <span aria-label="Did not finish">–</span>}</td>
               <th scope="row"><div><Car code={d.code} /><span>{d.name}</span><span className="small">{d.team}</span></div></th>
               <td>{d.grid}</td>

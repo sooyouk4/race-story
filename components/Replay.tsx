@@ -1,4 +1,5 @@
 "use client";
+import { teamStyle } from "@/lib/livery";
 import Image from "next/image";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Car, useCarImage } from "./Car";
@@ -231,7 +232,7 @@ function Player({ data, failed, first, play, pic, frame }: { data: Data | null; 
 
   return (
     <main className="replay">
-      <div className="replay-map" ref={view} onClick={pick}>
+      <div className={pic ? "replay-map dark" : "replay-map"} ref={view} onClick={pick}>
         <div className="replay-photo" ref={photo} style={{ opacity: data ? 1 : 0 }}>
           {pic && <Image src={pic.src} alt={pic.alt} width={1920} height={1080} sizes="200vw" preload draggable={false} />}
           <svg viewBox="0 0 1920 1080" aria-hidden><path className={pic ? "over" : "circuit"} style={{ "--wide": `${14 * unit}px` } as React.CSSProperties} d={`M${outline.map(([x, y]) => map(x, y).map((v) => v.toFixed(1)).join(" ")).join("L")}Z`} /></svg>
@@ -250,7 +251,7 @@ function Player({ data, failed, first, play, pic, frame }: { data: Data | null; 
 
       {moments[here] && <p className="replay-say" aria-live="off"><span className="num">Lap {moments[here].lap}</span>{moments[here].text}</p>}
 
-      <div className="replay-bar">
+      <div className="replay-bar team" style={teamStyle(driver(me).team)}>
         <div className="replay-keys">
           <button className="btn" onClick={toggle} disabled={!data}>{playing ? "Pause" : data && now >= data.end ? "Play again" : "Play"}</button>
           <div role="group" aria-label="Speed">{SPEEDS.map((v) => <button key={v} aria-pressed={speed === v} onClick={() => setSpeed(v)}>{v}×</button>)}</div>

@@ -59,7 +59,7 @@ export function Blocks({ blocks, all, first = 0 }: { blocks: Block[]; all: Block
       case "lap": return <Lap key={key} {...b} />;
       case "duel": return <Duel key={key} {...b} />;
       case "result": return <Result key={key} title={b.title} link={b.link} />;
-      case "statement": return <section key={key} className="wrap statement"><Focus text={b.text} /></section>;
+      case "statement": return <Focus key={key} text={b.text} />;
       case "notes": return (
         <section key={key} className="light">
           <div className="wrap block split">

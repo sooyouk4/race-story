@@ -1,8 +1,21 @@
-const files: Record<string, string> = {
-  "Mercedes": "mercedes", "Red Bull Racing": "red-bull", "Ferrari": "ferrari", "McLaren": "mclaren",
-  "Alpine": "alpine", "Racing Bulls": "racing-bulls", "Audi": "audi", "Williams": "williams",
-  "Haas F1 Team": "haas", "Cadillac": "cadillac", "Aston Martin": "aston-martin",
+/** Every team's car picture and colour. The colours are close to the ones the teams race in. */
+const teams: Record<string, [file: string, colour: string]> = {
+  "Mercedes": ["mercedes", "#00d7b6"], "Red Bull Racing": ["red-bull", "#1e41c8"], "Ferrari": ["ferrari", "#e3000f"], "McLaren": ["mclaren", "#ff8000"],
+  "Alpine": ["alpine", "#ff87bc"], "Racing Bulls": ["racing-bulls", "#6692ff"], "Audi": ["audi", "#c9ced2"], "Williams": ["williams", "#1868db"],
+  "Haas F1 Team": ["haas", "#dcdcdc"], "Cadillac": ["cadillac", "#d8b465"], "Aston Martin": ["aston-martin", "#00755e"],
 };
 
-/** Overhead picture of a team's car, nose to the right. Made by design/shots/make_cars.py. */
-export const carImage = (team: string) => `/cars/${files[team]}.webp`;
+/** Overhead picture of a team's car, nose to the right, with its shadow. Made by design/shots/make_cars.py. */
+export const carImage = (team: string) => `/cars/${teams[team][0]}.webp`;
+
+/** The same car large, cut out without a shadow: 1174 by 419. */
+export const bigCar = (team: string) => `/cars/big/${teams[team][0]}.webp`;
+
+const light = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+  .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+
+/** Black or white on a team's colour, whichever reads better. */
+export const onTeam = (team: string) => { const l = light(teams[team][1]); return (l + 0.05) / 0.056 > 1.05 / (l + 0.05) ? "black" : "white"; };
+
+/** Turns a part of the page into a team's colour. For `className="team"`. */
+export const teamStyle = (team: string) => ({ "--team": teams[team][1], "--on": onTeam(team) === "black" ? "#111111" : "#ffffff" }) as React.CSSProperties;

@@ -1,48 +1,46 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { setFilms, useFilms } from "@/lib/films";
-import { useProgress } from "@/lib/useProgress";
 
-/** The first thing anyone sees: races cut into fifteen seconds, with the name across the whole screen.
- *  Scrolling shrinks the film into a frame while the name flies up and becomes the one in the bar. */
-export function Opening({ text, children }: { text: string; children: React.ReactNode }) {
-  const [ref, scrolled] = useProgress<HTMLDivElement>();
-  // For someone who asked their device for less motion, the opening is a plain picture that scrolls away
-  const [calm, setCalm] = useState(false);
-  useEffect(() => { setCalm(window.matchMedia("(prefers-reduced-motion: reduce)").matches); }, []);
-  const p = calm ? 0 : scrolled;
-  const film = useRef<HTMLVideoElement>(null), name = useRef<HTMLHeadingElement>(null);
+const UPRIGHT = "(max-aspect-ratio: 4/5)";
+
+/** The first thing anyone sees: cars going past, filmed from the grandstand, with the title from edge to edge.
+ *  An upright screen gets the recordings as they were made, upright. */
+export function Opening({ title, text, children }: { title: [string, string]; text: string; children: React.ReactNode }) {
+  const film = useRef<HTMLVideoElement>(null);
+  const [seen, setSeen] = useState(true);
   const { playing } = useFilms();
-  const k = 1 - (1 - p) ** 2;
 
   useEffect(() => {
     const v = film.current!;
-    if (!v.src) v.src = `/home/opening${window.innerWidth < 768 ? "-720" : ""}.mp4`;
-    if (playing && p < 1) v.play().catch(() => {}); else v.pause();
-  }, [playing, p < 1]); // eslint-disable-line react-hooks/exhaustive-deps
-
+    const on = new IntersectionObserver(([e]) => setSeen(e.isIntersecting));
+    on.observe(v);
+    return () => on.disconnect();
+  }, []);
   useEffect(() => {
-    const el = name.current!, big = parseFloat(getComputedStyle(el).fontSize);
-    const middle = el.offsetTop + el.offsetHeight / 2;
-    el.style.transform = `translateY(${k * (28 - middle)}px) scale(${1 - k * (1 - 16 / big)})`;
-  }, [k]);
+    const v = film.current!;
+    if (!v.src) v.src = `/home/opening${window.matchMedia(UPRIGHT).matches ? "-tall" : ""}.mp4`;
+    if (playing && seen) v.play().catch(() => {}); else v.pause();
+  }, [playing, seen]);
 
   return (
-    <div ref={ref} className="opening" style={{ "--k": k.toFixed(4) } as React.CSSProperties}>
-      <div className="opening-stage">
-        <div className="opening-film">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/home/opening.jpg" alt="" />
-          <video ref={film} muted loop playsInline preload="auto" aria-hidden tabIndex={-1} />
-        </div>
-        <div className="opening-copy wrap">
-          <div className="opening-say" inert={p > 0.4}>
-            <p>{text}</p>
-            <div className="front-acts">{children}<button className="btn plain" onClick={() => setFilms({ playing: !playing })}>{playing ? "Pause film" : "Play film"}</button></div>
+    <header className="opening">
+      <picture>
+        <source media={UPRIGHT} srcSet="/home/opening-tall.jpg" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/home/opening.jpg" alt="Cars going past a grandstand at night, seen over the heads and phones of the crowd" />
+      </picture>
+      <video ref={film} muted loop playsInline preload="auto" aria-hidden tabIndex={-1} />
+      <div className="opening-copy">
+        <h1>{title[0]} <span>{title[1]}</span></h1>
+        <div className="opening-say">
+          <p>{text}</p>
+          <div className="acts">
+            <button className="btn plain" onClick={() => setFilms({ playing: !playing })}>{playing ? "Pause film" : "Play film"}</button>
+            {children}
           </div>
-          <h1 ref={name}>Race Story</h1>
         </div>
       </div>
-    </div>
+    </header>
   );
 }

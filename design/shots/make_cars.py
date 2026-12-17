@@ -40,6 +40,19 @@ for src in sorted(HERE.glob("sun-*.png")):
     card.save(OUT / f"{name}.webp", quality=88, method=6)
     print(name, (x0, y0, x1, y1), im.size, (OUT / f"{name}.webp").stat().st_size // 1024, "KB")
 
+# The same cars large, for the screens in a team's colour. No shadow: they lie on flat colour
+BIG = OUT / "big"; BIG.mkdir(exist_ok=True)
+for src in sorted(HERE.glob("car-*.png")):
+    name = src.stem[4:]; a = np.asarray(Image.open(src).convert("RGB")).astype(float)
+    green = np.median(a[:12].reshape(-1, 3), 0); most = np.maximum(a[..., 0], a[..., 2]); extra = a[..., 1] - most
+    alpha = 1 - np.clip((extra / (green[1] - max(green[0], green[2])) - .08) / .72, 0, 1)
+    rgb = np.clip((a - (1 - alpha)[..., None] * green) / np.maximum(alpha, .02)[..., None], 0, 255)
+    rgb[..., 1] = np.minimum(rgb[..., 1], np.maximum(rgb[..., 0], rgb[..., 2]) * (1.15 if name == "aston-martin" else 1))
+    if name == "aston-martin": rgb = np.where((alpha >= .98)[..., None], a, rgb)  # this one is green itself
+    im = Image.fromarray(np.dstack([rgb, alpha * 255]).round().clip(0, 255).astype("uint8"), "RGBA")
+    im.crop(im.getchannel("A").point(lambda v: 255 * (v > 90)).getbbox()).save(BIG / f"{name}.webp", quality=88, method=6)
+    print("big", name, (BIG / f"{name}.webp").stat().st_size // 1024, "KB")
+
 # The track surface behind the gap strip: levelled, made to repeat left to right, and darkened to sit on the page
 im = Image.open(HERE / "asphalt.png").convert("RGB").rotate(2.1, Image.BICUBIC)
 w, h = im.size; im = im.crop((60, round(h * .28), w - 60, round(h * .78)))
