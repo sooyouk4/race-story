@@ -6,15 +6,13 @@ export type Driver = { team: string;
   laps: number; time: number | null;
   /** Seconds the stewards added after the flag. */
   added: number;
+  status: "Finished" | "Lapped" | "Retired";
   /** A tyre of null was not recorded. */
   stints: { tyre: string | null; from: number; to: number }[];
   end: number[]; pos: (number | null)[]; gap: (number | null)[]; lap: (number | null)[];
 };
 /** Two cars over one short stretch, by driver code: metres into the lap, speed, and the line to draw each on in the photograph. */
 export type Clip = { id: string; lap: number; hz: number; from: number; at: Record<string, number[]>; speed: Record<string, number[]>; path: Record<string, number[]> };
-type Trace = { speed: number[]; throttle: number[]; brake: number[] };
-/** One average lap for each of the two, compared every `step` metres. `gain` is the story's driver's lead on the other in seconds. */
-export type LapData = { laps: [number, number]; step: number; length: number; gain: number[]; path: number[]; traces: Record<string, Trace>; corners: { name: string; from: number; to: number; gain: number }[] };
 
 /** What the page needs from race.json. The rest of the file (race control, track status) is for checking. */
 export type RaceData = {
@@ -25,12 +23,15 @@ export type RaceData = {
   /** The circuit as one lap of the story's driver, metres. */
   track: { outline: [number, number][] };
   duel?: Clip[];
-  lap?: LapData;
+  /** Every overtake the timing data can place: laps driven when it happened, metres, who passed whom, and 1 if for first place. */
+  passes?: [at: number, x: number, y: number, by: string, of: string, first: number][];
+  /** Seconds each car is behind the story's driver, every `every` laps from lap `from` on. Null when far away. */
+  chase?: { from: number; every: number; gaps: Record<string, (number | null)[]> };
 };
 
 export const pageData = (json: unknown): RaceData => {
-  const { meta, drivers, windows, duel, lap, track } = json as RaceData;
-  return { meta, drivers, windows, duel, lap, track: { outline: track.outline } };
+  const { meta, drivers, windows, duel, passes, chase, track } = json as RaceData;
+  return { meta, drivers, windows, duel, passes, chase, track: { outline: track.outline } };
 };
 
 /** 1 becomes 1st, 12 becomes 12th. */
@@ -66,6 +67,17 @@ export function makeRace(data: RaceData) {
     return rows.map((r) => ({ ...r, gap: r.gap - lead }));
   }
 
+  /** The same inside the laps that `chase` covers, for the cars near the story's driver. */
+  function insideAt(laps: number) {
+    const { from, every, gaps } = data.chase!, f = (laps - from) / every;
+    const rows = Object.entries(gaps).flatMap(([code, g]) => {
+      const i = clamp(Math.floor(f), 0, g.length - 2), a = g[i], b = g[i + 1];
+      return a == null || b == null ? [] : [{ code, gap: lerp(a, b, clamp(f - i)) }];
+    }).sort((a, b) => a.gap - b.gap);
+    const lead = rows[0]?.gap ?? 0;
+    return rows.map((r) => ({ ...r, gap: r.gap - lead }));
+  }
+
   const start = data.windows?.start ?? { t0: 0, hz: 1, cars: {} };
   const someone = Object.values(start.cars)[0] ?? [0, 0];
 
@@ -84,11 +96,11 @@ export function makeRace(data: RaceData) {
   };
 
   return {
-    meta: data.meta, drivers, duel: data.duel ?? [], lap: data.lap, outline: data.track.outline,
+    meta: data.meta, drivers, duel: data.duel ?? [], passes: data.passes ?? [], outline: data.track.outline,
     LAPS: data.meta.laps,
     /** Seconds covered by the recorded start window (laps 1 and 2). */
     START_LENGTH: (someone.length / 2 - 1) / start.hz,
-    driver, surname, gapAt, orderAt, startXY, tyreOn,
+    driver, surname, gapAt, orderAt, insideAt, startXY, tyreOn,
   };
 }
 

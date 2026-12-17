@@ -1,9 +1,10 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { Back, type Way } from "./Back";
 
 /** The bar along the top: the name of the series, which leads to every story, and this story's chapters.
  *  `few` is for a page with only a few links, which then stay out of the menu on a phone. */
-export function Nav({ chapters, few }: { chapters: [id: string, name: string][]; few?: boolean }) {
+export function Nav({ chapters, few, back, from }: { chapters: [id: string, name: string][]; few?: boolean; back?: Way; from?: Way[] }) {
   const [solid, setSolid] = useState(false);
   const [here, setHere] = useState("");
   const menu = useRef<HTMLDetailsElement>(null);
@@ -24,7 +25,8 @@ export function Nav({ chapters, few }: { chapters: [id: string, name: string][];
   ));
   return (
     <header className={solid ? "nav solid" : "nav"}>
-      <nav className="wrap" aria-label="Chapters">
+      <nav className={back ? "wrap three" : "wrap"} aria-label="Chapters">
+        {back && <Back {...back} from={from} />}
         <a className="mark" href="/">Race Story</a>
         {links.length > 0 && <>
           <ul className={few ? "links few" : "links"}>{links}</ul>

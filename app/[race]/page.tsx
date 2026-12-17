@@ -24,8 +24,8 @@ export default async function Page({ params }: Props) {
   const { story, data } = race;
   return (
     <RaceProvider data={data} cast={{ hero: story.hero, rival: story.rival, also: story.also }}>
-      <Nav chapters={chaptersOf(story.blocks).map((c) => [c.id, c.nav])} />
-      <main id="top"><Blocks blocks={story.blocks} all={story.blocks} /></main>
+      <Nav back={{ href: "/#stories", label: "All stories" }} from={[{ href: `/${story.slug}/result`, label: data.meta.circuit }]} chapters={chaptersOf(story.blocks).map((c) => [c.id, c.nav])} />
+      <main id="top"><Blocks blocks={story.blocks} /></main>
       <Footer />
     </RaceProvider>
   );

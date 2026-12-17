@@ -14,7 +14,7 @@ import gzip, json, re
 import numpy as np
 import pandas as pd
 import sparse
-from motion import Track, path
+from motion import Track, borrowed, path, trusted
 from race import ROOT, pick
 
 RACE, CONFIG = pick(); F = RACE / "full"
@@ -29,7 +29,7 @@ rc = pd.read_csv(F / "race_control.csv", parse_dates=["Time"]); T0 = pd.read_pic
 ZERO = laps.loc[laps.LapNumber == 1, "LapStartTime"].min().total_seconds()
 pos["t"] = pos.SessionTime.dt.total_seconds() - ZERO; st["t"] = st.Time.dt.total_seconds() - ZERO
 rc["t"] = (rc.Time - T0).dt.total_seconds() - ZERO
-xy = {c: g.drop_duplicates("t").sort_values("t") for c, g in pos.groupby("Driver")}
+xy = {c: g.drop_duplicates("t").sort_values("t") for c, g in trusted(pos, CONFIG.get("speed_from", [])).groupby("Driver")}
 END = max(d["end"][-1] for d in drivers if d["finish"]) + AFTER
 
 
@@ -42,7 +42,7 @@ def runs(mask, least):
 # Speed of every car, second by second: from the car itself, and from how far its position moved
 sec = np.arange(0, END, 1.0)
 speed = {c: np.hypot(np.diff(np.interp(sec, g.t, g.X)), np.diff(np.interp(sec, g.t, g.Y))) / 10 for c, g in xy.items()}
-car = pd.read_pickle(F / "car.pkl"); car["t"] = car.SessionTime.dt.total_seconds() - ZERO
+car = pd.read_pickle(F / "car.pkl"); car["t"] = car.SessionTime.dt.total_seconds() - ZERO; car = borrowed(car, CONFIG.get("speed_from", []))
 kmh = {c: g.drop_duplicates("t").sort_values("t") for c, g in car.groupby("Driver")}
 pace = {c: np.interp(sec, g.t, g.Speed) / 3.6 for c, g in kmh.items()}
 fine, poor = sparse.healthy(xy, kmh, drivers)

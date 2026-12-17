@@ -1,17 +1,13 @@
 import type { Metadata } from "next";
-import { Finish } from "@/components/Finish";
+import { Drivers } from "@/components/Drivers";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
 import { Opening } from "@/components/Opening";
 import { type RaceRow, Races } from "@/components/Races";
-import { Season } from "@/components/Season";
 import { Stories } from "@/components/Stories";
-import { ordinal } from "@/lib/race";
 import { circuitLine } from "@/lib/story";
 import { listed } from "@/races";
-import { highlights } from "@/races/highlights";
-import { findWatch, watches, yearsOf } from "@/races/replays";
-import season from "@/races/season-2026.json";
+import { YEAR, day, seasonDrivers, seasonRaces } from "@/races/season";
 
 const title = "Race Story";
 const description = "Pick a Formula 1 race, pick a driver, and see why they finished where they did.";
@@ -24,38 +20,24 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description, images },
 };
 
-const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-const day = (iso: string) => { const [, m, d] = iso.split("-").map(Number); return `${MONTHS[m - 1]} ${d}`; };
-
-// What the season chart says, read from the season so it stays true as races are added
-const front = season.races.filter((r) => r.grid <= 2).length;
-const far = season.races.reduce((a, r) => (r.grid > a.grid ? r : a));
-/** Every race of the season, newest first, with its story and its replay where there is one. */
-const rows = season.races.map((r) => ({ ...r, watch: watches.find((w) => w.data.meta.date === r.date), told: listed.find((s) => s.data.meta.date === r.date)?.story })).reverse();
-const links = Object.fromEntries(rows.flatMap((r) => (r.watch ? [[r.date, `/${r.watch.slug}/replay`]] : [])));
-const years = yearsOf(season.races.map((r) => r.date));
-
-const races: RaceRow[] = rows.filter((r) => r.watch || r.told).map((r) => ({
-  round: r.round, place: r.place, race: r.race, date: day(r.date), team: r.team, winner: r.surname, line: `won from ${ordinal(r.grid)}`,
-  watch: r.watch?.slug, story: r.told && `/${r.told.slug}`, video: highlights(r.date), circuit: r.watch && circuitLine(r.watch.data.track.outline),
+const races: RaceRow[] = seasonRaces.flatMap((r) => (r.watch ? [{
+  slug: r.watch.slug, place: r.place, race: r.race, date: day(r.date, true), team: r.team, winner: r.surname, circuit: circuitLine(r.watch.data.track.outline),
+}] : [])).reverse();
+const stories = listed.map(({ story, data }) => ({
+  slug: story.slug, title: story.card.title, team: data.drivers.find((d) => d.code === story.hero)!.team, place: seasonRaces.find((r) => r.date === data.meta.date)!.place,
 }));
-
-// The race I filmed for the opening ends with five cars close together
-const vegas = findWatch("2026-las-vegas")!;
-const close = vegas.data.drivers.slice(0, 5).map((d, i) => ({ code: d.code, surname: d.name.split(" ").slice(1).join(" "), team: d.team, gap: i ? d.time! : 0 }));
+const drivers = seasonDrivers.map(({ slug, name, surname, team, line }) => ({ slug, name, surname, team, line }));
+const most = seasonDrivers.reduce((a, d, i) => (d.wins > seasonDrivers[a].wins ? i : a), 0);
 
 export default function Home() {
   return (
     <>
-      <Nav chapters={[["races", "Races"], ["season", "Drivers"]]} few />
+      <Nav chapters={[["stories", "Stories"], ["races", "Races"], ["drivers", "Drivers"]]} few />
       <main id="top">
-        <Opening title={["Every lap", `of ${season.year}`]} text="Pick a Formula 1 race, follow any driver, and see how they got to the finish."><a className="btn" href="#races">Pick a race</a></Opening>
-        <Finish place={vegas.data.meta.circuit} laps={vegas.data.meta.laps} href={`/${vegas.slug}/replay`} cars={close} />
-        <Races title={`All ${races.length} races of ${season.year}`} rows={races} />
-        <Stories rows={listed.map(({ story, data }) => ({ slug: story.slug, place: data.meta.circuit, title: story.card.title, text: story.card.text, team: data.drivers.find((d) => d.code === story.hero)!.team }))} />
-        <Season title={`Where each ${season.year} winner started`}
-          text={`${front} of ${season.races.length} winners started first or second. In ${far.place}, ${far.surname} started ${ordinal(far.grid)}, and still won.`}
-          races={season.races} cars={season.cars} links={links} named={listed.map((s) => s.data.meta.date)} years={years} />
+        <Opening title={["Every lap", `of ${YEAR}`]} text="Pick a race, follow any driver, and see how they got to the finish."><a className="btn" href="#races">Pick a race</a></Opening>
+        <Stories title="Start with a story" rows={stories} />
+        <Races title={`All ${races.length} races`} rows={races} />
+        <Drivers title="Follow a driver" text="See every result of their season." rows={drivers} first={most} />
       </main>
       <Footer />
     </>

@@ -49,6 +49,21 @@ def capped(s, fast=95):
     return s[0] + np.cumsum(step)
 
 
+def borrowed(car, gaps):
+    """`car` with the speeds a car stopped sending replaced by those of the car behind it, at the same part of the track.
+    `gaps` comes from config.json ("speed_from"): how many seconds behind it was, from the live timing of those moments."""
+    for g in gaps:
+        its = car[car.Driver == g["like"]].sort_values("t"); k = (car.Driver == g["driver"]) & car.t.between(g["from"], g["to"])
+        car["Speed"] = car.Speed.astype(float).mask(k, np.interp(car.t + g["ahead"], its.t, its.Speed))
+    return car
+
+
+def trusted(pos, gaps):
+    """`pos` without the positions that came seconds late after such a stop ("late_until"), until they had caught up."""
+    for g in gaps: pos = pos[~((pos.Driver == g["driver"]) & pos.t.between(g["from"], g["late_until"]))]
+    return pos
+
+
 def path(track, pos_t, x, y, car_t, kmh, ends, until):
     """(t, xy in metres, distance driven) every STEP seconds from lights out. `ends` are the lap ends, None where missing."""
     t = np.arange(0, until + STEP, STEP); v = np.interp(t, car_t, kmh / 3.6)

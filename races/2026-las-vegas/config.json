@@ -3,5 +3,17 @@
   "round": 21,
   "event": "Las Vegas Grand Prix",
   "circuit": "Las Vegas",
-  "hero": "VER"
+  "hero": "VER",
+  "start_from_speed": true,
+  "start_after": 8,
+  "speed_from": [
+    {
+      "driver": "VER",
+      "like": "RUS",
+      "from": 31,
+      "to": 47,
+      "ahead": 1.05,
+      "late_until": 67
+    }
+  ]
 }

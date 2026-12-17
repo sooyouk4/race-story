@@ -1,23 +1,30 @@
+"use client";
+import { useEffect, useRef } from "react";
 import { teamStyle } from "@/lib/livery";
 
-export type RaceRow = { round: number; place: string; race: string; date: string; team: string; winner: string; line: string; watch?: string; story?: string; video?: string; circuit?: string };
+export type RaceRow = { slug: string; place: string; race: string; date: string; team: string; winner: string; circuit: string };
 
-/** Every race of the season with its circuit, Pointing at one puts it in the winner's colour and draws one lap. */
+/** Every race of the season as its circuit. The one pointed at comes up in the winner's colour and draws one lap.
+ *  A finger does not point, so on a touch screen it is whatever lies in the middle of the screen. */
 export function Races({ title, rows }: { title: string; rows: RaceRow[] }) {
+  const list = useRef<HTMLOListElement>(null);
+  useEffect(() => {
+    if (window.matchMedia("(hover: hover)").matches) return;
+    const on = new IntersectionObserver((all) => all.forEach((e) => e.target.classList.toggle("up", e.isIntersecting)), { rootMargin: "-50% 0px -50% 0px" });
+    for (const li of list.current!.children) on.observe(li);
+    return () => on.disconnect();
+  }, []);
   return (
     <section className="races" id="races" aria-labelledby="races-title">
       <h2 id="races-title" className="heading">{title}</h2>
-      <ol>
+      <ol ref={list}>
         {rows.map((r) => (
-          <li key={r.round} className="team" style={teamStyle(r.team)}>
-            <h3 className="card-title">{r.watch ? <a href={`/${r.watch}/replay`} aria-label={`Watch the ${r.race}`}>{r.place}</a> : r.place}</h3>
-            <p>{r.date}</p>
-            {r.circuit && <svg viewBox="0 0 1000 1000" aria-hidden><path d={r.circuit} pathLength={1} /></svg>}
-            <p className="races-won"><b>{r.winner}</b> {r.line}</p>
-            <p className="races-more">
-              {r.story && <a href={r.story} aria-label={`Read the story of the ${r.race}`}>Story</a>}
-              {r.video && <a href={r.video} target="_blank" rel="noreferrer" aria-label={`Official highlights of the ${r.race}, on YouTube`}>Highlights</a>}
-            </p>
+          <li key={r.slug} style={teamStyle(r.team)}>
+            <a href={`/${r.slug}/result`} aria-label={`${r.race}, ${r.date}, won by ${r.winner}`}>
+              <h3 className="card-title">{r.place}</h3>
+              <svg viewBox="0 0 1000 1000" aria-hidden><path d={r.circuit} pathLength={1} /></svg>
+              <p><span>{r.winner}</span><span>{r.date}</span></p>
+            </a>
           </li>
         ))}
       </ol>

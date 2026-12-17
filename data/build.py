@@ -124,15 +124,28 @@ def window(t0, t1, who, hz):
     return {"t0": round(float(t0), 2), "hz": hz, "cars": cars}
 
 
+def whole_start(t1, hz):
+    """The same window for a race whose recorded positions stop and jump in the first laps ("start_from_speed" in config.json):
+    each car's speed and lap ends carry it through the moments with no position (motion.py)."""
+    from motion import Track, borrowed, path, trusted
+    h = pos[(pos.Driver == HERO) & (pos.t > a[ol - 1]) & (pos.t <= a[ol])].drop_duplicates("t"); line = Track(h.X.to_numpy() / 10, h.Y.to_numpy() / 10)
+    car = pd.read_pickle(F / "car.pkl"); car["t"] = car.SessionTime.dt.total_seconds() - ZERO; car = borrowed(car, CONFIG.get("speed_from", [])); good = trusted(pos, CONFIG.get("speed_from", [])); t = np.arange(0, t1, 1 / hz); cars = {}
+    for d in drivers:
+        g, c = (q[q.Driver == d["code"]].drop_duplicates("t").sort_values("t") for q in (good, car))
+        u, xy, _ = path(line, g.t.to_numpy(), g.X.to_numpy() / 10, g.Y.to_numpy() / 10, c.t.to_numpy(), c.Speed.to_numpy(float), d["end"], t1 + 30)
+        cars[d["code"]] = np.column_stack([np.round(np.interp(t, u, xy[:, k])).astype(int) for k in (0, 1)]).ravel().tolist()
+    return {"t0": 0.0, "hz": hz, "cars": cars}
+
+
 out = {
     "meta": {"race": CONFIG["event"], "year": CONFIG["year"], "circuit": CONFIG["circuit"], "date": str(pd.Timestamp(T0).date()), "laps": int(META["total_laps"]), "source": "FastF1 3.10.0",
              "fallback": "OpenF1, only for keys ending in _openf1" + (f" and laps {json.loads((F / 'filled.json').read_text())['from_lap']} on, which FastF1 does not have" if (F / "filled.json").exists() else ""), "time": "seconds since lights out", "xy": "metres, flat pairs x,y", "noGapLaps": list(NO_GAP)},
     "drivers": drivers, "leader": [{"t": round(q.t, 1), "lap": int((lead.dt.total_seconds() - ZERO < q.t).sum() + 1), "code": q.Driver} for q in p1.itertuples()],
     "status": status, "control": control,
     "track": {"outline": outline, "from": [HERO, round(float(a[ol - 1]), 3), round(float(a[ol]), 3)], "corners": [[int(c.Number), round(c.X / 10), round(c.Y / 10)] for c in corners.itertuples()]},
-    "windows": {"start": window(0, a[2], res.Abbreviation, 2)}}
+    "windows": {"start": whole_start(a[2] + CONFIG.get("start_after", 0), 2) if CONFIG.get("start_from_speed") else window(0, a[2], res.Abbreviation, 2)}}
 if (RACE / "extra.py").exists():
-    sys.path.insert(0, str(RACE)); out |= importlib.import_module("extra").extras()
+    sys.path.insert(0, str(RACE)); out |= (lambda x: x.extras(drivers, status, out["track"]["from"]) if x.extras.__code__.co_argcount else x.extras())(importlib.import_module("extra"))
 DEST.parent.mkdir(parents=True, exist_ok=True)
 DEST.write_text(json.dumps(out, separators=(",", ":"), allow_nan=False))
 print(f"{DEST.stat().st_size / 1024:.0f} KB")

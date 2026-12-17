@@ -4,7 +4,7 @@ import { setFilms, useFilms } from "@/lib/films";
 
 const UPRIGHT = "(max-aspect-ratio: 4/5)";
 
-/** The first thing anyone sees: cars going past, filmed from the grandstand, with the title from edge to edge.
+/** The first thing anyone sees: cars going past, filmed from the grandstand, with the title in one corner.
  *  An upright screen gets the recordings as they were made, upright. */
 export function Opening({ title, text, children }: { title: [string, string]; text: string; children: React.ReactNode }) {
   const film = useRef<HTMLVideoElement>(null);

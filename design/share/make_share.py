@@ -11,6 +11,8 @@ H = Path(__file__).parent; ROOT = H.parents[1]
 SHARES = {
     "2026-monza": ("Nineteenth to first", "The 2026 Italian Grand Prix, explained", "straight", ("right", 330, 1500)),
     "2026-hungary": ("Norris wins Hungary", "The 2026 Hungarian Grand Prix, explained", "open", ("right", 90, 2400)),
+    "2026-las-vegas": ("352 overtakes", "The 2026 Las Vegas Grand Prix, explained", "open", ("right", 290, 2000)),
+    "2026-abu-dhabi": ("One pass to win", "The 2026 Abu Dhabi Grand Prix, explained", "open", ("right", 290, 2000)),
 }
 RACE = sys.argv[1] if len(sys.argv) > 1 else "2026-monza"
 TITLE, LINE, PHOTO, (SIDE, TOP, w) = SHARES[RACE]

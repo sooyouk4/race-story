@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Bar } from "@/components/Bar";
 import { Replay } from "@/components/Replay";
 import { RaceProvider } from "@/lib/RaceContext";
-import { highlights } from "@/races/highlights";
 import { findWatch, formBefore, watches } from "@/races/replays";
+import { seasonDrivers, seasonRaces } from "@/races/season";
 
 type Props = { params: Promise<{ race: string }> };
 
@@ -22,18 +23,12 @@ export default async function Page({ params }: Props) {
   const watch = findWatch((await params).race);
   if (!watch) notFound();
   const { slug, data, hero, frame, pic, story } = watch;
-  const video = highlights(data.meta.date);
+  const place = seasonRaces.find((r) => r.date === data.meta.date)?.place ?? data.meta.circuit;
   return (
     <RaceProvider data={data} cast={{ hero, rival: "", also: [] }}>
-      <header className="nav solid">
-        <nav className="wrap" aria-label="Site">
-          <a className="mark" href="/">Race Story</a>
-          <div className="nav-links">
-            {video && <a href={video} target="_blank" rel="noreferrer">Official highlights</a>}
-            {story ? <a href={`/${slug}`}>Read the story</a> : <a href="/#races">Every race</a>}
-          </div>
-        </nav>
-      </header>
+      <Bar back={{ href: `/${slug}/result`, label: place }} from={[{ href: `/${slug}`, label: "The story" }, ...seasonDrivers.map((d) => ({ href: `/drivers/${d.slug}`, label: d.surname }))]}>
+        {story && <a href={`/${slug}`}>Read the story</a>}
+      </Bar>
       <Replay slug={slug} frame={frame} pic={pic} form={formBefore(data.meta.date)} />
     </RaceProvider>
   );

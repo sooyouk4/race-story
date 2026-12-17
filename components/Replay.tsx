@@ -31,8 +31,8 @@ export function Replay({ slug, pic, frame, form }: { slug: string; pic?: Pic; fr
 
   useEffect(() => {
     const who = new URLSearchParams(location.search).get("driver")?.toUpperCase();
-    // Someone whose race says something: not the winner, whom the front page names, and not someone who stayed where they began
-    const far = drivers.filter((d) => d.finish && d.finish > 1 && d.code !== hero && Math.abs(d.finish - d.grid) > 2);
+    // Someone whose race says something: not the first three, whom the page of the race names, and not someone who stayed where they began
+    const far = drivers.filter((d) => d.finish && d.finish > 3 && d.code !== hero && Math.abs(d.finish - d.grid) > 2);
     setScene(who && drivers.some((d) => d.code === who) ? { watch: who, play: false } : { ask: (far[+meta.date.replace(/\D/g, "") % far.length] ?? drivers[1]).code });
     loadReplay(`/races/${slug}/replay.bin`).then(setData, () => setFailed(true));
   }, [slug, drivers, hero, meta.date]);
@@ -120,11 +120,11 @@ function Player({ data, failed, first, play, pic, frame }: { data: Data | null; 
     };
     // Above the car, or under it when that would run into the lap at the top
     const high = mine[1] * k - aim[1] * k + h / 2 - 48 < (w < 700 ? 92 : 0);
-    const up = put(0, me, lerp(24, 34, ease) * (high ? 1 : -1), true);
-    const ahead = put(1, order[i - 1], 34, ease > 0.9);
+    const up = put(0, me, lerp(28, 38, ease) * (high ? 1 : -1), true);
+    const ahead = put(1, order[i - 1], 38, ease > 0.9);
     const next = order[i + 1];
     const [bx, by] = next ? screen(map(...data.xy(next, p))) : [0, 0];
-    put(2, next, 34, ease > 0.9 && (i === 0 || Math.hypot(bx - ahead[0], by - ahead[1]) > 70) && Math.hypot(bx - up[0], by - up[1]) > 8);
+    put(2, next, 38, ease > 0.9 && (i === 0 || Math.hypot(bx - ahead[0], by - ahead[1]) > 96) && Math.hypot(bx - up[0], by - up[1]) > 8);
     const share = p / data.end;
     const place = places.filter(([t]) => t <= p).at(-1)?.[1] ?? 1;
     if (head.current) { head.current.style.left = `${share * 100}%`; head.current.style.setProperty("--y", String((place - 1) / (drivers.length - 1))); }
@@ -241,7 +241,7 @@ function Player({ data, failed, first, play, pic, frame }: { data: Data | null; 
           // eslint-disable-next-line @next/next/no-img-element
           <img key={d.code} className="replay-car" ref={(el) => { cars.current[d.code] = el; }} src={image(d.code)} alt="" width={64} height={26} draggable={false} />
         ))}
-        {[0, 1, 2].map((n) => <span key={n} className={n ? "replay-name small" : "replay-name mine"} ref={(el) => { names.current[n] = el; }} aria-hidden />)}
+        {[0, 1, 2].map((n) => <span key={n} className={n ? "replay-name flag" : "replay-name flag team"} style={n ? undefined : teamStyle(driver(me).team)} ref={(el) => { names.current[n] = el; }} aria-hidden />)}
         <div className="replay-lap">
           <h1>{meta.circuit} {meta.year}</h1>
           <div className="heading num">Lap {lap} <span>of {LAPS}</span></div>

@@ -17,5 +17,8 @@ const light = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2)
 /** Black or white on a team's colour, whichever reads better. */
 export const onTeam = (team: string) => { const l = light(teams[team][1]); return (l + 0.05) / 0.056 > 1.05 / (l + 0.05) ? "black" : "white"; };
 
+/** A colour so close to white that a line in it needs a dark edge on a light page. */
+export const isPale = (team: string) => light(teams[team][1]) > 0.55;
+
 /** Turns a part of the page into a team's colour. For `className="team"`. */
 export const teamStyle = (team: string) => ({ "--team": teams[team][1], "--on": onTeam(team) === "black" ? "#111111" : "#ffffff" }) as React.CSSProperties;

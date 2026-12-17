@@ -2,12 +2,12 @@
 import { useEffect, useRef, useState } from "react";
 import { setFilms, useFilms } from "@/lib/films";
 
-const FADE = 0.6;
+const FADE = 0.4;
 
 /** A short film over its own first frame. It loads when it is near, runs while it is on screen, and dips to
- *  black between rounds so the loop has no jump. `lead` films fill the screen: they carry the sound.
+ *  black between rounds so the loop has no jump. `lead` films fill the screen: they carry the sound, unless `silent`.
  *  `name` is the film's path without `.mp4`; a `-720` copy sits beside it for small screens. */
-export function Film({ name, lead }: { name: string; lead?: boolean }) {
+export function Film({ name, lead, silent }: { name: string; lead?: boolean; silent?: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
   const { playing, sound } = useFilms();
   const [src, setSrc] = useState<string>();
@@ -56,7 +56,7 @@ export function Film({ name, lead }: { name: string; lead?: boolean }) {
       {lead && (
         <div className="film-keys"><div className="wrap">
           <button onClick={() => setFilms({ playing: !playing })}>{playing ? "Pause" : "Play"}</button>
-          <button onClick={() => setFilms(sound ? { sound: false } : { sound: true, playing: true })}>{sound ? "Sound off" : "Sound on"}</button>
+          {!silent && <button onClick={() => setFilms(sound ? { sound: false } : { sound: true, playing: true })}>{sound ? "Sound off" : "Sound on"}</button>}
         </div></div>
       )}
     </>
