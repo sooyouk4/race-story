@@ -1,0 +1,94 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Race Story directions</title>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@800&family=Albert+Sans:wght@400;500&family=JetBrains+Mono:wght@500&family=Hanken+Grotesk:wght@500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=Instrument+Serif&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Manrope:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}html,body{overflow-x:clip}
+.s{position:relative;width:1440px;height:900px;overflow:hidden;font-size:17px;line-height:1.5;display:none}
+.s.on{display:block}.abs{position:absolute}svg{display:block;position:absolute;inset:0}svg text{font-family:inherit}
+.num{font-variant-numeric:tabular-nums}
+/* shared slider */
+.sl{position:absolute;left:64px;right:64px;bottom:48px;height:56px;--c:var(--ink)}
+.sl i{position:absolute;left:0;right:0;top:14px;height:2px;background:var(--rule)}.sl i.f{right:auto;width:50%;background:var(--ink)}
+.sl b{position:absolute;top:2px;left:50%;width:26px;height:26px;margin-left:-13px;background:var(--thumb);border-radius:var(--tr);border:2px solid var(--ink)}
+.sl span{position:absolute;white-space:nowrap;top:36px;transform:translateX(-50%);font-size:14px;color:var(--mut)}.sl span:first-of-type{transform:none}.sl span:last-of-type{transform:translateX(-100%)}.sl span.n{color:var(--ink);font-weight:500}
+/* A Sport */
+.A{--paper:oklch(98% .005 250);--p2:oklch(95% .006 250);--ink:oklch(16% .08 260);--mut:oklch(50% .02 250);--rule:oklch(78% .008 250);--volt:oklch(88% .2 120);--thumb:var(--volt);--tr:4px;background:var(--paper);color:var(--ink);font-family:"Albert Sans"}
+.A h1,.A h2,.A .big{font-family:"Saira Condensed";font-weight:800;text-transform:uppercase;letter-spacing:-.015em;line-height:.94}
+.A .mono{font-family:"JetBrains Mono";font-weight:500}
+.A .ph{position:absolute;inset:0;background:linear-gradient(90deg,oklch(16% .08 260/.75),transparent 60%),url(img/wheel.jpg) center/cover;}
+.A .ph:after{content:"";position:absolute;inset:0;background:oklch(40% .13 262);mix-blend-mode:color}
+/* B Almanac */
+.B{--paper:oklch(84% .012 245);--sheet:oklch(93.5% .008 245);--ink:oklch(16% .02 245);--mut:oklch(38% .016 245);--rule:oklch(73% .013 240);--mag:oklch(45% .18 350);--thumb:var(--mag);--tr:2px;background:var(--paper);color:var(--ink);font-family:Newsreader;font-size:19px}
+.B h1,.B h2,.B .g{font-family:"Hanken Grotesk";font-weight:600;letter-spacing:-.03em;line-height:1}
+.B .m{font-family:"IBM Plex Mono"}.B .sheet{position:absolute;background:var(--sheet);border-top:2px solid var(--ink)}
+.B table{width:100%;border-collapse:collapse}.B td,.B th{padding:9px 0;border-bottom:1px solid var(--rule);text-align:left;font-weight:400}.B th{font-size:16px;color:var(--mut);border-bottom:2px solid var(--ink)}.B .r{text-align:right}.B tr.hi td{color:var(--mag);font-weight:500}
+/* C Runway */
+.C{--ink:#fff;--mut:#a7a7a7;--rule:#3a3d42;--thumb:#000;--tr:99px;background:#000;color:#fff;font-family:"DM Sans"}
+.C h1,.C h2{font-weight:400;letter-spacing:-.035em;line-height:1}
+.C .ph{position:absolute;inset:0;background:linear-gradient(180deg,#0009,transparent 18%),linear-gradient(0deg,#000c,transparent 45%),url(img/straight.jpg) center/cover}
+/* D Wired */
+.D{--ink:#000;--mut:#666;--rule:#d6d6d6;--thumb:#fff;--tr:0;background:#fff;color:#000;font-family:"Source Serif 4";font-size:19px}
+.D h1,.D h2{font-family:"Instrument Serif";font-weight:400;letter-spacing:-.025em;line-height:.9}
+.D .sans,.D .sl{font-family:Manrope;font-weight:500}.D .mast{position:absolute;inset:0 0 auto;height:48px;background:#000;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 64px;font-family:Manrope;font-weight:700;font-size:14px}
+</style></head><body><main></main><script src="data.js"></script><script>
+const NAME={RUS:"Russell",ANT:"Antonelli",VER:"Verstappen",PIA:"Piastri",HAM:"Hamilton",NOR:"Norris",GAS:"Gasly",LIN:"Lindblad"};
+const at=n=>Object.keys(NAME).map(c=>({c,g:R.gap[c][n-1]})).sort((a,b)=>a.g-b.g);
+const slider=(n)=>`<div class="sl"><i></i><i class="f"></i><b></b>${[26,27,28,29,30,31,32].map((l,i)=>`<span class="${l==29?'n':''} num" style="left:${i/6*100}%">${i==0||l==29||i==6?'Lap ':''}${l}</span>`).join("")}</div>`;
+const S={};
+S.A1=`<div class="s A" style="color:#f5f8fb"><div class="ph"></div>
+<div class="abs big" style="left:64px;top:36px;font-size:26px">Race Story</div><div class="abs mono" style="right:64px;top:40px;font-size:15px">Monza, 6 September 2026</div>
+<h1 class="abs" style="left:60px;bottom:212px;font-size:196px;line-height:.86">Nineteenth<br>to first</h1>
+<p class="abs" style="left:64px;bottom:128px;font-size:21px">Kimi Antonelli won Monza from the tenth row. See why.</p>
+<div class="abs big" style="left:64px;bottom:56px;background:var(--volt);color:var(--ink);padding:15px 24px;border-radius:4px;font-size:21px;line-height:1">Start the race</div></div>`;
+S.A2=(()=>{const r=at(29),max=20;return `<div class="s A">
+<div class="abs big" style="left:64px;top:36px;font-size:26px">Race Story</div><div class="abs mono" style="right:64px;top:40px;font-size:15px">Lap 29 of 53</div>
+<h2 class="abs" style="left:62px;top:104px;font-size:100px">Two stopped, six stayed out</h2>
+<div class="abs" style="left:64px;top:226px;right:64px;border-top:2px solid var(--ink)">${r.map((d,i)=>{const a=d.c=="ANT",p=a||d.c=="VER";return `<div style="display:grid;grid-template-columns:52px 190px 1fr 120px;align-items:center;height:56px;border-bottom:1px solid var(--rule)"><span class="big" style="font-size:34px;line-height:1">${i+1}</span><span style="font-weight:500;font-size:19px">${NAME[d.c]}</span><span style="position:relative;height:30px"><span style="position:absolute;inset:0 auto 0 0;width:${Math.max(d.g/max*100,.4)}%;background:${a?'var(--volt)':p?'var(--ink)':'oklch(84% .02 250)'};"></span>${p?`<span style="position:absolute;left:12px;top:3px;font-size:16px;font-weight:500;color:${a?'var(--ink)':'#fff'}">Stopped, was ${a?'second':'third'}</span>`:''}</span><span class="mono num" style="text-align:right;font-size:${a?24:19}px">${d.g?'+'+d.g.toFixed(1):'Leader'}</span></div>`}).join("")}</div>
+<p class="abs" style="left:64px;top:704px;font-size:21px;max-width:900px">Antonelli took new tyres under the virtual safety car and came out 14.3 seconds behind Russell.</p>${slider()}</div>`})();
+S.B1=(()=>{const rows=[[0,19,"Grid"],[1,14,"Bottas, Pérez, Sainz, Stroll, Tsunoda"],[2,12,"Hülkenberg, Leclerc"],[6,8,"Bearman, Bortoleto, Colapinto, Ocon"],[7,6,"Lindblad, Norris"],[10,5,"Gasly"],[12,4,"Hamilton"],[13,3,"Piastri"],[16,2,"Verstappen"],[18,1,"Russell"]];return `<div class="s B">
+<div class="abs g" style="left:64px;top:36px;font-size:20px;letter-spacing:-.01em">Race Story</div><div class="abs" style="right:64px;top:33px">Monza, 6 September 2026</div><div class="abs" style="left:64px;right:64px;top:80px;border-top:2px solid var(--ink)"></div>
+<h1 class="abs" style="left:60px;top:282px;font-size:108px;line-height:.94;letter-spacing:-.045em">Nineteenth<br>to first</h1>
+<p class="abs" style="left:64px;top:508px;width:400px;font-size:23px;line-height:1.4">Kimi Antonelli won Monza from the tenth row. This is how, lap by lap.</p>
+<div class="abs g" style="left:64px;top:610px;background:var(--mag);color:var(--sheet);padding:16px 22px;font-size:17px;letter-spacing:0">Read the race</div>
+<div class="sheet" style="left:660px;right:64px;top:136px;bottom:64px;padding:26px 32px"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px"><span class="g" style="font-size:25px">Antonelli’s climb</span><span class="m" style="color:var(--mag);font-size:18px">18 laps</span></div>
+<table><tr><th style="width:90px">Lap</th><th>Passed</th><th class="r">Place</th></tr>${rows.map(r=>`<tr class="${r[1]==1?'hi':''}"><td class="m" style="font-size:18px">${r[0]||'Grid'}</td><td>${r[0]?r[2]:'&nbsp;'}</td><td class="r m" style="font-size:${r[1]==1?24:18}px;line-height:1.2">${r[1]}</td></tr>`).join("")}</table></div></div>`})();
+S.B2=(()=>{const X=l=>96+(l-6)/47*1150,Y=g=>250+(g+4)/20*370;let d="";R.rel.forEach((g,i)=>{if(g!=null)d+=(d?"L":"M")+X(i+1).toFixed(1)+" "+Y(g).toFixed(1)});
+const lab=(l,t,dx,dy,an="start")=>{const g=R.rel[l-1];return `<circle cx="${X(l)}" cy="${Y(g)}" r="6" fill="var(--mag)"/><text x="${X(l)+dx}" y="${Y(g)+dy}" text-anchor="${an}" font-size="19" fill="var(--ink)">${t}</text>`};
+return `<div class="s B"><div class="abs g" style="left:64px;top:36px;font-size:20px;letter-spacing:-.01em">Race Story</div><div class="abs" style="right:64px;top:33px">Lap <span class="m" style="font-size:18px">29</span> of <span class="m" style="font-size:18px">53</span></div><div class="abs" style="left:64px;right:64px;top:80px;border-top:2px solid var(--ink)"></div>
+<h2 class="abs" style="left:62px;top:108px;font-size:60px;letter-spacing:-.04em">The stop cost 13.7 seconds</h2><p class="abs" style="right:64px;top:112px;width:420px;font-size:20px;line-height:1.4">Antonelli’s gap to Russell. He spent the next 21 laps winning it back.</p>
+<div class="sheet" style="left:64px;right:64px;top:204px;bottom:132px"></div>
+<svg width="1440" height="900" style="font-family:Newsreader"><rect x="${X(27.6)}" y="206" width="${X(29.2)-X(27.6)}" height="562" fill="oklch(84% .012 245)"/><text x="${X(27.6)-10}" y="238" text-anchor="end" font-size="17" fill="var(--mut)">Virtual safety car</text>
+${[5,10,15].map(g=>`<line x1="96" x2="1246" y1="${Y(g)}" y2="${Y(g)}" stroke="var(--rule)"/><text x="1262" y="${Y(g)+6}" font-size="17" font-family="IBM Plex Mono" fill="var(--mut)">+${g} s</text>`).join("")}
+<line x1="96" x2="1246" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--ink)" stroke-width="2"/><text x="1262" y="${Y(0)+6}" font-size="18" font-weight="500">Russell</text>
+<path d="${d}" fill="none" stroke="var(--mag)" stroke-width="3.5" stroke-linejoin="round"/>
+${lab(18,"Takes the lead, lap 18",0,-20,"middle")}${lab(29,"Back in sixth, 14.3 s down",18,24)}${lab(48,"Within 0.25 s",10,54)}${lab(50,"Leads for good, lap 50",-4,-22,"end")}
+${[10,20,30,40,50].map(l=>`<text x="${X(l)}" y="754" text-anchor="middle" font-size="17" font-family="IBM Plex Mono" fill="var(--mut)">${l}</text>`).join("")}</svg>
+${slider()}</div>`})();
+S.C1=`<div class="s C"><div class="ph"></div><div class="abs" style="left:64px;top:36px;font-size:18px;font-weight:500">Race Story</div><div class="abs" style="right:64px;top:36px;font-size:16px">Monza, 2026</div>
+<h1 class="abs" style="left:60px;bottom:96px;font-size:112px">Nineteenth<br>to first</h1><p class="abs" style="right:64px;bottom:102px;width:300px;font-size:19px;line-height:1.4">Kimi Antonelli won Monza from the tenth row. Scroll to see why.</p></div>`;
+S.C2=(()=>{const k=1.18,X=p=>(p[1]+690)*k+10,Y=p=>-(p[0])*k+345;const pt=a=>a.map((p,i)=>(i?"L":"M")+X(p).toFixed(1)+" "+Y(p).toFixed(1)).join("");
+const dot=(c,r,f)=>`<circle cx="${X(R.cars[c])}" cy="${Y(R.cars[c])}" r="${r}" fill="${f}"/>`;const rx=X(R.cars.RUS),ry=Y(R.cars.RUS),ax=X(R.cars.ANT),ay=Y(R.cars.ANT),vx=X(R.cars.VER),vy=Y(R.cars.VER);
+return `<div class="s C"><svg width="1440" height="900" style="font-family:'DM Sans'"><path d="${pt(R.outline)}Z" fill="none" stroke="#1d1f22" stroke-width="26" stroke-linejoin="round"/><path d="${pt(R.outline)}Z" fill="none" stroke="#5d636d" stroke-width="1.5"/>
+${Object.keys(R.cars).filter(c=>!["RUS","ANT","VER"].includes(c)).map(c=>dot(c,5,"#767d88")).join("")}${dot("VER",8,"#c9ccd1")}${dot("ANT",11,"#fff")}${dot("RUS",11,"#fff")}
+<g stroke="#fff" stroke-width="1"><line x1="${rx}" x2="${rx}" y1="${ry-18}" y2="${ry-84}"/><line x1="${ax}" x2="${ax}" y1="${ay+18}" y2="${ay+84}"/></g>
+<text x="${rx-1}" y="${ry-126}" font-size="26" fill="#fff" letter-spacing="-.5">Russell stays out</text><text x="${rx}" y="${ry-100}" font-size="17" fill="#a7a7a7">86 metres ahead</text>
+<text x="${ax}" y="${ay+114}" font-size="26" fill="#fff" letter-spacing="-.5">Antonelli turns in</text><text x="${ax}" y="${ay+140}" font-size="17" fill="#a7a7a7">Second place, new tyres waiting</text>
+<text x="${vx-16}" y="${vy-22}" font-size="16" fill="#a7a7a7" text-anchor="end">Verstappen</text></svg>
+<div class="abs" style="left:64px;top:36px;font-size:18px;font-weight:500">Race Story</div><div class="abs num" style="right:64px;top:36px;font-size:16px">Lap 28 of 53</div>
+<h2 class="abs" style="right:64px;bottom:150px;font-size:80px;text-align:right">1.5 seconds<br>apart</h2>${slider().replace('class="n num" style="left:50%"','class="num" style="left:50%"').replace("width:50%","width:50%")}</div>`})();
+S.C2=S.C2.replace('<i class="f"></i><b></b>','<i class="f" style="width:33.33%"></i><b style="left:33.33%"></b>').replace('>28<',' style2>Lap 28<').replace('>Lap 29<','>29<').replace(/class=" num" style="left:33\.3+%" style2/,'class="n num" style="left:33.33%"');
+S.D1=`<div class="s D"><div class="mast"><span>Monza, 2026</span><span style="font-size:18px">Race Story</span><span>Five chapters</span></div>
+<div class="abs" style="left:748px;right:0;top:48px;bottom:0;background:url(img/aerial.jpg) 14% 50%/cover"></div>
+<h1 class="abs" style="left:58px;top:196px;font-size:184px;line-height:.82">Nine&shy;teenth<br>to first</h1>
+<p class="abs" style="left:64px;top:588px;width:440px;font-size:24px;line-height:1.42">Kimi Antonelli won Monza from the tenth row. Two decisions and one fast car explain it.</p>
+<div class="abs sans" style="left:64px;top:738px;background:#000;color:#fff;padding:14px 24px;font-size:16px;font-weight:700">Read the story</div></div>`;
+S.D2=(()=>{const Y=g=>150+g/20.4*600,a=at(27),b=at(29),o=Object.fromEntries(b.map(d=>[d.c,d.g]));const L=818,M=1170;
+const sp=(arr)=>{let y=-99;return Object.fromEntries(arr.map(d=>{y=Math.max(Y(d.g),y+25);return[d.c,y]}))};const la=sp(a),lb=sp(b);
+return `<div class="s D"><div class="mast"><span>Monza, 2026</span><span style="font-size:18px">Race Story</span><span class="num">Lap 29 of 53</span></div>
+<h2 class="abs" style="left:60px;top:134px;font-size:124px;line-height:.86">Give up<br>the lead<br>pack</h2>
+<p class="abs" style="left:64px;top:488px;width:470px;font-size:21px;line-height:1.48">Under the virtual safety car, Antonelli and Verstappen came in for new tyres. Russell had passed the same pit entry 1.5 seconds earlier and stayed out.</p>
+<svg width="1440" height="900" style="font-family:Manrope;font-weight:500"><text x="${L}" y="116" text-anchor="end" font-size="15" fill="#666">Lap 27</text><text x="${M}" y="116" font-size="15" fill="#666">Lap 29</text>
+<line x1="${L}" x2="${L}" y1="132" y2="772" stroke="#000"/><line x1="${M}" x2="${M}" y1="132" y2="772" stroke="#000"/>
+${a.map(d=>{const f=d.c=="ANT"||d.c=="VER",r=d.c=="RUS",y1=Y(d.g),y2=Y(o[d.c]);return `<path d="M${L} ${y1}C${L+150} ${y1} ${M-150} ${y2} ${M} ${y2}" fill="none" stroke="${f||r?'#000':'#bdbdbd'}" stroke-width="${d.c=="ANT"?6:f||r?2.5:1.5}"/><circle cx="${L}" cy="${y1}" r="4"/><circle cx="${M}" cy="${y2}" r="4"/>
+<text x="${L-16}" y="${la[d.c]+6}" text-anchor="end" font-size="17" font-weight="${f||r?700:500}" fill="${f||r?'#000':'#666'}">${NAME[d.c]}</text><text x="${M+16}" y="${lb[d.c]+6}" font-size="17" font-weight="${f||r?700:500}" fill="${f||r?'#000':'#666'}">${NAME[d.c]}</text><text x="1376" y="${lb[d.c]+6}" text-anchor="end" font-size="17" fill="${f||r?'#000':'#666'}">${o[d.c]?'+'+o[d.c].toFixed(1)+' s':'Leader'}</text>`}).join("")}</svg>${slider()}</div>`})();
+document.querySelector("main").innerHTML=S[location.hash.slice(1)]||Object.values(S).join("");document.querySelectorAll(".s").forEach(e=>e.classList.add("on"));
+</script></body></html>

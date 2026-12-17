@@ -1,0 +1,8 @@
+{
+  "year": 2026,
+  "event": "Italian Grand Prix",
+  "circuit": "Monza",
+  "hero": "ANT",
+  "no_gap_laps": [3, 4, 5],
+  "outline_lap": 20
+}

@@ -1,0 +1,25 @@
+node_modules
+.next
+next-env.d.ts
+*.tsbuildinfo
+.venv
+data/full
+data/cache
+
+# Raw timing records: fetched again with data/export.py and data/openf1.py, not ours to republish
+races/*/full
+races/*/openf1
+data/out
+__pycache__
+.env*
+.DS_Store
+
+# Working pictures and films. What the site uses is in public/
+design/**/*.png
+design/**/*.jpg
+design/**/*.jpeg
+design/**/*.webp
+design/**/*.mp4
+design/**/*.mov
+design/**/*.mp3
+design/**/*.wav

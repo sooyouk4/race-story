@@ -1,0 +1,259 @@
+{
+ "year": 2026,
+ "cars": 22,
+ "races": [
+  {
+   "round": 1,
+   "race": "Australian Grand Prix",
+   "place": "Melbourne",
+   "date": "2026-03-08",
+   "winner": "RUS",
+   "name": "George Russell",
+   "surname": "Russell",
+   "team": "Mercedes",
+   "grid": 1
+  },
+  {
+   "round": 2,
+   "race": "Chinese Grand Prix",
+   "place": "Shanghai",
+   "date": "2026-03-15",
+   "winner": "ANT",
+   "name": "Andrea Kimi Antonelli",
+   "surname": "Antonelli",
+   "team": "Mercedes",
+   "grid": 1
+  },
+  {
+   "round": 3,
+   "race": "Japanese Grand Prix",
+   "place": "Suzuka",
+   "date": "2026-03-29",
+   "winner": "ANT",
+   "name": "Andrea Kimi Antonelli",
+   "surname": "Antonelli",
+   "team": "Mercedes",
+   "grid": 1
+  },
+  {
+   "round": 4,
+   "race": "Miami Grand Prix",
+   "place": "Miami",
+   "date": "2026-05-03",
+   "winner": "ANT",
+   "name": "Andrea Kimi Antonelli",
+   "surname": "Antonelli",
+   "team": "Mercedes",
+   "grid": 1
+  },
+  {
+   "round": 5,
+   "race": "Canadian Grand Prix",
+   "place": "Montreal",
+   "date": "2026-05-24",
+   "winner": "ANT",
+   "name": "Andrea Kimi Antonelli",
+   "surname": "Antonelli",
+   "team": "Mercedes",
+   "grid": 2
+  },
+  {
+   "round": 6,
+   "race": "Monaco Grand Prix",
+   "place": "Monte Carlo",
+   "date": "2026-06-07",
+   "winner": "ANT",
+   "name": "Andrea Kimi Antonelli",
+   "surname": "Antonelli",
+   "team": "Mercedes",
+   "grid": 1
+  },
+  {
+   "round": 7,
+   "race": "Barcelona Grand Prix",
+   "place": "Barcelona",
+   "date": "2026-06-14",
+   "winner": "HAM",
+   "name": "Lewis Hamilton",
+   "surname": "Hamilton",
+   "team": "Ferrari",
+   "grid": 2
+  },
+  {
+   "round": 8,
+   "race": "Austrian Grand Prix",
+   "place": "Spielberg",
+   "date": "2026-06-28",
+   "winner": "RUS",
+   "name": "George Russell",
+   "surname": "Russell",
+   "team": "Mercedes",
+   "grid": 1
+  },
+  {
+   "round": 9,
+   "race": "British Grand Prix",
+   "place": "Silverstone",
+   "date": "2026-07-05",
+   "winner": "LEC",
+   "name": "Charles Leclerc",
+   "surname": "Leclerc",
+   "team": "Ferrari",
+   "grid": 2
+  },
+  {
+   "round": 10,
+   "race": "Belgian Grand Prix",
+   "place": "Spa",
+   "date": "2026-07-19",
+   "winner": "ANT",
+   "name": "Andrea Kimi Antonelli",
+   "surname": "Antonelli",
+   "team": "Mercedes",
+   "grid": 1
+  },
+  {
+   "round": 11,
+   "race": "Hungarian Grand Prix",
+   "place": "Budapest",
+   "date": "2026-07-26",
+   "winner": "NOR",
+   "name": "Lando Norris",
+   "surname": "Norris",
+   "team": "McLaren",
+   "grid": 1
+  },
+  {
+   "round": 12,
+   "race": "Dutch Grand Prix",
+   "place": "Zandvoort",
+   "date": "2026-08-23",
+   "winner": "NOR",
+   "name": "Lando Norris",
+   "surname": "Norris",
+   "team": "McLaren",
+   "grid": 1
+  },
+  {
+   "round": 13,
+   "race": "Italian Grand Prix",
+   "place": "Monza",
+   "date": "2026-09-06",
+   "winner": "ANT",
+   "name": "Andrea Kimi Antonelli",
+   "surname": "Antonelli",
+   "team": "Mercedes",
+   "grid": 19
+  },
+  {
+   "round": 14,
+   "race": "Spanish Grand Prix",
+   "place": "Madrid",
+   "date": "2026-09-13",
+   "winner": "ANT",
+   "name": "Andrea Kimi Antonelli",
+   "surname": "Antonelli",
+   "team": "Mercedes",
+   "grid": 2
+  },
+  {
+   "round": 15,
+   "race": "Azerbaijan Grand Prix",
+   "place": "Baku",
+   "date": "2026-09-26",
+   "winner": "RUS",
+   "name": "George Russell",
+   "surname": "Russell",
+   "team": "Mercedes",
+   "grid": 1
+  },
+  {
+   "round": 16,
+   "race": "Bahrain Grand Prix in Malaysia",
+   "place": "Kuala Lumpur",
+   "date": "2026-10-04",
+   "winner": "VER",
+   "name": "Max Verstappen",
+   "surname": "Verstappen",
+   "team": "Red Bull Racing",
+   "grid": 1
+  },
+  {
+   "round": 17,
+   "race": "Singapore Grand Prix",
+   "place": "Marina Bay",
+   "date": "2026-10-11",
+   "winner": "VER",
+   "name": "Max Verstappen",
+   "surname": "Verstappen",
+   "team": "Red Bull Racing",
+   "grid": 1
+  },
+  {
+   "round": 18,
+   "race": "United States Grand Prix",
+   "place": "Austin",
+   "date": "2026-10-25",
+   "winner": "ANT",
+   "name": "Andrea Kimi Antonelli",
+   "surname": "Antonelli",
+   "team": "Mercedes",
+   "grid": 1
+  },
+  {
+   "round": 19,
+   "race": "Mexico City Grand Prix",
+   "place": "Mexico City",
+   "date": "2026-11-01",
+   "winner": "VER",
+   "name": "Max Verstappen",
+   "surname": "Verstappen",
+   "team": "Red Bull Racing",
+   "grid": 5
+  },
+  {
+   "round": 20,
+   "race": "Brazilian Grand Prix",
+   "place": "S\u00e3o Paulo",
+   "date": "2026-11-08",
+   "winner": "NOR",
+   "name": "Lando Norris",
+   "surname": "Norris",
+   "team": "McLaren",
+   "grid": 1
+  },
+  {
+   "round": 21,
+   "race": "Las Vegas Grand Prix",
+   "place": "Las Vegas",
+   "date": "2026-11-22",
+   "winner": "VER",
+   "name": "Max Verstappen",
+   "surname": "Verstappen",
+   "team": "Red Bull Racing",
+   "grid": 1
+  },
+  {
+   "round": 22,
+   "race": "Qatar Grand Prix",
+   "place": "Lusail",
+   "date": "2026-11-29",
+   "winner": "ANT",
+   "name": "Andrea Kimi Antonelli",
+   "surname": "Antonelli",
+   "team": "Mercedes",
+   "grid": 2
+  },
+  {
+   "round": 23,
+   "race": "Abu Dhabi Grand Prix",
+   "place": "Abu Dhabi",
+   "date": "2026-12-06",
+   "winner": "VER",
+   "name": "Max Verstappen",
+   "surname": "Verstappen",
+   "team": "Red Bull Racing",
+   "grid": 4
+  }
+ ]
+}
