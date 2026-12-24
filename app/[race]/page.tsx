@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Blocks, chaptersOf } from "@/components/Blocks";
+import { Blocks } from "@/components/Blocks";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
+import { Still } from "@/components/Still";
 import { RaceProvider } from "@/lib/RaceContext";
-import { findRace, races } from "@/races";
+import { findRace, listed, races } from "@/races";
+import { seasonRaces } from "@/races/season";
 
 type Props = { params: Promise<{ race: string }> };
 
@@ -22,10 +24,14 @@ export default async function Page({ params }: Props) {
   const race = findRace((await params).race);
   if (!race) notFound();
   const { story, data } = race;
+  const next = listed[(listed.indexOf(race) + 1) % listed.length];
   return (
-    <RaceProvider data={data} cast={{ hero: story.hero, rival: story.rival, also: story.also }}>
-      <Nav back={{ href: "/#stories", label: "All stories" }} from={[{ href: `/${story.slug}/result`, label: data.meta.circuit }]} chapters={chaptersOf(story.blocks).map((c) => [c.id, c.nav])} />
-      <main id="top"><Blocks blocks={story.blocks} /></main>
+    <RaceProvider data={data} cast={{ hero: story.hero, rival: story.rival, also: story.also, slug: story.slug, sky: story.sky }}>
+      <Nav back={{ href: "/#stories", label: "All stories" }} from={[{ href: `/${story.slug}/result`, label: data.meta.circuit }]} chapters={[]} />
+      <main id="top">
+        <Blocks blocks={story.blocks} />
+        {next.story.card.pic && <Still pic={next.story.card.pic} title={next.story.card.title} text={`Next story: ${seasonRaces.find((r) => r.date === next.data.meta.date)!.place}`} link={{ href: `/${next.story.slug}`, label: "Read the story" }} />}
+      </main>
       <Footer />
     </RaceProvider>
   );

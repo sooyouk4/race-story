@@ -8,7 +8,7 @@ import data from "./race.json";
 const at = (file: string) => `/races/2026-abu-dhabi/${file}`;
 const pic = (name: string, alt: string, more: Partial<Pic> = {}): Pic => ({ src: at(`shots/${name}.jpg`), alt, ...more });
 const filmed = (name: string, alt: string, more: Partial<Pic> = {}) => pic(name, alt, { film: at(`films/${name}`), ...more });
-const opening = pic("open", "A dark blue car close behind an orange car at dusk, palm trees and boats behind", { focus: "68% 50%" });
+const opening = pic("open", "A dark blue car close behind an orange car at dusk, palm trees and boats behind", { focus: "80% 50%" });
 
 export const story: Story = {
   replay: { frame: fitFrame(data.track.outline as [number, number][]) },
@@ -22,65 +22,59 @@ export const story: Story = {
     title: "One pass to win",
     text: "Max Verstappen stopped for tyres twice and fell to eighth. With two laps to go, only Oscar Piastri was left in front.",
   },
+  sky: { pic: pic("sky", "The Yas Marina circuit in Abu Dhabi at dusk from above, beside the sea and a harbour", { halves: true }), frame: { center: [-65.4, 594.5], width: 2912.3, turn: 90 } },
   blocks: [
-    { type: "still", pic: { ...opening, film: at("films/open") }, title: "Can he win the last race?",
-      text: "Abu Dhabi, 6 December 2026. The last race of the year, 58 laps. Max Verstappen starts fourth, and Oscar Piastri starts right behind him." },
-    { type: "cast", title: "Two teams, two plans", people: [
-      { code: "VER", text: "The driver this story follows. Look for his name in this colour." },
-      { code: "PIA", text: "The one to beat. He will change tyres once. Verstappen will do it twice." },
+    { type: "sky", film: filmed("hero", "A dark blue car right behind an orange car at dusk, sparks between them, a harbour behind", { silent: true, focus: "65% 50%" }), title: "One pass to win", car: { code: "VER", at: [522, -535], text: "Lap 57 of 58" },
+      text: "Abu Dhabi, December 2026, the last race of the year. Max Verstappen takes the lead here, with one lap left to drive." },
+    { type: "cast", people: [
+      { code: "VER", number: "4", text: "Where he starts. The story follows him. Look for his name in this colour." },
+      { code: "PIA", number: "5", text: "Starts right behind him. At the end, the one car left to pass." },
     ] },
-
-    { type: "chapter", id: "start", nav: "Start", blocks: [
-      { type: "road", scene: "start", land: "desert", show: "place", len: 3, from: 1, to: 2, span: 84,
+    { type: "sky", show: "start", len: 4, from: 0, to: 92, zoom: [2.6, 2.6], title: "Fourth to second in one lap",
+      beats: [
+        [0, "The start. Verstappen is fourth, and Piastri right behind him."],
+        [8, "He is already past one car."],
+        [30, "The long straight. Two left in front."],
+        [76, "And past another, near the end of the lap."],
+        [88, "One lap done. He is second, and Piastri is fifth."],
+      ] },
+    { type: "sky", show: "climb", place: true, len: 3, from: 1, to: 33.9, title: "Two stops against one",
+      beats: [
+        [1, "Verstappen will stop for tyres twice, Piastri once. For 14 laps he is second, behind Kimi Antonelli."],
+        [14, "Lap 14: he stops for new tyres, and comes back ninth."],
+        [15.05, "The cars in front stop too, one after another. Piastri does not."],
+        [18.5, "So from lap 19 Piastri leads the race, on the tyres he started with."],
+        [21, "Verstappen is back up to third."],
+        [31.5, "Lap 32: second, nine seconds behind Piastri."],
+      ] },
+    { type: "still", pic: filmed("pitstop", "A pit stop at night, seen over the shoulder of a mechanic: a wheel of a dark blue car is off", { silent: true, focus: "66% 50%" }), title: "Lap 34: second to eighth",
+      text: "Both stop on the same lap: Verstappen for the second time, Piastri for the first. Verstappen comes back eighth, Piastri third. But Verstappen’s new tyres are the softer, faster kind." },
+    { type: "sky", show: "gap", place: true, len: 4.4, from: 35, to: 56, zoom: [1, 2.4], title: "{gap} metres behind",
+      beats: [
+        [35, "Each time Piastri crosses the line, this is how far away Verstappen is."],
+        [38, "Some of the cars between them still have to stop, so he moves up."],
+        [41, "He passes Russell."],
+        [44, "Closer on almost every lap."],
+        [49, "He passes Antonelli. Two orange cars are left, Lando Norris and Piastri."],
+        [51.5, "In front, Piastri takes first place from Norris."],
+        [53, "He passes Norris too. Only Piastri is left."],
+        [55, "Less than a second now. But Piastri does not let him past."],
+      ] },
+    { type: "ask", pic: filmed("open", "A dark blue car close behind an orange car at dusk, palm trees and boats behind", { focus: "80% 50%" }), title: "Who wins the last race?",
+      text: "Two laps left in the race, and in the year. Verstappen is 0.9 seconds behind Piastri.", yes: "Verstappen", no: "Piastri" },
+    { type: "duel", cut: 0, tries: [
+      { clip: "straight", pic: pic("last-pass", "A long straight into a tight left-hand bend beside a harbour, from above", { halves: true }), zoom: 2.6, car: 92, title: "Almost 30 km/h faster",
         beats: [
-          [0, "Three cars start in front of him."],
-          [0.12, "He is already past one of them."],
-          [1, "One lap done. He is second, behind Antonelli."],
-          [2, "Two laps done. Piastri is still fifth."],
+          [0, "The lap before last, on a long straight. Verstappen is gaining."],
+          [0.22, "Every second he is about eight metres closer."],
+          [0.37, "Both of them brake for the corner."],
+          [0.54, "He goes past into the corner, and leads the race."],
         ] },
-    ] },
-
-    { type: "chapter", id: "pit", nav: "Pit stops", blocks: [
-      { type: "still", pic: filmed("pitstop", "A pit crew in dark blue around a dark blue car, seen from above at night", { silent: true }), title: "One stops early, one waits",
-        text: "Lap 14. Verstappen stops for new tyres and drops behind. Piastri does not stop, and soon he leads the race." },
-      { type: "tyres", title: "Same lap, different tyres", before: 34, after: 35, drivers: ["VER", "PIA"],
-        text: "On lap 34 both of them stop. It is Verstappen’s second stop and Piastri’s only one. Soft tyres are the fastest but wear out first. Medium tyres are slower but last longer." },
-    ] },
-
-    { type: "chapter", id: "chase", nav: "Chase", blocks: [
-      { type: "road", scene: "laps", land: "desert", show: "gap", len: 4.5, from: 35, to: 56, span: 10, bend: 0.6,
-        lanes: { VER: -1, PIA: 1, NOR: 0, ANT: 1, RUS: 1, HAM: 0, LEC: 1, HAD: 0 },
-        ask: { title: "Can he catch Piastri?", text: "By lap 35 Verstappen is eighth, 8.2 seconds behind Piastri. But he has the faster tyres, and 23 laps.",
-          yes: "Yes, he can", no: "No, too far" },
-        beats: [
-          [35, "There are six other cars in front of him too."],
-          [36, "Some of them still have to stop, so he moves up."],
-          [38, "Everyone has to slow down for a moment. Then the race goes on."],
-          [41, "He passes Russell. Now he is fourth."],
-          [44, "He gets a little closer on almost every lap."],
-          [49, "He passes Antonelli. Two orange cars are left, Norris and Piastri."],
-          [52, "Norris and Piastri drive for the same team. It tells Norris to let Piastri past, and Piastri leads."],
-          [53, "Verstappen passes Norris too. Only Piastri is left."],
-          [55, "Less than a second now. But Piastri does not let him past."],
-        ] },
-      { type: "duel", cut: 0, tries: [
-        { clip: "straight", pic: pic("last-pass", "A long straight into a tight left-hand bend beside a harbour, from above"), zoom: 2.6, car: 92, title: "The last chance",
-          beats: [
-            [0, "The lap before last, on a long straight. Verstappen is gaining."],
-            [0.22, "He is almost 30 km/h faster than Piastri."],
-            [0.37, "Both of them brake for the corner."],
-            [0.54, "He goes past into the corner, and leads the race."],
-          ] },
-      ], verdict: { yes: "You said he could. You were right.", no: "You said it was too far. He did it anyway." } },
-    ] },
-
-    { type: "still", pic: filmed("finish", "A dark blue car on the main straight at dusk, the chequered flag waving and fireworks behind", { focus: "72% 50%" }), title: "From fourth to first",
-      text: "Verstappen wins by 1.7 seconds. He led only the last two laps. Piastri is second, and Kimi Antonelli is third." },
-    { type: "result", title: "The final result", link: { href: "/2026-abu-dhabi/replay?driver=VER", label: "Watch any driver's race" } },
-    { type: "notes", title: "What is measured, and what is not", notes: [
-      { title: "Measured", text: "Positions, gaps, lap times, tyres, speeds and car locations come from Formula 1 timing data, read with FastF1. Between lap ends, gaps change in a straight line. How far apart the two cars were in the last pass is worked out from their speeds and locations, and agrees with the official times to about a tenth of a second. Lando Norris and Liam Lawson have five extra seconds in their final times. Norris is still fifth." },
-      { title: "Drawn", text: "On the road seen from above, the track is drawn straight and the cars larger than they are. In the chase, cars far ahead or behind are drawn closer than they were; the seconds are the real ones. The data does not record which side of the track a car is on, so that part is drawn, also in the last pass." },
-      { title: "Illustrated", text: "The pictures and films are generated, not recordings of the race. The view of the last pass was laid out from the recorded track. The sound is real, but from another race: Formula 1 cars recorded at Fuji in 2007, shared freely on Freesound by Heigh-hoo. Those cars had louder, higher engines than today’s." },
+    ], verdict: { yes: "You picked Verstappen. He leads for the last two laps.", no: "You picked Piastri. He was first until this corner." } },
+    { type: "result", cars: 5, title: "First by 1.7 seconds", text: "Verstappen led two laps of this race, the last two.", notes: [
+      { title: "Measured", text: "Positions, gaps, tyres, speeds and car locations come from Formula 1 timing data, read with FastF1. The metres between the two cars are worked out from where each one was when Piastri crossed the line. Between those moments they change in a straight line. How far apart they were in the last pass agrees with the official times to about a tenth of a second." },
+      { title: "Drawn", text: "The cars are larger than they are. On the first lap they are where they were recorded. On the map of laps 2 to 34 his car drives only one lap: the dots are where he passed, but the car is not where he was at that moment. The data does not record which side of the track a car is on, so in the last pass that part is drawn." },
+      { title: "Illustrated", text: "The pictures and films are generated, not recordings of the race. The view from above was generated from a diagram of the recorded track, so the road is where it really is, but the buildings, trees and water around it are not exact. The sound is real, but from another race: Formula 1 cars recorded at Fuji in 2007, shared freely on Freesound by Heigh-hoo. Those cars had louder, higher engines than today’s." },
     ] },
   ],
 };

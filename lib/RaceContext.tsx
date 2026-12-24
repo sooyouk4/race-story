@@ -1,9 +1,11 @@
 "use client";
 import { createContext, useContext, useMemo } from "react";
+import type { Story } from "./story";
 import { type Race, type RaceData, makeRace } from "./race";
 
-/** The race, and who the story is about: `hero` is the story's driver, `rival` the one they race, `also` others named on the strips. */
-type Cast = { hero: string; rival: string; also: string[] };
+/** The race, and who the story is about: `hero` is the story's driver, `rival` the one they race, `also` others named on the strips,
+ *  `sky` the circuit from above. */
+type Cast = { hero: string; rival: string; also: string[]; slug?: string; sky?: Story["sky"] };
 const Ctx = createContext<(Race & Cast) | null>(null);
 
 export function RaceProvider({ data, cast, children }: { data: RaceData; cast: Cast; children: React.ReactNode }) {

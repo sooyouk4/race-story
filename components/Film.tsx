@@ -6,7 +6,7 @@ const FADE = 0.4;
 
 /** A short film over its own first frame. It loads when it is near, runs while it is on screen, and dips to
  *  black between rounds so the loop has no jump. `lead` films fill the screen: they carry the sound, unless `silent`.
- *  `name` is the film's path without `.mp4`; a `-720` copy sits beside it for small screens. */
+ *  `name` is the film's path without `.mp4`; a `-720` copy sits beside it for screens with few pixels. */
 export function Film({ name, lead, silent }: { name: string; lead?: boolean; silent?: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
   const { playing, sound } = useFilms();
@@ -20,7 +20,9 @@ export function Film({ name, lead, silent }: { name: string; lead?: boolean; sil
     const v = ref.current!;
     const near = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
-      setSrc(`${name}${!lead || window.innerWidth < 768 ? "-720" : ""}.mp4`);
+      // A phone is narrow but dense: it needs the large file as much as a laptop does
+      const dots = Math.max(window.innerWidth, window.innerHeight) * window.devicePixelRatio;
+      setSrc(`${name}${!lead || dots < 1300 ? "-720" : ""}.mp4`);
       near.disconnect();
     }, { rootMargin: "100% 0px" });
     const on = new IntersectionObserver(([e]) => setSeen(e.intersectionRatio >= 0.4), { threshold: [0, 0.4] });

@@ -20,5 +20,9 @@ export const onTeam = (team: string) => { const l = light(teams[team][1]); retur
 /** A colour so close to white that a line in it needs a dark edge on a light page. */
 export const isPale = (team: string) => light(teams[team][1]) > 0.55;
 
+/** The dark team colours, lifted so that a thin line in them can be seen on a photograph. */
+const lifted: Record<string, string> = { "Red Bull Racing": "#3f63ff", "Aston Martin": "#1fb36b", "Williams": "#39a0ff", "Ferrari": "#ff2a1f", "Racing Bulls": "#9db8ff" };
+export const lineColour = (team: string) => lifted[team] ?? teams[team][1];
+
 /** Turns a part of the page into a team's colour. For `className="team"`. */
 export const teamStyle = (team: string) => ({ "--team": teams[team][1], "--on": onTeam(team) === "black" ? "#111111" : "#ffffff" }) as React.CSSProperties;

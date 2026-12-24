@@ -15,7 +15,7 @@ export function Drivers({ title, text, rows, first }: { title: string; text: str
   }, [rows]);
   return (
     <section className="drivers" id="drivers" aria-labelledby="drivers-title">
-      <div className="drivers-top"><h2 className="heading" id="drivers-title">{title}</h2><p>{text}</p></div>
+      <div className="drivers-top"><h2 id="drivers-title">{title}</h2><p>{text}</p></div>
       <div className="drivers-box">
         <ol style={{ "--n": rows.length } as React.CSSProperties}>
           {rows.map((d, i) => (
@@ -29,7 +29,7 @@ export function Drivers({ title, text, rows, first }: { title: string; text: str
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={bigCar(d.team)} alt="" width={1174} height={419} loading="lazy" draggable={false} />
                 <span className="drivers-open" aria-hidden>
-                  <b>{d.surname}</b>
+                  <b><i>{d.name.slice(0, -d.surname.length)}</i>{d.surname}</b>
                   <span>{d.line}</span>
                   <span className="btn">See the season</span>
                 </span>

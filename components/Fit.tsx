@@ -8,7 +8,7 @@ export function Fit({ children }: { children: string }) {
     const el = ref.current!, box = el.parentElement!;
     const size = () => {
       el.style.fontSize = "100px";
-      const wide = (100 * box.clientWidth) / el.offsetWidth, tall = box.clientHeight / 0.74; // capitals are 0.74 of the size
+      const wide = (100 * box.clientWidth) / el.offsetWidth, tall = box.clientHeight / 0.95; // the line height in globals.css
       el.style.fontSize = `${Math.min(wide, tall)}px`;
     };
     size();

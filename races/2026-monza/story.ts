@@ -23,84 +23,56 @@ export const story: Story = {
     text: "Kimi Antonelli started near the back and won. His teammate started on the front row in the same car.",
   },
   replay: { frame: circuit, pic: pic("monza-circuit", "The Monza circuit from above, set in the trees of the royal park") },
+  sky: { pic: pic("sky", "The Monza circuit from above, set in the trees of the royal park", { halves: true }), frame: { center: [283, 853.2], width: 3724.4, turn: 90 } },
   blocks: [
-    { type: "still", pic: filmed("onboard", "View from above the driver's helmet at the back of the starting grid"), title: "Can he win from 19th?",
-      text: "Monza, Italy, 6 September 2026. Kimi Antonelli has 18 cars in front of him, and 53 laps to pass them." },
-    { type: "cast", title: "Same team, same car", people: [
-      { code: "ANT", text: "The driver this story follows. Look for his name in this colour." },
-      { code: "RUS", text: "His teammate, and the one to beat." },
+    { type: "sky", film: filmed("hero", "A silver and teal racing car alone on the last row of the grid, the other cars far ahead under the start lights", { silent: true, focus: "78% 50%" }), title: "19th to 1st", car: { code: "ANT", at: [-21, 12], text: "Antonelli, 19th" },
+      text: "Monza, Italy, September 2026. Kimi Antonelli starts near the back, with 18 cars in front of him and 53 laps to pass them." },
+    { type: "cast", people: [
+      { code: "ANT", number: "19", text: "Where he starts. The story follows him. Look for his name in this colour." },
+      { code: "RUS", number: "2", text: "Where his teammate starts, in the same car." },
     ] },
-
-    { type: "chapter", id: "start", nav: "Start",
-      blocks: [
-        { type: "road", scene: "start", show: "place", len: 3, from: 1, to: 2, span: 84,
-          beats: [
-            [0, "Every time he passes a car, he moves up one place."],
-            [1, "One lap done, and he is already up five places."],
-            [2, "Two laps done. Russell is now first."],
-          ] },
+    { type: "sky", show: "climb", place: true, len: 2.6, from: 0, to: 1, zoom: [1, 1.7], look: [160, 330], title: "Five places in one lap",
+      text: "Each dot is where he goes past a car." },
+    { type: "sky", show: "climb", place: true, len: 3.6, from: 1, to: 18, title: "{count} cars passed",
+      beats: [
+        [1, "Lap 2. One car is out, and the race is stopped."],
+        [2.4, "Half an hour later they line up and start again."],
+        [5.3, "The second start goes well for him too: four more places in one lap."],
+        [9.82, "Past Pierre Gasly, who started first."],
+        [12.18, "Third. Two cars are left in front of him."],
+        [15.32, "Past Max Verstappen. Only his teammate is in front now."],
+        [17.09, "He goes past Russell, and leads the race. He started 19th."],
       ] },
-
-    { type: "chapter", id: "restart", nav: "Restart",
-      blocks: [
-        { type: "still", pic: filmed("grid-restart", "The field lined up on the grid for the restart, three of the five start lights lit"), title: "A crash stops the race",
-          text: "Charles Leclerc goes off on lap 3. Everyone stops, then lines up and starts again." },
-        { type: "tyres", title: "Same car, different tyres", before: 3, after: 4, drivers: ["ANT", "RUS"],
-          text: "While they wait, the teams change tyres. Medium tyres are faster but wear out sooner. Hard tyres are slower but last longer. Russell will use his until the end." },
+    { type: "sky", show: "climb", place: true, len: 2.2, from: 18, to: 27.9, title: "Three passes on his teammate",
+      beats: [
+        [18, "Russell does not let him go. In five laps Antonelli has to pass him three times."],
+        [22.2, "On lap 23 Russell is in front again."],
+        [24, "Second place, half a second behind. It stays like that."],
       ] },
-
-    { type: "chapter", id: "climb", nav: "Climb",
-      blocks: [
-        { type: "road", scene: "laps", show: "place", len: 3.5, from: 6, to: 18, span: 5.2,
-          lanes: { ANT: -1, RUS: 1, VER: 0, PIA: 1, HAM: 0, GAS: 1, LIN: 1, NOR: 0, TSU: 1, BOR: 0, LAW: 0, OCO: 1, PER: 0, STR: 1, ALO: 0 },
-          beats: [
-            [6, "The second start goes well. He was twelfth, and now he is eighth."],
-            [7, "He passes two more cars."],
-            [10, "He passes Gasly, who started the race first."],
-            [12, "He passes Hamilton."],
-            [13, "He passes Piastri."],
-            [16, "He passes Verstappen. Only Russell is left."],
-            [18, "He passes Russell, and leads the race."],
-          ] },
+    { type: "still", pic: filmed("pitstop", "A pit crew around a car, seen from above", { silent: true }), title: "Lap 28: second to sixth",
+      text: "For two minutes every car has to drive slowly. A stop costs less time now, so Antonelli takes new tyres and drops to sixth. Russell stays out on tyres he has had since lap 4." },
+    { type: "sky", show: "climb", place: true, len: 3, from: 29, to: 48, title: "{secs} seconds behind Russell",
+      beats: [
+        [29, "Nineteen laps to catch him. On new tyres he is about 0.7 seconds faster on every lap."],
+        [29.39, "Fifth."],
+        [34.22, "Third."],
+        [36.05, "Second again. Only Russell is left."],
+        [44, "Every lap, a little closer."],
+        [47, "Russell can see him in his mirrors."],
       ] },
-
-    { type: "chapter", id: "pit", nav: "Pit stop",
-      blocks: [
-        { type: "still", pic: filmed("pitstop", "A pit crew around a car, seen from above", { silent: true }), title: "One stops, one stays out",
-          text: "Lap 28. A car has stopped on the track, so everyone has to slow down. That makes it a good moment for new tyres. Antonelli stops. Russell does not." },
-      ] },
-
-    { type: "chapter", id: "chase", nav: "Chase",
-      blocks: [
-        { type: "road", scene: "laps", show: "gap", len: 4, from: 29, to: 49, span: 15, bend: 0.6,
-          lanes: { ANT: -1, RUS: 1, VER: 0, NOR: 1, PIA: 1, HAM: 0, GAS: 0, LIN: 1 },
-          ask: { title: "Can he catch Russell?", text: "By lap 29 Antonelli is sixth, 14.3 seconds behind. But he has new tyres, and 24 laps.",
-            yes: "Yes, he can", no: "No, too far" },
-          beats: [
-            [29, "There are four cars between him and Russell."],
-            [33, "Antonelli gets closer on every lap."],
-            [37, "He has passed all four. Only Russell is left."],
-            [41, "His tyres are 25 laps newer. They grip the road better, so he is faster through the corners."],
-            [46, "Russell can see him in his mirrors."],
-            [48, "He is right behind, with five laps to go."],
-            [49, "He tries to pass, but goes off the track and has to give the place back."],
-          ] },
-        { type: "duel", cut: 0, tries: [
-          { clip: "straight", pic: pic("back-straight", "A straight through the forest from above"), zoom: 2.2, car: 110, end: 0.78, title: "One more try",
-            beats: [
-              [0, "One lap later, on a long straight. Antonelli is gaining."],
-              [0.47, "He drives past, 26 km/h faster than Russell, and leads with three laps to go."],
-            ] },
-        ], verdict: { yes: "You said he could. You were right.", no: "You said it was too far. He did it anyway." } },
-      ] },
-
-    { type: "still", pic: filmed("finish", "A lone car approaching the chequered flag", { focus: "78% 50%" }), title: "From 19th to first",
-      text: "Antonelli wins by 3.9 seconds. Russell never slowed down, but he never stopped for new tyres." },
-    { type: "result", title: "The final result", link: { href: "/2026-monza/replay?driver=ANT", label: "Watch any driver's race" } },
-    { type: "notes", title: "What is measured, and what is not", notes: [
-      { title: "Measured", text: "Positions, gaps, lap times, tyres, speeds and car locations come from Formula 1 timing data, read with FastF1. Between lap ends, gaps change in a straight line. Antonelli was about 0.7 seconds a lap faster than Russell on laps 38 to 45, and gained it in the corners." },
-      { title: "Drawn", text: "On the road seen from above, the track is drawn straight and the cars larger than they are. In the chase, cars far ahead are drawn closer than they were; the seconds are the real ones. The data does not record which side of the track a car is on, so that part is drawn. In the replay of the whole race, the half hour the race was stopped is cut out." },
-      { title: "Illustrated", text: "The pictures and films are generated, not recordings of the race. The view of the last pass was laid out from the recorded track. The sound is real, but from other races: Formula 1 cars recorded at Fuji in 2007 and Melbourne in 2012, shared freely on Freesound by Heigh-hoo and Ears68. Those cars had louder, higher engines than today’s." },
+    { type: "ask", pic: filmed("chase", "Car 63 with car 12 right behind it, from the side, trees and fence blurred by the speed", { focus: "46% 50%" }), title: "Can he pass Russell again?",
+      text: "Lap 49 of 53. Antonelli tries to pass Russell, but goes off the track and has to give the place back. Four laps left.", yes: "Yes, in four laps", no: "No, not any more" },
+    { type: "duel", cut: 0, tries: [
+      { clip: "straight", pic: pic("back-straight", "A straight through the forest from above", { halves: true }), zoom: 2.2, car: 110, end: 0.78, title: "26 km/h faster",
+        beats: [
+          [0, "One lap later, on a long straight. Antonelli is gaining."],
+          [0.47, "He drives past Russell, and leads with three laps to go."],
+        ] },
+    ], verdict: { yes: "You said four laps were enough. He needed one.", no: "You said he would not. It took him one more lap." } },
+    { type: "result", cars: 5, title: "First by 3.9 seconds", text: "Russell drove the last 50 laps on one set of tyres. Antonelli’s were 25 laps newer.", notes: [
+      { title: "Measured", text: "Positions, gaps, tyres, speeds and car locations come from Formula 1 timing data, read with FastF1. Antonelli passed cars 27 times, and the timing data can place 26 of them. On the map are the 25 before the last one. Places he gained while others changed tyres or left the race are not marked." },
+      { title: "Drawn", text: "In the last pass, seen from above, the cars are larger than they are. The data does not record which side of the track a car is on, so that part is drawn. On the maps of many laps his car drives only a lap or two, and each dot appears as it drives by: the dots are where he passed, but the car is not where he was at that moment. In the replay of the whole race, the half hour the race was stopped is cut out." },
+      { title: "Illustrated", text: "The pictures and films are generated, not recordings of the race. The view from above was generated from a diagram of the recorded track, so the road is where it really is, but the buildings, trees and water around it are not exact. The sound is real, but from other races: Formula 1 cars recorded at Fuji in 2007 and Melbourne in 2012, shared freely on Freesound by Heigh-hoo and Ears68. Those cars had louder, higher engines than today’s." },
     ] },
   ],
 };

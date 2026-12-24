@@ -46,7 +46,8 @@ export function circuitLine(outline: [number, number][]) {
 }
 
 /** A picture, and optionally the short film made from it (its path without `.mp4`). */
-export type Pic = { src: string; alt: string; film?: string; silent?: boolean; focus?: string };
+/** `halves`: the picture is too large for one file, so its left and right halves are `-l` and `-r` beside `src`. */
+export type Pic = { src: string; alt: string; film?: string; silent?: boolean; focus?: string; halves?: boolean };
 /** From `at` onwards, show `text`. `at` is a lap, or how far through the scene (0 to 1). */
 export type Beat = [at: number, text: string];
 /** Which way a car steps aside on the road when another is alongside: -1 up, 1 down, 0 or missing stays. */
@@ -56,10 +57,35 @@ export const beat = (beats: Beat[], at: number) => (beats.filter(([b]) => b <= a
 export const fill = (text: string, values: Record<string, string | number>) => text.replace(/\{(\w+)\}/g, (_, k) => String(values[k] ?? `{${k}}`));
 
 export type Block =
-  /** A photograph across the whole screen with a title. The first one on the page is the page's title. */
-  | { type: "still"; pic?: Pic; title: string; text?: string; stack?: boolean }
-  /** The two drivers the story follows, side by side with their cars and starting places. */
-  | { type: "cast"; title: string; people: { code: string; text: string }[] }
+  /** The circuit from above (`sky` of the story), with what happened on it. The first one on the page is the page's title.
+   *  With `len` it is pinned for that many screens and the race runs from `from` to `to`; without, everything is there at once. */
+  | {
+      type: "sky"; len?: number;
+      /** {count} is how many marks there are so far, {gap} the metres between the two cars, {secs} the seconds behind the leader, {lost} how often the story's driver has been passed. `beats` replaces `text` as the race runs. */
+      title: string; text?: string; beats?: Beat[];
+      /** What lies on the road. `overtakes`: every one as a streak in the colour of the team that went past; `first`: only those for first place, with how often the story's driver lost it as the panel's large number;
+       *  `climb`: every place the story's driver took; `start`: the cars themselves, from recorded positions;
+       *  `gap`: the road between the story's driver and the rival each time the rival crosses the line. */
+      show?: "overtakes" | "first" | "climb" | "start" | "gap";
+      /** Laps driven, 0.5 is halfway round the first one. For `start`, seconds since the lights went out. */
+      from?: number; to?: number;
+      /** How close the picture is at the beginning and at the end, 1 is all of it, and the place in metres it looks at. */
+      zoom?: [from: number, to: number]; look?: [x: number, y: number];
+      /** The place of the story's driver in the panel, with a small chart of it over the race. */
+      place?: boolean;
+      /** Names for places on the track, in metres, from a moment on. `side` is where the name stands. `mine` is in the team's colour. */
+      points?: { at: [number, number]; text: string; from?: number; side?: "up" | "down" | "left" | "right"; mine?: boolean }[];
+      /** On the first screen only: a film across the whole screen that shrinks to a small frame as the reader scrolls, with the circuit under it. */
+      film?: Pic;
+      /** One car standing on the track, with a name that says more than who it is. */
+      car?: { code: string; at: [number, number]; text: string };
+    }
+  /** A photograph across the whole screen with a title. `verdict` answers the question asked before it. */
+  | { type: "still"; pic: Pic; title: string; text?: string; high?: boolean; key?: boolean; verdict?: { yes: string; no: string } }
+  /** The two drivers the story follows, side by side with their cars and one number each. */
+  | { type: "cast"; people: { code: string; number: string; text: string }[] }
+  /** A question about what happens next. The answer comes back in a later scene (`verdict`). */
+  | { type: "ask"; pic: Pic; high?: boolean; title: string; text: string; yes: string; no: string }
   /** A road seen from above, the camera staying with the story's driver. `start` plays the first two laps from recorded positions
    *  (beats by laps driven, 0.5 is halfway round the first); `laps` plays the gaps at the lap ends between `from` and `to` (beats by lap). */
   | {
@@ -82,24 +108,14 @@ export type Block =
       /** In a start scene: the place at every moment, not only at the lap ends. */
       live?: boolean;
     }
-  /** Every overtake of the race, a block for each, piled up on the circuit where it happened as the laps go by. Needs `passes` in race.json.
-   *  `turn` is how far the circuit is turned, in degrees: pick one that puts the busiest parts in front. Beats by laps driven.
-   *  `marks` name a place (metres) from a lap on, and count the overtakes inside `box` (x from, x to, y from, y to). */
-  | { type: "passes"; len: number; turn: number; beats: Beat[]; marks?: { at: [number, number]; text: string; from: number; box: [number, number, number, number] }[] }
   /** Which tyres some cars had on lap `before`, and which on lap `after`. */
   | { type: "tyres"; title: string; text: string; before: number; after: number; drivers: string[] }
   /** One or two short stretches of track from above, the camera following both cars. Needs `duel` in race.json.
    *  `end` stops a clip early, 0 to 1.
    *  `cut` is how far through the scene the second one starts. `verdict` answers the question asked on the road. */
   | { type: "duel"; cut: number; tries: { clip: string; pic: Pic; zoom: number; car: number; title: string; beats: Beat[]; end?: number }[]; verdict?: { yes: string; no: string } }
-  /** The first `cars` cars cross the finish line, as far apart as they really were. */
-  | { type: "finish"; cars: number; text: string }
-  /** The final classification, and a way on from it. */
-  | { type: "result"; title: string; link?: { href: string; label: string } }
-  /** Where the numbers come from. */
-  | { type: "notes"; title: string; notes: { title: string; text: string }[] }
-  /** A part of the story: it is a link in the menu. */
-  | { type: "chapter"; id: string; nav: string; blocks: Block[] };
+  /** The first `cars` cars at the line, as far apart as they really were, the ways on from there, and under it where the numbers come from. */
+  | { type: "result"; title: string; text: string; cars: number; notes: { title: string; text: string }[] };
 
 export type Story = {
   /** The folder name, which is also the address: /2026-monza */
@@ -116,6 +132,8 @@ export type Story = {
   also: string[];
   /** How the race shows in the list of stories. */
   card: { pic?: Pic; title: string; text: string };
+  /** The circuit from above for the `sky` scenes. Made from a diagram of the recorded track, so the same frame puts data on it. */
+  sky: { pic: Pic; frame: Frame };
   blocks: Block[];
   /** The circuit from above for the whole-race replay at /<slug>/replay. Needs public/races/<slug>/replay.bin (data/replay.py). */
   replay?: { pic?: Pic; frame: Frame };

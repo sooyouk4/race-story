@@ -6,7 +6,7 @@ const UPRIGHT = "(max-aspect-ratio: 4/5)";
 
 /** The first thing anyone sees: cars going past, filmed from the grandstand, with the title in one corner.
  *  An upright screen gets the recordings as they were made, upright. */
-export function Opening({ title, text, children }: { title: [string, string]; text: string; children: React.ReactNode }) {
+export function Opening({ title, text, below, children }: { title: [string, string]; text: string; below: React.ReactNode; children: React.ReactNode }) {
   const film = useRef<HTMLVideoElement>(null);
   const [seen, setSeen] = useState(true);
   const { playing } = useFilms();
@@ -41,6 +41,7 @@ export function Opening({ title, text, children }: { title: [string, string]; te
           </div>
         </div>
       </div>
+      {below}
     </header>
   );
 }

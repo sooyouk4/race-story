@@ -10,7 +10,10 @@ export function Nav({ chapters, few, back, from }: { chapters: [id: string, name
   const menu = useRef<HTMLDetailsElement>(null);
   useEffect(() => {
     const read = () => {
-      setSolid(window.scrollY > window.innerHeight - 60);
+      // The front page's film is as tall as the screen with the phone's toolbar showing, which is shorter
+      // than innerHeight once the toolbar hides: ask the film itself where it ends
+      const film = document.querySelector(".opening");
+      setSolid(film ? film.getBoundingClientRect().bottom < 60 : window.scrollY > window.innerHeight - 60);
       const passed = chapters.filter(([id]) => document.getElementById(id)!.getBoundingClientRect().top < window.innerHeight / 2);
       setHere(passed.at(-1)?.[0] ?? "");
     };

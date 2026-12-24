@@ -6,7 +6,7 @@ import type { Frame, Pic, Story } from "@/lib/story";
 const at = (file: string) => `/races/2026-hungary/${file}`;
 const pic = (name: string, alt: string, more: Partial<Pic> = {}): Pic => ({ src: at(`shots/${name}.jpg`), alt, ...more });
 const filmed = (name: string, alt: string, more: Partial<Pic> = {}) => pic(name, alt, { film: at(`films/${name}`), ...more });
-const opening = pic("open", "Two orange cars nose to tail out of an uphill corner, dry grass hills behind", { focus: "70% 50%" });
+const opening = pic("open", "Two orange cars, one close behind the other, seen over the heads of people on a grass bank", { focus: "70% 50%" });
 
 /** The aerial was generated from a diagram drawn in this frame (design/shots/make_hungary_refs.py), so the cars land on its track.
  *  Turn 130 fits the Hungaroring best into 16:9; the centre keeps it left of the text. The race runs clockwise. */
@@ -16,70 +16,49 @@ export const story: Story = {
   replay: { frame: circuit, pic: pic("hungaroring", "The Hungaroring from above, among dry grass fields") },
   slug: "2026-hungary",
   title: "Race Story: Hungary 2026",
-  description: "How Lando Norris won the 2026 Hungarian Grand Prix, told with the race's own timing data.",
-  share: { src: at("share.jpg"), alt: "Two orange cars nose to tail out of a corner, with the words Norris wins Hungary" },
-  hero: "NOR", rival: "PIA", also: ["VER"],
+  description: "How Oscar Piastri led the 2026 Hungarian Grand Prix and never finished it, told with the race's own timing data.",
+  share: { src: at("share.jpg"), alt: "Two orange cars nose to tail out of a corner, with the words From first to out" },
+  hero: "PIA", rival: "NOR", also: ["VER"],
   card: {
     pic: opening,
-    title: "Same car, one winner",
-    text: "Lando Norris started first, but his teammate got in front. He had to find another way past.",
+    title: "From first to out",
+    text: "Oscar Piastri led the race, was hit by a car a lap behind, and never saw the finish.",
   },
+  sky: { pic: pic("sky", "The Hungaroring from above, among dry grass hills and fields", { halves: true }), frame: { center: [90, 740], width: 2702.1, turn: 130 } },
   blocks: [
-    { type: "still", pic: { ...opening, film: at("films/open") }, title: "Can he beat his teammate?",
-      text: "Budapest, Hungary, 26 July 2026. Lando Norris starts first. Oscar Piastri starts third, in the same car." },
-    { type: "cast", title: "Same team, same car", people: [
-      { code: "NOR", text: "The driver this story follows. Look for his name in this colour." },
-      { code: "PIA", text: "His teammate, and the one to beat." },
+    { type: "sky", film: filmed("hero", "An orange racing car alone in front, riding over a kerb in the heat, the others far behind", { silent: true, focus: "70% 50%" }), title: "From first to out", car: { code: "PIA", at: [-174, 228], text: "Piastri, first" },
+      text: "Hungary, July 2026. Oscar Piastri takes the lead at this corner and leads 25 laps. Later a slower car hits him here, and then his car breaks down." },
+    { type: "cast", people: [
+      { code: "PIA", number: "3", text: "Where he starts. The story follows him. Look for his name in this colour." },
+      { code: "NOR", number: "1", text: "Where his teammate starts, in the same car." },
     ] },
-
-    { type: "chapter", id: "start", nav: "Start", blocks: [
-      { type: "road", scene: "start", land: "dry", show: "place", len: 3, from: 1, to: 2, span: 84,
-        beats: [
-          [0, "Norris has nobody in front of him. Piastri is two places behind."],
-          [0.11, "Into the first corners, Piastri is right beside him."],
-          [0.3, "Piastri gets past, and takes the lead."],
-          [2, "Two laps done. Norris is second, one second behind."],
-        ] },
-    ] },
-
-    { type: "chapter", id: "pit", nav: "Pit stop", blocks: [
-      { type: "still", pic: filmed("pitstop", "A pit crew in orange around an orange car, seen from above", { silent: true }), title: "Both stop, nothing changes",
-        text: "Every car has to change tyres at least once. Piastri stops on lap 16 and Norris on lap 17. Piastri is still one place ahead." },
-    ] },
-
-    { type: "chapter", id: "chase", nav: "Chase", blocks: [
-      { type: "road", scene: "laps", land: "dry", show: "gap", len: 4.5, from: 24, to: 48, span: 13, bend: 0.5,
-        lanes: { NOR: -1, PIA: 1, VER: 0, ANT: 1, HAM: 0, LEC: 1 },
-        ask: { title: "Can he get past?", text: "By lap 24 Norris is 0.7 seconds behind Piastri. But the two cars are the same, and this track has few places to pass.",
-          yes: "Yes, he can", no: "No, he’s stuck" },
-        beats: [
-          [24, "He is close enough to see every move Piastri makes."],
-          [28, "Lap after lap, he can’t get past."],
-          [33, "Piastri stops for new tyres. Norris stays out, and takes the lead."],
-          [34, "It looks like a lot. But he has to stop too, and a stop costs about 20 seconds."],
-          [38, "A slower car hits Piastri. He loses about three seconds."],
-          [39, "Now Norris stops."],
-          [40, "He comes out just in front of Piastri."],
-          [42, "One more car to pass: Antonelli leads for now, on older tyres."],
-          [46, "He passes Antonelli, and leads the race. Piastri is third."],
-        ],
-        verdict: { at: 47, yes: "You said he could. He did it with a later stop.", no: "You said he was stuck. A later stop got him past." } },
-    ] },
-
-    { type: "chapter", id: "slow-down", nav: "Slow down", blocks: [
-      { type: "still", pic: filmed("stopped", "An orange car stopped on the grass beside the track, two marshals walking up to it", { silent: true, focus: "84% 50%" }), title: "Piastri is out",
-        text: "Lap 56. Piastri was second, but he can’t go on. Every car has to slow down for a moment." },
-      { type: "tyres", title: "A good moment to stop", before: 55, after: 57, drivers: ["NOR", "VER"],
-        text: "When everyone is slow, a stop costs less time. This one costs about 11 seconds, not 20. Norris changes to soft tyres, which are the fastest but wear out first. He was 16.9 seconds ahead of Max Verstappen. After the stop he is still 5.5 seconds ahead." },
-    ] },
-
-    { type: "still", pic: filmed("finish", "An orange car alone on the main straight as the chequered flag waves and the team cheers on the wall"), title: "First again",
-      text: "Norris wins by 15.1 seconds. Verstappen is second, and Kimi Antonelli is third." },
-    { type: "result", title: "The final result", link: { href: "/2026-hungary/replay?driver=NOR", label: "Watch any driver's race" } },
-    { type: "notes", title: "What is measured, and what is not", notes: [
-      { title: "Measured", text: "Positions, gaps, lap times, tyres and car locations come from Formula 1 timing data, read with FastF1. Between lap ends, gaps change in a straight line. Carlos Sainz hit Piastri on lap 38 and got a five-second penalty. What it cost Piastri compares his laps 37 and 38 with the laps around them, so it is about three seconds, not an exact number. FastF1 did not record which tyre Sergio Pérez used from lap 22 to 46. Lewis Hamilton crossed the line fourth, but a five-second penalty for speeding in the pit lane put him fifth." },
-      { title: "Drawn", text: "On the road seen from above, the track is drawn straight and the cars larger than they are. In the chase, cars far ahead or behind are drawn closer than they were; the seconds are the real ones. The data does not record which side of the track a car is on, so that part is drawn. In the replay, most car positions after lap 6 were missing or had the wrong time, so cars are placed from their lap times and the positions that fit them." },
-      { title: "Illustrated", text: "The pictures and films are generated, not recordings of the race, and the one of the stopped car does not show where it really stopped. The sound is real, but from another race: Formula 1 cars recorded at Fuji in 2007, shared freely on Freesound by Heigh-hoo. Those cars had louder, higher engines than today’s." },
+    { type: "sky", show: "start", len: 3, from: 0, to: 38, zoom: [2.6, 2.6], title: "Third to first in two corners",
+      beats: [
+        [0, "The start. Lando Norris has nobody in front of him. Piastri is two places behind."],
+        [8, "Into the first corner, they are side by side."],
+        [19, "Now the second corner."],
+        [28, "Piastri gets past, and leads the race."],
+      ] },
+    { type: "sky", show: "climb", place: true, len: 3.2, from: 1, to: 37.9, title: "25 laps in front",
+      beats: [
+        [1, "He leads the first 15 laps. Norris stays about a second behind."],
+        [15.8, "Lap 16: new tyres. Every car has to stop for them, so he will get the places back."],
+        [22.5, "Lap 23: he leads again."],
+        [32.6, "Lap 33: his second stop. He comes back fifth, 21 seconds behind."],
+        [35.5, "Norris leads now. He has not made his second stop yet."],
+      ] },
+    { type: "still", pic: pic("hit", "A dark blue and white car touches an orange car in a corner, smoke and small pieces in the air", { focus: "73% 50%" }), key: true, title: "Lap 38: hit by a slower car",
+      text: "The second corner again, where he took the lead. Carlos Sainz is a whole lap behind, and drives into him. Piastri loses about three seconds. Sainz gets a penalty." },
+    { type: "ask", pic: filmed("pitstop", "A pit crew in orange around an orange car, seen from above", { silent: true }), title: "Can he still win?",
+      text: "Lap 40 of 70. Norris has made his second stop too, and comes back 2.1 seconds in front of Piastri. The hit cost about three.", yes: "Yes, he can", no: "No, it’s over" },
+    { type: "still", pic: filmed("stopped", "Through a wire fence: an orange car stopped on the grass beside the track, a marshal next to it", { silent: true, focus: "78% 50%" }), title: "Out on lap 56",
+      text: "Norris pulls away. By lap 55 he is 12.8 seconds in front. Piastri is second when his car breaks down.",
+      verdict: { yes: "You said he could still win. He was second when the car stopped.", no: "You said it was over. You were right." } },
+    { type: "result", cars: 5, title: "Norris wins by 15.1 seconds", text: "Piastri is not among them. He stopped with 15 laps to go.", notes: [
+      { title: "Measured", text: "Positions, gaps, tyres and car locations come from Formula 1 timing data, read with FastF1. Race control recorded the collision at turn 2, on Piastri’s lap 38, and gave Sainz a five-second penalty. What it cost Piastri compares his laps 37 and 38 with the laps around them, so it is about three seconds, not an exact number." },
+      { title: "Reported", text: "That Piastri took the lead at the second corner, and that his car seems to have had a gearbox problem, is from the report of the FIA, which runs the sport." },
+      { title: "Drawn", text: "On the first lap the cars are where they were recorded, but larger than they are. After lap 6 most car positions in this race are missing or have the wrong time, so where he was hit and where he stopped are not on the map. On the map of laps 2 to 38 his car drives only one lap: it is not where he was at that moment. In the replay, cars are placed from their lap times." },
+      { title: "Illustrated", text: "The pictures and films are generated, not recordings of the race, so the collision and the stopped car did not look exactly like this. The view from above was generated from a diagram of the recorded track, so the road is where it really is, but the buildings, trees and water around it are not exact. The sound is real, but from another race: Formula 1 cars recorded at Fuji in 2007, shared freely on Freesound by Heigh-hoo. Those cars had louder, higher engines than today’s." },
     ] },
   ],
 };

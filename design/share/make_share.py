@@ -10,7 +10,7 @@ H = Path(__file__).parent; ROOT = H.parents[1]
 # Title, line under it, the photograph, and where to cut from it: which side, how far down, how many pixels across
 SHARES = {
     "2026-monza": ("Nineteenth to first", "The 2026 Italian Grand Prix, explained", "straight", ("right", 330, 1500)),
-    "2026-hungary": ("Norris wins Hungary", "The 2026 Hungarian Grand Prix, explained", "open", ("right", 90, 2400)),
+    "2026-hungary": ("From first to out", "The 2026 Hungarian Grand Prix, explained", "open", ("right", 90, 2400)),
     "2026-las-vegas": ("352 overtakes", "The 2026 Las Vegas Grand Prix, explained", "open", ("right", 290, 2000)),
     "2026-abu-dhabi": ("One pass to win", "The 2026 Abu Dhabi Grand Prix, explained", "open", ("right", 290, 2000)),
 }
@@ -19,7 +19,8 @@ TITLE, LINE, PHOTO, (SIDE, TOP, w) = SHARES[RACE]
 
 
 def font(size, weight):
-    f = ImageFont.truetype(str(H / "dm-sans.woff2"), size); f.set_variation_by_axes([weight]); return f
+    """The typeface of the site's headings: Archivo at its widest."""
+    f = ImageFont.truetype(str(H / "archivo.woff2"), size); f.set_variation_by_axes([weight, 125]); return f
 
 
 def text(d, xy, s, size, weight, fill, track=0.0):
@@ -33,10 +34,12 @@ def text(d, xy, s, size, weight, fill, track=0.0):
 src = Image.open(ROOT / f"public/races/{RACE}/shots/{PHOTO}.jpg").convert("RGB"); h = round(w * 630 / 1200)
 x, y = (max(0, src.width - w - 60) if SIDE == "right" else 60), TOP
 im = src.crop((x, y, x + w, y + h)).resize((1200, 630), Image.LANCZOS)
-im = Image.blend(im, Image.new("RGB", im.size), .12); d = ImageDraw.Draw(im)
-text(d, (64, 92), "Race Story", 28, 600, "#ffffff", -.01)
-text(d, (64, 520), TITLE, 88, 400, "#ffffff", -.025)
-text(d, (64, 572), LINE, 30, 400, "#e9ecf2", -.01)
+# Darker only at the foot, under the words
+shade = Image.linear_gradient("L").resize((1, 630)).point(lambda v: round(max(0, (v - 90) / 165) * 205)).resize((1200, 630))
+im.paste((0, 0, 0), (0, 0), shade); d = ImageDraw.Draw(im)
+text(d, (60, 84), "Race Story", 26, 700, "#ffffff", -.02)
+text(d, (60, 530), TITLE, 74, 700, "#ffffff", -.035)
+text(d, (60, 578), LINE, 24, 500, "#e9ecf2", -.01)
 im.save(ROOT / f"public/races/{RACE}/share.jpg", quality=90)
 
 # Two staggered starting-grid boxes, the way every race begins

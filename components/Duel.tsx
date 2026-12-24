@@ -78,7 +78,13 @@ export function Duel({ cut, tries, verdict }: Extract<Block, { type: "duel" }>) 
             const left = clamp(w * 0.5 - x * scale, w - 1920 * scale, 0), top = clamp(h * 0.56 - y * scale, h - 1080 * scale, 0);
             return (
               <div key={s.pic.src} className={i === now ? "cam on" : "cam"} style={{ width: 1920 * scale, height: 1080 * scale, transform: `translate3d(${left.toFixed(1)}px, ${top.toFixed(1)}px, 0)` }}>
-                <Image src={s.pic.src} alt={i === now ? s.pic.alt : ""} fill sizes="(max-width: 767px) 560vw, 230vw" />
+                {s.pic.halves
+                  ? ["l", "r"].map((side, j) => (
+                    <div key={side} className="half" style={{ left: `${j * 50}%` }}>
+                      <Image src={s.pic.src.replace(/\.jpg$/, `-${side}.jpg`)} alt={i === now && !j ? s.pic.alt : ""} fill sizes="(max-width: 767px) 280vw, 115vw" />
+                    </div>
+                  ))
+                  : <Image src={s.pic.src} alt={i === now ? s.pic.alt : ""} fill sizes="(max-width: 767px) 560vw, 230vw" />}
                 <svg viewBox="0 0 1920 1080" aria-hidden><Cars m={at} pair={pair} unit={1 / scale} size={car} /></svg>
                 <Tags m={at} pair={pair} unit={1 / scale} size={car} />
               </div>

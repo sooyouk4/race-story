@@ -1,12 +1,12 @@
 "use client";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo } from "react";
 import { CAR_RATIO, Car, NameTag } from "./Car";
 import { type Guess, setGuess, useGuess } from "@/lib/guess";
 import { clamp, lerp, ordinal, type Race } from "@/lib/race";
 import { useRace } from "@/lib/RaceContext";
 import { type Block, beat } from "@/lib/story";
 import { ScrollArrow } from "./ScrollCue";
-import { useProgress } from "@/lib/useProgress";
+import { useMoving, useProgress } from "@/lib/useProgress";
 import { useSize } from "@/lib/useSize";
 
 type Config = Extract<Block, { type: "road" }>;
@@ -75,20 +75,6 @@ const lapsDriven = (t: number, end: number[]) => {
   const done = end.filter((e) => e <= t).length, from = end[done - 1] ?? 0;
   return done + (t - from) / (end[done] - from);
 };
-
-/** True while the reader is scrolling through the scene, and for a moment after. */
-function useMoving(p: number) {
-  const [on, setOn] = useState(false);
-  const was = useRef(p);
-  useEffect(() => {
-    if (was.current === p) return;
-    was.current = p;
-    setOn(true);
-    const rest = setTimeout(() => setOn(false), 140);
-    return () => clearTimeout(rest);
-  }, [p]);
-  return on;
-}
 
 export function Road(c: Config) {
   const race = useRace();

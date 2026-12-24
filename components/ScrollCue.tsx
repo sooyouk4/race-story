@@ -6,11 +6,10 @@ export const ScrollArrow = () => <svg viewBox="0 0 24 24" width={24} height={24}
 export function ScrollCue() {
   const next = (e: React.MouseEvent) => {
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    (e.currentTarget.closest(".shrink") ?? e.currentTarget.closest(".still"))?.nextElementSibling?.scrollIntoView({ behavior: still ? "instant" : "smooth" });
+    e.currentTarget.closest("section")?.nextElementSibling?.scrollIntoView({ behavior: still ? "instant" : "smooth" });
   };
   return (
-    <button className="cue" onClick={next}>
-      Scroll down
+    <button className="cue" onClick={next} aria-label="Scroll down">
       <ScrollArrow />
     </button>
   );

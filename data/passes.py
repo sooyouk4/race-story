@@ -26,6 +26,16 @@ def distances(F, drivers, outline_from, config):
     return line, out
 
 
+def on_map(line, found, ends, by=None):
+    """The placed ones as the page wants them: laps driven by whoever's lap `ends` are given, metres, who passed whom, place taken."""
+    out = []
+    for t, a, b, m, p in found:
+        if m is None or t > ends[-1] or by not in (None, a): continue
+        x, y = line.p[int(m / line.L * line.n) % line.n]
+        out.append([round(float(np.interp(t, [0, *ends], range(len(ends) + 1))), 2), int(round(x)), int(round(y)), a, b, int(p)])
+    return out
+
+
 def overtakes(F, line, way, drivers, status):
     """[second, who passed, who was passed, metres round the lap, place taken], in order of time."""
     laps = pd.read_pickle(F / "laps.pkl"); zero = laps.loc[laps.LapNumber == 1, "LapStartTime"].min().total_seconds()

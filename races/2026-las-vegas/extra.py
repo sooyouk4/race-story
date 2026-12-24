@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 from motion import STEP
 from pass_clip import Pass
-from passes import distances, overtakes
+from passes import distances, on_map, overtakes
 
 HERE = Path(__file__).parent
 # The middle of each picture in metres, the direction that points right, and its width
@@ -34,12 +34,10 @@ def extras(drivers, status, outline_from):
     run = the_pass(); hero = [(0, 4), (5000, 4), (5200, -4), (5450, -4), (5550, 4), (6100, 4)]; rival = [(0, 4), (4390, 4), (4490, -4), (6100, -4)]
     line, way = distances(HERE / "full", drivers, outline_from, json.loads((HERE / "config.json").read_text()))
     ends = next(d["end"] for d in drivers if d["code"] == "VER"); found = overtakes(HERE / "full", line, way, drivers, status)
-    placed = [f for f in found if f[3] is not None and f[0] <= ends[-1]]
-    xy = lambda m: line.p[int(m / line.L * line.n) % line.n]
-    print(len(found), "overtakes,", len(placed), "placed on the map;", sum(f[4] == 1 for f in placed), "for first place")
+    placed = on_map(line, found, ends)
+    print(len(found), "overtakes,", len(placed), "placed on the map;", sum(f[5] == 1 for f in placed), "for first place")
     return {"duel": [run.clip("strip", 14, 4250, 4900, hero, rival, FRAMES["strip"]), run.clip("back", 14, 5430, 5960, hero, rival, FRAMES["back"])],
-            # Laps driven by the winner when it happened, where (metres), who passed whom, and whether it was for first place
-            "passes": [[round(float(np.interp(t, [0, *ends], range(len(ends) + 1))), 2), *map(lambda v: int(round(v)), xy(m)), a, b, int(p == 1)] for t, a, b, m, p in placed],
+            "passes": placed,
             "chase": chase(way, line.L, 38, 50)}
 
 

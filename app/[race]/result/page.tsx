@@ -41,7 +41,7 @@ export default async function Page({ params }: Props) {
           <div className="race-end-top">
             <h1 className="display" id="result-title">{held[i].place}</h1>
             <div>
-              <p>{won.surname} won by {say(close[1].time!)} seconds.</p>
+              <p>{won.surname} won by {say(close[1].time!)} seconds</p>
               <div className="acts">
                 {story && <a className="btn" href={`/${slug}`}>Read the story</a>}
                 <a className={story ? "btn plain" : "btn"} href={`/${slug}/replay`}>Watch the race</a>
