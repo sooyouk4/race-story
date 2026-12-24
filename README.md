@@ -1,73 +1,49 @@
 # Race Story
 
-A website that replays the 2026 Formula 1 season from timing data. Four races are told in full as you scroll, and any of the 23 races can be replayed on its circuit while you follow one driver.
+Race Story is an interactive website I designed to replay the 2026 Formula 1 season using race timing data. You can follow a driver through a race, see how their position changed each lap, or scroll through one of four race stories.
 
-**Live site:** https://race-story.vercel.app
+[Live website](https://race-story.vercel.app/) · [Las Vegas story](https://race-story.vercel.app/2026-las-vegas) · [Case study](https://sooyoungkim.vercel.app/work/race-story)
 
-## Overview
+## What the Website Does
 
-I follow Formula 1, and in 2026 I went to the Las Vegas Grand Prix. I wanted to use race data to recreate the moments that make a race exciting, for people who do not watch the sport.
+- Replay all 23 races from the 2026 season and follow any driver who took part.
+- Predict where a driver will finish before starting a replay.
+- Compare starting positions, lap-by-lap positions, and final results.
+- Explore the season results for each of the 25 drivers.
+- Scroll through race stories from Monza, Budapest, Las Vegas, and Abu Dhabi.
 
-I designed the site, chose what each race story is about and directed the visuals. Claude Code wrote all of the code. See [AI-assisted development](#ai-assisted-development).
+## Project Background
 
-## Interactive race stories
+I filmed the opening video on the homepage from the grandstand at the 2026 Las Vegas Grand Prix. I wanted to see how much of the race I could recreate with timing data and how to explain it to someone who had never watched Formula 1.
 
-Each full story is built on one event, and it is not always the win.
+The first version of the Las Vegas story followed the race leader. What interested me most was how often the drivers passed each other, so I changed the story to show where those passes happened on the circuit.
 
-| Race | What the story is about |
-| --- | --- |
-| Las Vegas | 352 overtakes |
-| Monza | Kimi Antonelli starts 19th and wins by 3.9 seconds |
-| Budapest | Oscar Piastri leads 25 laps, is hit by a slower car on lap 38 and stops on lap 56 |
-| Abu Dhabi | Max Verstappen takes the lead on lap 57 of 58 |
+## Race Data
 
-Every race also has a result page and a replay. In a replay you pick a driver, guess where they finish and then watch the race on the circuit.
+The Python scripts use FastF1 to process timing and position data. The website uses the processed race files for the replays, charts, and interactive stories.
 
-## Data sources and processing
+## Counting Overtakes
 
-The timing data comes from Formula 1's live timing, read with [FastF1](https://github.com/theOehrly/Fast-F1) and [OpenF1](https://openf1.org) and processed with the Python scripts in `data/`.
+Formula 1 reported 352 overtakes in Las Vegas. The map in Race Story shows 283.
 
-| Path | What it holds |
-| --- | --- |
-| `data/` | Scripts that fetch the timing records and build the replay and story files |
-| `races/<race>/` | One folder per race: its configuration, the processed `race.json` and, for the four full stories, the story itself |
-| `app/`, `components/`, `lib/` | The Next.js site |
-| `public/` | The pictures and films the site uses |
+For a pass to appear on the map, two drivers have to switch positions, stay in that order for at least two seconds, and have enough position data to locate the pass. The count excludes positions gained during pit stops or behind the safety car.
 
-The raw timing records are not in this repository because they are not mine to republish. They can be fetched again with `data/export.py` and `data/openf1.py`.
+I kept both figures in the story so readers can see how many passes the map actually shows.
 
-## Overtake detection
+## Replay Limitations
 
-Formula 1 reported 352 overtakes in Las Vegas. The map in the story shows 283.
+Some races have gaps in the position data. For the Hungarian Grand Prix, the replay uses the available position samples and the recorded order at the end of each lap to estimate where the cars were between samples.
 
-I could not find how Formula 1 counts, so I set my own rule. The map counts a pass when two cars swap places, stay swapped for two seconds and can be located on the circuit. It leaves out places gained in the pits or behind the safety car. The story shows both numbers and explains the rule behind the lower one.
+The overhead illustrations also show cars passing side by side. Their lateral positions are illustrative.
 
-## Data limitations
+## Tech Stack
 
-- From about lap 15, the Hungarian race records around 26 new positions a lap, where a normal lap has about 320. Those cars are placed from the official end of each lap and the positions that agree with it. To test this, the same data was removed from the Monza race and the rebuilt positions were compared with the real ones. They were about 9 meters apart.
-- The first Monza replay ran the circuit in the wrong direction because one axis of the position data had been flipped. The driving direction is now checked for every circuit.
-- The data does not record which side of the track a car is on. In the two overtakes seen from above, that part is drawn.
-- Nineteen races have a result page and a replay but no full story.
-- A script reads each replay file back and compares the order at the end with the official result.
+- Next.js, React, and TypeScript
+- Python and FastF1
 
-## AI-assisted development
+## Running Locally
 
-Race Story was my first project where I used Claude Code to generate the entire codebase: the Next.js site and the Python scripts that process the timing data. I focused on product decisions, visual direction, interaction design and reviewing each result.
-
-Some of the results I sent back:
-
-| Initial output | My revision |
-| --- | --- |
-| A Las Vegas story about whether the leader could stay in front | A story about the 352 overtakes |
-| Copy full of terms like virtual safety car | Plain words that work for someone who has never watched a race |
-| Cars drawn as dots, then as drawings | Photoreal cars seen from above |
-| A front page that opened on a chart of the season | An opening on film, with the charts lower down |
-
-The pictures and films of cars were generated with Higgsfield. The film on the front page is one I recorded at the Las Vegas Grand Prix.
-
-## Local setup
-
-Make sure Node.js and npm are installed.
+Install Node.js and npm, then run the following commands.
 
 ```bash
 git clone https://github.com/sooyouk4/race-story.git
@@ -76,23 +52,23 @@ npm install
 npm run dev
 ```
 
-Then open:
+Open http://localhost:3000 in your browser. If that port is in use, follow the URL printed in your terminal.
 
-```text
-http://localhost:3000
-```
+The repository includes the processed race data. You only need Python and FastF1 if you want to work with the data processing scripts.
 
-The site runs from the processed files in `races/`. The Python scripts in `data/` are only needed to fetch and rebuild the data.
+## AI-Assisted Development
 
-## Credits and acknowledgments
+Race Story was my first project where I used Claude Code to write the entire codebase, including the website and the Python scripts. I chose the focus of each story, designed the interactions, and reviewed the replays and visualizations as I worked through each version.
 
-- Timing data: Formula 1 live timing, through [FastF1](https://github.com/theOehrly/Fast-F1) and [OpenF1](https://openf1.org)
-- Code: written by Claude Code
-- Pictures and films of cars: generated with Higgsfield
+I used Higgsfield to generate the car images and videos. The opening video on the homepage is my own recording.
 
-Race Story is a personal project and is not affiliated with Formula 1.
+## Credits
+
+The race stories include notes on the data, visuals, and audio. The engine sound comes from a recording of Formula 1 cars at Fuji in 2007 shared by Heigh-hoo on Freesound.
+
+Race Story is an independent personal project and is not affiliated with Formula 1, the FIA, or any racing team.
 
 ## Author
 
-**Sooyoung Kim**
+[Sooyoung Kim](https://sooyoungkim.vercel.app/)  
 University of California, Berkeley

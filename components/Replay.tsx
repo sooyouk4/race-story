@@ -61,6 +61,8 @@ function Player({ data, failed, first, play, pic, frame }: { data: Data | null; 
   const [view, size] = useSize<HTMLDivElement>(980, 540);
   const photo = useRef<HTMLDivElement>(null), head = useRef<HTMLDivElement>(null), done = useRef<SVGRectElement>(null);
   const cars = useRef<Record<string, HTMLImageElement | null>>({}), names = useRef<(HTMLSpanElement | null)[]>([]);
+  /** Which side of its car the followed driver's name is on: -1 above, 1 under. */
+  const tagSide = useRef(-1);
   // What the frame loop reads. `zoom` runs 0 to 1, `slip` is how far the camera still lags behind the car it follows
   const live = useRef({ p: 0, zoom: 0, slip: [0, 0], at: [0, 0], raf: 0, last: 0, told: 0 });
 
@@ -120,11 +122,17 @@ function Player({ data, failed, first, play, pic, frame }: { data: Data | null; 
     };
     // Above the car, or under it when that would run into the lap at the top
     const high = mine[1] * k - aim[1] * k + h / 2 - 48 < (w < 700 ? 92 : 0);
-    const up = put(0, me, lerp(28, 38, ease) * (high ? 1 : -1), true);
-    const ahead = put(1, order[i - 1], 38, ease > 0.9);
-    const next = order[i + 1];
-    const [bx, by] = next ? screen(map(...data.xy(next, p))) : [0, 0];
-    put(2, next, 38, ease > 0.9 && (i === 0 || Math.hypot(bx - ahead[0], by - ahead[1]) > 96) && Math.hypot(bx - up[0], by - up[1]) > 8);
+    // Two cars close together get their names on opposite sides, so that neither name covers the other car.
+    // The side only changes once one car is clearly above the other, or the names would jump about in a pass
+    const [sx, sy] = screen(map(...data.xy(me, p))), front = order[i - 1], next = order[i + 1];
+    const [ax, ay] = front ? screen(map(...data.xy(front, p))) : [0, 0], [bx, by] = next ? screen(map(...data.xy(next, p))) : [0, 0];
+    const close = (x: number, y: number) => ease > 0.9 && Math.hypot(x - sx, y - sy) < 120;
+    const rival = front && close(ax, ay) ? ay : next && close(bx, by) ? by : null;
+    if (rival == null) tagSide.current = -1; else if (Math.abs(rival - sy) > 14) tagSide.current = rival < sy ? 1 : -1;
+    const mineSide = high ? 1 : tagSide.current;
+    const up = put(0, me, lerp(28, 38, ease) * mineSide, true);
+    const ahead = put(1, front, front && close(ax, ay) ? -38 * mineSide : 38, ease > 0.9);
+    put(2, next, next && close(bx, by) ? -38 * mineSide : 38, ease > 0.9 && (i === 0 || Math.hypot(bx - ahead[0], by - ahead[1]) > 96) && Math.hypot(bx - up[0], by - up[1]) > 8);
     const share = p / data.end;
     const place = places.filter(([t]) => t <= p).at(-1)?.[1] ?? 1;
     if (head.current) { head.current.style.left = `${share * 100}%`; head.current.style.setProperty("--y", String((place - 1) / (drivers.length - 1))); }
@@ -228,6 +236,7 @@ function Player({ data, failed, first, play, pic, frame }: { data: Data | null; 
     }
   }
   const stint = driver(me).stints.find((s) => s.from <= myLap && myLap <= s.to);
+  const pass = moments.findLast((m) => m.kind === "up" && m.text.startsWith("Passes"));
   const state = over ? "The winner has finished" : flag ? STATE[flag] : now === 0 ? "On the grid" : "Racing";
 
   return (
@@ -249,7 +258,9 @@ function Player({ data, failed, first, play, pic, frame }: { data: Data | null; 
         </div>
       </div>
 
-      {moments[here] && <p className="replay-say" aria-live="off"><span className="num">Lap {moments[here].lap}</span>{moments[here].text}</p>}
+      {/* Before anything has played, the way straight to the driver's last pass: the part most worth seeing */}
+      {now === 0 && !playing && pass ? <button className="replay-say go" onClick={() => watch(pass)}><span className="num">Lap {pass.lap}</span><span><b>Skip ahead</b> {pass.text}</span></button>
+        : moments[here] && <p className="replay-say" aria-live="off"><span className="num">Lap {moments[here].lap}</span>{moments[here].text}</p>}
 
       <div className="replay-bar team" style={teamStyle(driver(me).team)}>
         <div className="replay-keys">

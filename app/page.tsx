@@ -44,7 +44,7 @@ export default function Home() {
     <div className="home">
       <Nav chapters={[["stories", "Stories"], ["races", "Races"], ["drivers", "Drivers"]]} few />
       <main id="top">
-        <Opening title={["Every lap", `of ${YEAR}`]} below={<Latest row={races[0]} />} text="Pick any driver in any race, and watch how they got to the finish"><a className="btn" href={`/${races[0].slug}/replay?driver=${races[0].podium[0].code}`}>Watch the latest race</a><a className="btn plain" href="#races">Pick a race</a></Opening>
+        <Opening title={["Every lap", `of ${YEAR}`]} below={<Latest row={races[0]} />} text="Pick any driver in any race, and watch how they got to the finish"><a className="btn" href={`/${races[0].slug}/replay?driver=${races[0].podium[0].code}`}>Replay the latest race</a><a className="btn plain" href="#races">Pick a race</a></Opening>
         <Stories title={`${stories.length} races, told lap by lap`} rows={stories} />
         <Races title={`All ${races.length} races`} rows={races} />
         <Drivers title={`The ${drivers.length} drivers`} text="Open one to see their season" rows={drivers} first={most} />

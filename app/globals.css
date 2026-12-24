@@ -403,6 +403,12 @@ select { appearance: none; min-height: 48px; padding: 0 44px 0 16px; border: 1px
 .notes p { margin-top: 8px; max-width: 52ch; }
 .foot { padding-block: 40px; background: var(--ground); color: var(--slate-mid); }
 .foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 32px; }
+.foot-how { flex-basis: 100%; }
+.foot-how summary { display: inline-block; min-height: 32px; color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; cursor: pointer; list-style: none; }
+.foot-how summary::-webkit-details-marker { display: none; }
+.foot-how dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px 32px; margin: 12px 0 0; }
+.foot-how dt { color: var(--ink); font-weight: 600; margin-bottom: 4px; }
+.foot-how dd { margin: 0; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition-property: opacity, color, background-color !important; } }
 
 /* The whole race again: the map, the running order beside it, and one driver's race along the bottom as the time slider */
@@ -419,6 +425,8 @@ select { appearance: none; min-height: 48px; padding: 0 44px 0 16px; border: 1px
 .replay-name { position: absolute; top: 0; left: 0; z-index: 3; pointer-events: none; opacity: 0; }
 .replay-lap { position: absolute; z-index: 4; top: 32px; right: 24px; width: 320px; pointer-events: none; }
 @media (min-width: 1024px) { .replay-map:not(.dark) .replay-lap { top: 20px; right: 20px; width: auto; min-width: 220px; } }
+/* The road can run behind the lap count up close: a little of the ground behind it keeps it readable */
+.replay-map:not(.dark) .replay-lap { padding: 12px 16px; background: rgb(228 228 229 / 0.86); }
 .replay-lap h1 { font-size: 16px; font-weight: 500; line-height: 1.4; margin-bottom: 8px; }
 .replay-lap .heading { white-space: nowrap; }
 .replay-lap .heading span { font-size: 24px; color: var(--silver); }
@@ -439,13 +447,17 @@ select { appearance: none; min-height: 48px; padding: 0 44px 0 16px; border: 1px
 .replay.waiting { display: grid; place-content: center; justify-items: center; gap: 8px; text-align: center; }
 .replay.waiting h1 { font: 600 28px/1.1 var(--text); }
 .replay.waiting p { color: var(--slate-mid); }
-.replay.waiting > * { animation: wait-in 200ms ease 500ms backwards; }
+.replay.waiting > * { animation: wait-in 200ms ease 200ms backwards; }
 @keyframes wait-in { from { opacity: 0; } }
 .replay-note { padding: 16px 24px 24px 16px; color: var(--slate-mid); }
 .replay-moments button:focus-visible { outline-offset: -2px; }
 @media (hover: hover) and (pointer: fine) { .replay-moments button:hover { color: var(--ink); } }
 .replay-say { grid-area: 1 / 1; align-self: end; justify-self: start; position: relative; z-index: 4; display: flex; gap: 12px; margin: 0 24px 20px; padding: 10px 14px; border-radius: var(--r-sharp); background: var(--ground); line-height: 1.3; pointer-events: none; }
 .replay-say .num { flex: none; color: var(--slate-mid); }
+.replay-say.go { border: 0; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; pointer-events: auto; transition: transform 160ms var(--out); }
+.replay-say.go b { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; margin-right: 6px; }
+.replay-say.go:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) { .replay-say.go:hover b { text-decoration-thickness: 2px; } }
 .replay-order { flex: 1; --row: max(21px, calc((100svh - var(--nav) - var(--bar) - 52px) / 22)); position: relative; overflow: hidden auto; }
 .replay-order li { position: absolute; inset: 0 0 auto; height: var(--row); transform: translateY(calc(var(--n) * var(--row))); transition: transform 300ms var(--out); }
 .replay-order button { display: grid; grid-template-columns: 20px 48px minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 100%; height: 100%; padding: 0 24px 0 16px; border: 0; background: none; color: var(--silver); font: 450 16px/1 var(--text); letter-spacing: inherit; text-align: left; cursor: pointer; }
