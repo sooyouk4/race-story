@@ -42,6 +42,8 @@ export function momentsOf(race: Race, data: Replay, me: string): Moment[] {
       const mineEnd = d.pos[ends.length - 1], theirEnd = driver(who).finish ? driver(who).pos.at(-1) : null;
       if (d.finish && b === last && mineEnd && theirEnd && theirEnd > mineEnd !== after.indexOf(who) > is) continue;
       if (b + 60 > gone && after.indexOf(who) < is) continue; // rolling to a stop: the retirement says it
+      // A car that never finished a lap is not in the official places after lap one, so that place already counts it
+      if (driver(who).pos[0] == null && d.pos[0] != null) continue;
       const up = after.indexOf(who) > is;
       const mine = stopped(me, a, b), theirs = stopped(who, a, b);
       // A car that comes to rest within the next minute was already in trouble: nobody passed it
@@ -76,7 +78,8 @@ export function momentsOf(race: Race, data: Replay, me: string): Moment[] {
 
   const out: Moment[] = [];
   if (ends.length && !inBreak(ends[0])) {
-    const p = placeAt(ends[0]);
+    // The official place: the live order still holds cars that stopped on the lap, and can be seconds late
+    const p = d.pos[0] ?? placeAt(ends[0]);
     out.push({ t: 0, lap: 1, kind: "start", text: p === d.grid ? `Starts ${ordinal(d.grid)}, and is still ${ordinal(p)} after the first lap` : `Starts ${ordinal(d.grid)}, and is ${ordinal(p)} after the first lap` });
   } else out.push({ t: 0, lap: 1, kind: "start", text: `Starts ${ordinal(d.grid)}` });
 

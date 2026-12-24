@@ -36,8 +36,8 @@ export function Opening({ title, text, below, children }: { title: [string, stri
         <div className="opening-say">
           <p>{text}</p>
           <div className="acts">
-            <button className="btn plain" onClick={() => setFilms({ playing: !playing })}>{playing ? "Pause film" : "Play film"}</button>
             {children}
+            <button className="btn plain film-key" onClick={() => setFilms({ playing: !playing })}>{playing ? "Pause film" : "Play film"}</button>
           </div>
         </div>
       </div>

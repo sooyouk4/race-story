@@ -16,6 +16,13 @@ export function Season({ year, races, cars }: { year: Year; races: SeasonRace[];
         <div>
           <p>{sumUp(year, races.map((r) => r.place))}</p>
           <p>The car is at the place {year.surname} finished. The line runs back to the place at the start.</p>
+          <ul className="season-key small">
+            <li><i />Gained places</li>
+            <li><i className="lost" />Lost places</li>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <li><img src={bigCar(team)} alt="" width={1174} height={419} />Did not finish</li>
+          </ul>
+          <p className="small">Pick a race to watch it, following {year.surname}.</p>
         </div>
       </div>
       <figure className="season">

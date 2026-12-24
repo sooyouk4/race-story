@@ -1,5 +1,5 @@
 "use client";
-import { teamStyle } from "@/lib/livery";
+import { isPale, lineColour, teamStyle } from "@/lib/livery";
 import Image from "next/image";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Car, useCarImage } from "./Car";
@@ -37,7 +37,7 @@ export function Replay({ slug, pic, frame, form }: { slug: string; pic?: Pic; fr
     loadReplay(`/races/${slug}/replay.bin`).then(setData, () => setFailed(true));
   }, [slug, drivers, hero, meta.date]);
 
-  if (!scene) return <main className="replay" style={{ visibility: "hidden" }}><h1>{meta.circuit} {meta.year}</h1></main>;
+  if (!scene) return <main className="replay waiting"><h1>{meta.circuit} {meta.year}</h1><p>Loading every lap of the race</p></main>;
   if ("ask" in scene) return <Guess first={scene.ask} form={form} watch={(code) => {
     setScene({ watch: code, play: true });
     history.replaceState(null, "", `?driver=${code}`);
@@ -285,7 +285,7 @@ function Player({ data, failed, first, play, pic, frame }: { data: Data | null; 
           <button aria-pressed={side === "order"} onClick={() => setSide("order")}>Running order</button>
         </div>
         {side === "moments" && (
-          <ol ref={listRef} className="replay-moments" aria-label={`Key moments of ${surname(me)}'s race. Choose one to watch it`}>
+          <ol ref={listRef} className="replay-moments" style={{ "--mark": isPale(driver(me).team) ? "var(--ink)" : lineColour(driver(me).team) } as React.CSSProperties} aria-label={`Key moments of ${surname(me)}'s race. Choose one to watch it`}>
             {moments.map((m, n) => (
               <li key={`${me}${n}`}><button aria-current={n === here ? "step" : undefined} className={n > here ? "ahead" : undefined} onClick={() => watch(m)}>
                 <span className="num">Lap {m.lap}</span><span>{m.text}</span>
