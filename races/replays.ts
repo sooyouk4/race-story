@@ -6,6 +6,7 @@ import { type RaceData, pageData } from "@/lib/race";
 import type { Year } from "@/lib/season";
 import { type Frame, type Pic, type Story, fitFrame } from "@/lib/story";
 import { listed } from "./index";
+import { skies } from "./skies";
 
 export type Watch = { slug: string; data: RaceData; hero: string; frame: Frame; pic?: Pic; story?: Story };
 
@@ -17,7 +18,7 @@ export const watches: Watch[] = readdirSync(join(ROOT, "races"), { withFileTypes
     const { meta, drivers, track } = pageData(JSON.parse(readFileSync(join(ROOT, "races", slug, "race.json"), "utf8")));
     const story = listed.find((r) => r.story.slug === slug)?.story;
     const hero = story?.hero ?? drivers.find((d) => d.finish === 1)!.code;
-    return { slug, data: { meta, drivers, track }, hero, story, ...(story?.replay ?? { frame: fitFrame(track.outline) }) };
+    return { slug, data: { meta, drivers, track }, hero, story, ...(story?.replay ?? skies[slug] ?? { frame: fitFrame(track.outline) }) };
   })
   .sort((a, b) => b.data.meta.date.localeCompare(a.data.meta.date));
 

@@ -4,8 +4,9 @@ import { setFilms, useFilms } from "@/lib/films";
 
 const UPRIGHT = "(max-aspect-ratio: 4/5)";
 
-/** The first thing anyone sees: cars going past, filmed from the grandstand, with the title in one corner.
- *  An upright screen gets the recordings as they were made, upright. */
+/** The first thing anyone sees: cars going past a grandstand at night, with the title in one corner.
+ *  The picture and the film are generated (design/shots/home), with no advertising in them; the recordings used before are in
+ *  design/shots/before-2026-12-26-home. An upright screen gets the upright version. */
 export function Opening({ title, text, below, children }: { title: [string, string]; text: string; below: React.ReactNode; children: React.ReactNode }) {
   const film = useRef<HTMLVideoElement>(null);
   const [seen, setSeen] = useState(true);
@@ -28,7 +29,7 @@ export function Opening({ title, text, below, children }: { title: [string, stri
       <picture>
         <source media={UPRIGHT} srcSet="/home/opening-tall.jpg" />
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/home/opening.jpg" alt="Cars going past a grandstand at night, seen over the heads and phones of the crowd" />
+        <img src="/home/opening.jpg" alt="Racing cars coming through a corner at night, seen over the heads and phones of the crowd in a grandstand" />
       </picture>
       <video ref={film} muted loop playsInline preload="auto" aria-hidden tabIndex={-1} />
       <div className="opening-copy">

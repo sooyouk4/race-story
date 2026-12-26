@@ -53,7 +53,7 @@ ul, ol { list-style: none; padding: 0; }
 
 /* Navigation */
 .nav { position: fixed; inset: 0 0 auto; z-index: 10; height: var(--nav); }
-.nav.solid { --ink: #ffffff; --silver: #c9c9d0; background: #131318; }
+.nav.solid { --ink: #ffffff; --silver: #dcdcdd; background: #131318; }
 .nav .wrap { height: 100%; display: flex; align-items: center; justify-content: space-between; }
 .nav a, .nav summary { color: var(--silver); transition: color 150ms ease-out; }
 .nav:not(.solid) a, .nav:not(.solid) summary { color: var(--ink); font-weight: 700; }
@@ -100,7 +100,7 @@ ul, ol { list-style: none; padding: 0; }
 .still.first .copy { padding-bottom: 112px; }
 .cue { position: absolute; z-index: 3; left: 50%; bottom: 16px; translate: -50% 0; display: grid; justify-items: center; gap: 4px; min-height: 48px; padding: 8px 16px; border: 0; background: none; color: var(--ink); font: 600 17px/1.2 var(--text); white-space: nowrap; cursor: pointer; }
 .cue path { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: square; }
-.cue svg { animation: cue 1.6s ease-in-out infinite; }
+.cue svg { animation: cue 1.6s ease-in-out 3; }
 @keyframes cue { 50% { transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) { .cue svg { animation: none; } }
 .map .circuit { fill: none; stroke: var(--line); stroke-width: 28; stroke-linejoin: round; }
@@ -116,7 +116,7 @@ ul, ol { list-style: none; padding: 0; }
 .season-axis { display: flex; flex-direction: column; justify-content: space-between; padding-block: 72px 148px; }
 .season-races { display: grid; grid-template-columns: repeat(var(--races), minmax(0, 1fr)); }
 .season-races > li > * { display: grid; grid-template: 28px minmax(0, 1fr) 100px / minmax(0, 1fr); height: 100%; }
-.season-lane { position: relative; container-type: size; margin-block: 54px 48px; }
+.season-lane { position: relative; container-type: size; margin-block: 56px 48px; }
 .season-lane::before { content: ""; position: absolute; inset: 0 auto 0 50%; width: 1px; background: var(--line); }
 .season-climb { position: absolute; left: 50%; top: 0; width: 8px; height: 100%; translate: -50% calc(var(--top) * 100cqh); scale: 1 var(--long); transform-origin: 0 0; background: var(--ink); }
 .season-climb.lost { background: var(--charcoal); }
@@ -128,6 +128,10 @@ ul, ol { list-style: none; padding: 0; }
 .front-chart .season-key + p { margin-top: 12px; font-size: inherit; font-weight: 400; }
 .season-car { position: absolute; left: 50%; top: 0; width: clamp(62px, 5.8vw, 92px); height: auto; max-width: none; translate: -50% calc(var(--at) * 100cqh - 50%); rotate: -90deg; transition: scale 200ms var(--out); }
 .season-car.out { opacity: 0.35; }
+/* The team's car under a driver's year */
+.team-shot { margin: 0; aspect-ratio: 21 / 9; max-height: 80svh; width: 100%; overflow: clip; background: var(--ground); }
+.team-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 72%; }
+@media (max-width: 767px) { .team-shot { aspect-ratio: 4 / 3; } }
 .season-end { justify-self: center; font: 700 20px/1.3 var(--head); font-stretch: 125%; letter-spacing: -0.03em; }
 .season-place { justify-self: center; align-self: start; writing-mode: vertical-rl; rotate: 180deg; height: 100px; text-align: right; font-size: 16px; line-height: 1.1; font-weight: 500; white-space: nowrap; }
 @media (hover: hover) and (pointer: fine) { .season a:hover .season-place { text-decoration: underline; text-underline-offset: 3px; } .season a:hover .season-car { scale: 1.12; } }
@@ -150,8 +154,8 @@ ul, ol { list-style: none; padding: 0; }
 /* One race on one screen */
 .race-end { min-height: 100svh; display: flex; flex-direction: column; padding-top: var(--nav); }
 .race-end-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px 48px; padding: 24px var(--gutter) 28px; }
-.race-end-top p { margin-bottom: 14px; font-size: 20px; }
-.race-end-top .acts { gap: 4px 22px; }
+.race-end-top p { margin-bottom: 16px; font-size: 20px; }
+.race-end-top .acts { gap: 4px 24px; }
 .race-end-top .btn.plain { padding-inline: 0; }
 .race-end-foot { display: flex; justify-content: space-between; gap: 8px 48px; padding: 20px var(--gutter) 24px; color: var(--slate-mid); }
 /* The road runs to the right. --at is how far back a car is: 0 at the line, 1 for the last one shown */
@@ -165,7 +169,7 @@ ul, ol { list-style: none; padding: 0; }
 @keyframes drive-in { from { transform: translate(-100cqw, -50%); } }
 @media (max-width: 899px) {
   .race-end-top { display: block; }
-  .race-end-top > div { margin-top: 18px; }
+  .race-end-top > div { margin-top: 20px; }
   .race-end-foot { display: block; }
   .race-end-foot p + p { margin-top: 8px; }
   /* Standing up: the cars drive to the top */
@@ -174,7 +178,7 @@ ul, ol { list-style: none; padding: 0; }
   .finish-road li { left: calc(5px + (var(--tall-lane) + 0.5) * (100% - 10px) / var(--tall-lanes)); top: calc(68px + var(--at) * 470px); width: auto; transform: translateX(-50%); display: flex; flex-direction: column-reverse; align-items: center; animation-name: drive-up; }
   .finish-road img { width: var(--car); margin: calc(var(--car) * 0.3) calc(var(--car) * -0.3); transform: rotate(-90deg); }
   .finish-road p { margin: 4px 0 0; font-size: 14px; line-height: 1.25; text-align: center; }
-  .finish-road b { display: block; margin: 0; padding: 2px 5px; }
+  .finish-road b { display: block; margin: 0; padding: 2px 4px; }
   .finish-road i { display: none; }
 }
 @keyframes drive-up { from { transform: translate(-50%, 680px); } }
@@ -182,9 +186,9 @@ ul, ol { list-style: none; padding: 0; }
 /* Everyone's place at the end of every lap */
 .order { --row: clamp(27px, calc((100svh - var(--nav) - 130px) / var(--count)), 36px); min-height: 100svh; display: grid; grid-template-columns: minmax(0, 30fr) minmax(0, 70fr); gap: clamp(32px, 5vw, 88px); align-items: center; padding: calc(var(--nav) + 28px) var(--gutter) 40px; background: var(--surface); }
 /* The text changes with every name pointed at, so each part keeps the room of its longest */
-.order .sub { display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 10px; min-height: 3.75em; }
+.order .sub { display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 12px; min-height: 3.75em; }
 .order .sub span { padding: 4px 12px 6px; }
-.order-one > p { min-height: 5.68em; margin: 18px 0; font-size: 20px; }
+.order-one > p { min-height: 5.68em; margin: 20px 0; font-size: 20px; }
 /* The chart must not move when another driver is pointed at, or it slides away under the pointer and the page flickers between two drivers:
    it hangs from the top, and the two ways on are always one under the other, whatever the length of the name */
 .order-chart { align-self: start; }
@@ -228,7 +232,7 @@ ul, ol { list-style: none; padding: 0; }
 }
 @media (max-width: 480px) {
   .order-chart { column-gap: 4px; font-size: 15px; }
-  .order-chart span { padding-inline: 5px; }
+  .order-chart span { padding-inline: 4px; }
   .order-chart li, .order-chart button { gap: 2px; }
   .order-chart button b { width: 1.8em; }
   .order-lines { --car: 64px; }
@@ -274,16 +278,16 @@ ul, ol { list-style: none; padding: 0; }
 /* Where data lies on the map, the city steps back: less colour and light, so that the colour left is the data */
 .sky:not(.first) .sky-world img { filter: saturate(0.25) brightness(0.66) contrast(1.05); }
 .sky.busy .sky-world img { filter: saturate(0.45) brightness(0.62); }
-.sky .place-big { margin-bottom: 14px; font-size: clamp(72px, 8.6vw, 150px); line-height: 0.9; }
+.sky .place-big { margin-bottom: 16px; font-size: clamp(72px, 8.6vw, 150px); line-height: 0.9; }
 .sky .copy { padding-bottom: 92px; }
 .sky .copy .wrap { align-items: flex-end; gap: 32px; }
-.sky .label { margin-bottom: 10px; font-size: 20px; font-weight: 600; }
+.sky .label { margin-bottom: 12px; font-size: 20px; font-weight: 600; }
 .sky p { flex: none; width: 24em; max-width: 100%; min-height: 4.2em; font-size: 20px; font-weight: 500; line-height: 1.4; }
 /* As large as leaves room for the text beside it */
 .sky.first .display { font-size: clamp(56px, min(8.4vw, 62vw / (var(--letters) * 0.62)), 150px); white-space: nowrap; }
 .sky.first p { width: 20em; min-height: 0; }
 @media (max-width: 1100px) {
-  .sky .copy .wrap { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .sky .copy .wrap { flex-direction: column; align-items: flex-start; gap: 16px; }
   .sky.first .display { font-size: clamp(48px, 9vw, 92px); white-space: normal; }
 }
 @media (max-width: 767px) { .sky p { font-size: 18px; min-height: 4.2em; } .sky .label { font-size: 18px; } }
@@ -299,15 +303,15 @@ ul, ol { list-style: none; padding: 0; }
 @media (min-width: 1024px) { .sky.panelled .copy { padding-bottom: 40px; } }
 .sky-pass { stroke: #0c0c10; }
 .sky-panel { width: min(440px, 100%); padding: 20px 24px; border-radius: 8px; background: #131318; color: #ffffff; }
-.sky-panel-lap { font-size: 15px; font-weight: 500; color: #b9b9c2; }
-.sky-panel-ends { display: flex; flex-direction: column; justify-content: space-between; align-self: stretch; margin-block: -9px; font-size: 15px; color: #8d8d98; }
-.sky-panel-main { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 24px; column-gap: 14px; margin: 14px 0 18px; }
-.sky-panel .place-big { min-width: 3.3ch; margin-right: 10px; padding-left: 12px; border-left: 3px solid; font: 700 56px / 1 var(--head); font-stretch: 125%; letter-spacing: -0.035em; }
+.sky-panel-lap { font-size: 15px; font-weight: 500; color: #b4b4b6; }
+.sky-panel-ends { display: flex; flex-direction: column; justify-content: space-between; align-self: stretch; margin-block: -9px; font-size: 15px; color: #8a8a8d; }
+.sky-panel-main { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 24px; column-gap: 16px; margin: 16px 0 20px; }
+.sky-panel .place-big { min-width: 3.3ch; margin-right: 12px; padding-left: 12px; border-left: 3px solid; font: 700 56px / 1 var(--head); font-stretch: 125%; letter-spacing: -0.035em; }
 .sky-panel svg { display: block; width: 100%; height: 76px; overflow: visible; }
 .sky-panel svg path { fill: none; stroke-width: 2.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .sky-panel svg .rule { stroke: rgb(255 255 255 / 0.14); stroke-width: 1; }
-.sky-panel p { width: auto; min-height: 2.8em; margin-top: 6px; font-size: 17px; font-weight: 450; line-height: 1.4; color: #c9c9d0; }
-@media (max-width: 767px) { .sky-panel { padding: 14px 16px 16px; } .sky-panel-main { gap: 12px; margin: 12px 0 14px; } .sky-panel .place-big { font-size: 44px; } .sky-panel svg { height: 56px; } .sky-panel p { font-size: 16px; } }
+.sky-panel p { width: auto; min-height: 2.8em; margin-top: 6px; font-size: 17px; font-weight: 450; line-height: 1.4; color: #dcdcdd; }
+@media (max-width: 767px) { .sky-panel { padding: 16px; } .sky-panel-main { gap: 12px; margin: 12px 0 16px; } .sky-panel .place-big { font-size: 44px; } .sky-panel svg { height: 56px; } .sky-panel p { font-size: 16px; } }
 
 /* The road from above: the camera stays with one car, so the road runs past and the other cars come and go */
 .road-view { --road-still: url(/road/forest/still.webp); --road-run: url(/road/forest/run.webp); position: absolute; inset: var(--nav) 0 0; overflow: clip; container-type: size; }
@@ -329,8 +333,8 @@ ul, ol { list-style: none; padding: 0; }
 .road-car .flag[data-side="down"] { bottom: auto; top: calc(100% + 2px); }
 .flag:not(.team) { background: #ffffff; color: #111111; }
 .road-copy { position: relative; z-index: 4; padding-top: 40px; }
-.road-copy .display { margin-top: 10px; }
-.road-copy p { margin-top: 14px; max-width: 46ch; font-size: 20px; font-weight: 500; }
+.road-copy .display { margin-top: 12px; }
+.road-copy p { margin-top: 16px; max-width: 46ch; font-size: 20px; font-weight: 500; }
 .road-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 20px; }
 .road-acts .btn[aria-pressed="false"] { background: rgb(0 0 0 / 0.55); color: #ffffff; box-shadow: inset 0 0 0 2px #ffffff; }
 @media (max-width: 767px) { .road-copy { padding-top: 24px; } .road-copy p { font-size: 18px; } .flag { font-size: 15px; padding-inline: 8px; } }
@@ -438,7 +442,7 @@ select { appearance: none; min-height: 48px; padding: 0 44px 0 16px; border: 1px
 .replay-tabs button[aria-pressed="true"] { color: var(--ink); text-decoration: underline; text-underline-offset: 6px; }
 @media (hover: hover) and (pointer: fine) { .replay-tabs button:hover { color: var(--ink); } }
 .replay-moments { flex: 1; min-height: 0; overflow: hidden auto; }
-.replay-moments button { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 12px; width: 100%; padding: 10px 24px 10px 16px; border: 0; background: none; color: var(--silver); font: 450 16px/1.3 var(--text); letter-spacing: inherit; text-align: left; cursor: pointer; }
+.replay-moments button { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 12px; width: 100%; padding: 12px 24px 12px 16px; border: 0; background: none; color: var(--silver); font: 450 16px/1.3 var(--text); letter-spacing: inherit; text-align: left; cursor: pointer; }
 .replay-moments .num, .replay-moments .ahead { color: var(--slate-mid); }
 .replay-moments [aria-current], .replay-moments [aria-current] .num { color: var(--ink); }
 .replay-moments [aria-current] { background: var(--surface); box-shadow: inset 4px 0 0 var(--mark, var(--ink)); }
@@ -452,7 +456,7 @@ select { appearance: none; min-height: 48px; padding: 0 44px 0 16px; border: 1px
 .replay-note { padding: 16px 24px 24px 16px; color: var(--slate-mid); }
 .replay-moments button:focus-visible { outline-offset: -2px; }
 @media (hover: hover) and (pointer: fine) { .replay-moments button:hover { color: var(--ink); } }
-.replay-say { grid-area: 1 / 1; align-self: end; justify-self: start; position: relative; z-index: 4; display: flex; gap: 12px; margin: 0 24px 20px; padding: 10px 14px; border-radius: var(--r-sharp); background: var(--ground); line-height: 1.3; pointer-events: none; }
+.replay-say { grid-area: 1 / 1; align-self: end; justify-self: start; position: relative; z-index: 4; display: flex; gap: 12px; margin: 0 24px 20px; padding: 12px 16px; border-radius: var(--r-sharp); background: var(--ground); line-height: 1.3; pointer-events: none; }
 .replay-say .num { flex: none; color: var(--slate-mid); }
 .replay-say.go { border: 0; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; pointer-events: auto; transition: transform 160ms var(--out); }
 .replay-say.go b { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; margin-right: 6px; }
@@ -474,7 +478,7 @@ select { appearance: none; min-height: 48px; padding: 0 44px 0 16px; border: 1px
 .replay-keys .btn { min-width: 108px; }
 .replay-keys .btn:disabled { opacity: 0.5; cursor: default; }
 .replay-keys [role="group"] { display: flex; }
-.replay-keys [role="group"] button { min-width: 44px; min-height: 44px; padding: 0 10px; border: 0; background: none; color: var(--slate-mid); font: 600 16px/1 var(--text); letter-spacing: inherit; cursor: pointer; transition: color 150ms ease, transform 160ms var(--out); }
+.replay-keys [role="group"] button { min-width: 44px; min-height: 44px; padding: 0 12px; border: 0; background: none; color: var(--slate-mid); font: 600 16px/1 var(--text); letter-spacing: inherit; cursor: pointer; transition: color 150ms ease, transform 160ms var(--out); }
 .replay-keys [role="group"] button[aria-pressed="true"] { color: var(--ink); text-decoration: underline; text-underline-offset: 6px; }
 @media (hover: hover) and (pointer: fine) { .replay-keys [role="group"] button:hover { color: var(--ink); } }
 .replay-keys label { margin-left: auto; display: flex; align-items: center; gap: 12px; font-size: 16px; color: var(--slate-mid); }
@@ -494,7 +498,7 @@ select { appearance: none; min-height: 48px; padding: 0 44px 0 16px; border: 1px
 .replay-time .band { fill: var(--surface); }
 .replay-time > span { position: absolute; color: var(--slate-mid); white-space: nowrap; pointer-events: none; }
 .replay-time .y { right: 100%; margin-right: 12px; translate: 0 -50%; }
-.replay-time .x { top: 100%; margin-top: 14px; translate: -50% 0; }
+.replay-time .x { top: 100%; margin-top: 16px; translate: -50% 0; }
 .replay-time .mark { bottom: 100%; margin-bottom: 8px; }
 .replay-time .stop { width: 9px; height: 9px; translate: -50% -50%; border: 2px solid var(--ink); border-radius: 50%; background: var(--ground); }
 .replay-head { position: absolute; inset-block: -8px; width: 1px; background: var(--slate); pointer-events: none; }
@@ -513,7 +517,7 @@ select { appearance: none; min-height: 48px; padding: 0 44px 0 16px; border: 1px
   .replay-lap p { margin-top: 4px; min-height: 0; font-size: 15px; }
   .replay-bar { grid-template: none / minmax(0, 1fr); gap: 24px; padding: 16px var(--gutter) 24px; }
   .replay-keys { flex-wrap: wrap; gap: 8px 16px; }
-  .replay-keys [role="group"]:nth-of-type(2) { margin-left: -10px; }
+  .replay-keys [role="group"]:nth-of-type(2) { margin-left: -12px; }
   .replay-keys label { margin-left: 0; width: 100%; }
   .replay-keys select { flex: 1; font-size: 16px; }
   .replay-time { order: 2; height: 120px; margin: 24px 12px 40px 32px; }
@@ -529,20 +533,20 @@ select { appearance: none; min-height: 48px; padding: 0 44px 0 16px; border: 1px
 
 /* Before the replay: pick the place one driver finishes in. The whole screen is in the team's colour */
 .fit { display: inline-block; font-family: var(--head); font-stretch: 125%; font-weight: 750; line-height: 0.95; letter-spacing: -0.04em; white-space: nowrap; }
-.guess { position: relative; display: flex; flex-direction: column; min-height: 100svh; padding: calc(var(--nav) + 22px) var(--gutter) 26px; overflow: clip; }
+.guess { position: relative; display: flex; flex-direction: column; min-height: 100svh; padding: calc(var(--nav) + 24px) var(--gutter) 24px; overflow: clip; }
 /* The bar along the top lies on the colour too */
 body:has(.guess) .nav { position: absolute; background: none; color: #111111; }
 body:has(.guess[data-on="white"]) .nav { color: #ffffff; }
 body:has(.guess) .nav a { color: inherit; }
 .guess-ask { font-size: clamp(20px, 2vw, 30px); font-weight: 650; line-height: 1.2; }
 .guess-ask:focus { outline: none; }
-.guess-hint { margin: 4px 0 18px; font-size: 18px; font-weight: 500; white-space: pre; }
+.guess-hint { margin: 4px 0 20px; font-size: 18px; font-weight: 500; white-space: pre; }
 .guess-name { height: min(34svh, 30vw); }
 .guess-car { position: relative; z-index: 1; width: min(68vw, 100svh); height: auto; margin: max(-11svh, -5vw) calc(-0.7 * var(--gutter)) 0 auto; pointer-events: none; animation: guess-arrive 700ms var(--out); transition: opacity 300ms ease-out; }
 .guess-car.out { opacity: 0.45; }
 @keyframes guess-arrive { from { transform: translateX(-120vw); } }
 /* The places are painted like the boxes the cars start from, one ahead of the other */
-.guess-grid { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(var(--all), minmax(0, 1fr)); margin: auto 0 20px; padding: 12px 0 22px; border: 0; min-width: 0; }
+.guess-grid { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(var(--all), minmax(0, 1fr)); margin: auto 0 20px; padding: 12px 0 24px; border: 0; min-width: 0; }
 .guess-grid legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .guess-grid label { position: relative; display: block; padding-inline: 3px; cursor: pointer; }
 .guess-grid label:nth-of-type(even) { transform: translateY(20px); }
@@ -567,7 +571,7 @@ body:has(.guess) .nav a { color: inherit; }
   .guess.told .guess-hint, .guess.run .guess-hint { visibility: hidden; }
   .guess-name { height: 25vw; display: flex; align-items: flex-end; }
   .guess-car { width: 112vw; margin: -3vw -32vw 12px auto; }
-  .guess-grid { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); row-gap: 20px; padding-bottom: 14px; }
+  .guess-grid { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); row-gap: 20px; padding-bottom: 16px; }
   .guess-grid label { padding-inline: 2px; }
   .guess-grid label:nth-of-type(even) { transform: translateY(12px); }
   .guess-grid span { font-size: 16px; }

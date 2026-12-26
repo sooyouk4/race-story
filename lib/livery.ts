@@ -11,6 +11,9 @@ export const carImage = (team: string) => `/cars/${teams[team][0]}.webp`;
 /** The same car large, cut out without a shadow: 1174 by 419. */
 export const bigCar = (team: string) => `/cars/big/${teams[team][0]}.webp`;
 
+/** A photograph of the team's car from behind, at the end of a pit lane: 2400 by 1350. Generated, with no faces and no marks. */
+export const teamShot = (team: string) => `/teams/${teams[team][0]}.jpg`;
+
 const light = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
   .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
 
