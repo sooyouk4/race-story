@@ -24,7 +24,7 @@ export const story: Story = {
   },
   sky: { pic: pic("sky", "The Yas Marina circuit in Abu Dhabi at dusk from above, beside the sea and a harbour", { halves: true }), frame: { center: [-65.4, 594.5], width: 2912.3, turn: 90 } },
   blocks: [
-    { type: "sky", film: filmed("hero", "A dark blue car right behind an orange car at dusk, sparks between them, a harbour behind", { silent: true, focus: "65% 50%" }), title: "One pass to win", car: { code: "VER", at: [522, -535], text: "Lap 57 of 58" },
+    { type: "sky", film: filmed("hero", "A dark blue car passes an orange car while braking for a corner at dusk, a harbour behind", { silent: true, focus: "68% 50%" }), title: "One pass to win", car: { code: "VER", at: [522, -535], text: "Lap 57 of 58" },
       text: "Abu Dhabi, December 2026, the last race of the year. Max Verstappen takes the lead here, with one lap left to drive." },
     { type: "cast", people: [
       { code: "VER", number: "4", text: "Where he starts. The story follows him. Look for his name in this colour." },
@@ -47,7 +47,7 @@ export const story: Story = {
         [21, "Verstappen is back up to third."],
         [31.5, "Lap 32: second, nine seconds behind Piastri."],
       ] },
-    { type: "still", pic: filmed("pitstop", "A pit stop at night, seen over the shoulder of a mechanic: a wheel of a dark blue car is off", { silent: true, focus: "66% 50%" }), title: "Lap 34: second to eighth",
+    { type: "still", pic: filmed("pitstop", "A pit stop at night, seen over the shoulder of a mechanic: a wheel of a dark blue car is off", { silent: true, focus: "60% 50%" }), title: "Lap 34: second to eighth",
       text: "Both stop on the same lap: Verstappen for the second time, Piastri for the first. Verstappen comes back eighth, Piastri third. But Verstappen’s new tyres are the softer, faster kind." },
     { type: "sky", show: "gap", place: true, len: 4.4, from: 35, to: 56, zoom: [1, 2.4], title: "{gap} metres behind",
       beats: [

@@ -6,7 +6,7 @@ import type { Frame, Pic, Story } from "@/lib/story";
 const at = (file: string) => `/races/2026-hungary/${file}`;
 const pic = (name: string, alt: string, more: Partial<Pic> = {}): Pic => ({ src: at(`shots/${name}.jpg`), alt, ...more });
 const filmed = (name: string, alt: string, more: Partial<Pic> = {}) => pic(name, alt, { film: at(`films/${name}`), ...more });
-const opening = pic("open", "Two orange cars, one close behind the other, seen over the heads of people on a grass bank", { focus: "70% 50%" });
+const opening = pic("open", "Two orange cars, one close behind the other, seen over the heads of people on a grass bank", { focus: "60% 50%" });
 
 /** The aerial was generated from a diagram drawn in this frame (design/shots/make_hungary_refs.py), so the cars land on its track.
  *  Turn 130 fits the Hungaroring best into 16:9; the centre keeps it left of the text. The race runs clockwise. */
@@ -26,7 +26,7 @@ export const story: Story = {
   },
   sky: { pic: pic("sky", "The Hungaroring from above, among dry grass hills and fields", { halves: true }), frame: { center: [90, 740], width: 2702.1, turn: 130 } },
   blocks: [
-    { type: "sky", film: filmed("hero", "An orange racing car alone in front, riding over a kerb in the heat, the others far behind", { silent: true, focus: "70% 50%" }), title: "From first to out", car: { code: "PIA", at: [-174, 228], text: "Piastri, first" },
+    { type: "sky", film: filmed("hero", "An orange racing car coming towards the camera in the heat, three cars close behind it", { silent: true, focus: "72% 50%" }), title: "From first to out", car: { code: "PIA", at: [-174, 228], text: "Piastri, first" },
       text: "Hungary, July 2026. Oscar Piastri takes the lead at this corner and leads 25 laps. Later a slower car hits him here, and then his car breaks down." },
     { type: "cast", people: [
       { code: "PIA", number: "3", text: "Where he starts. The story follows him. Look for his name in this colour." },
@@ -47,11 +47,11 @@ export const story: Story = {
         [32.6, "Lap 33: his second stop. He comes back fifth, 21 seconds behind."],
         [35.5, "Norris leads now. He has not made his second stop yet."],
       ] },
-    { type: "still", pic: pic("hit", "A dark blue and white car touches an orange car in a corner, smoke and small pieces in the air", { focus: "73% 50%" }), key: true, title: "Lap 38: hit by a slower car",
+    { type: "still", pic: pic("hit", "A dark blue and white car runs into the back of an orange car in a corner, smoke and small pieces in the air", { focus: "76% 50%" }), key: true, title: "Lap 38: hit by a slower car",
       text: "The second corner again, where he took the lead. Carlos Sainz is a whole lap behind, and drives into him. Piastri loses about three seconds. Sainz gets a penalty." },
     { type: "ask", pic: filmed("pitstop", "A pit crew in orange around an orange car, seen from above", { silent: true }), title: "Can he still win?",
       text: "Lap 40 of 70. Norris has made his second stop too, and comes back 2.1 seconds in front of Piastri. The hit cost about three.", yes: "Yes, he can", no: "No, it’s over" },
-    { type: "still", pic: filmed("stopped", "Through a wire fence: an orange car stopped on the grass beside the track, a marshal next to it", { silent: true, focus: "78% 50%" }), title: "Out on lap 56",
+    { type: "still", pic: filmed("stopped", "Through a wire fence: an orange car stopped on the grass beside the track, a marshal next to it", { silent: true, focus: "62% 50%" }), title: "Out on lap 56",
       text: "Norris pulls away. By lap 55 he is 12.8 seconds in front. Piastri is second when his car breaks down.",
       verdict: { yes: "You said he could still win. He was second when the car stopped.", no: "You said it was over. You were right." } },
     { type: "result", cars: 5, title: "Norris wins by 15.1 seconds", text: "Piastri is not among them. He stopped with 15 laps to go.", notes: [

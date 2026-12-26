@@ -18,14 +18,14 @@ export const story: Story = {
   share: { src: at("share.jpg"), alt: "A racing car far down a forest straight in low sun, with the words Nineteenth to first" },
   hero: "ANT", rival: "RUS", also: ["VER"],
   card: {
-    pic: pic("straight", "A racing car far down a forest straight in low sun", { focus: "86% 50%" }),
+    pic: pic("straight", "A racing car far down a forest straight in low sun", { focus: "68% 50%" }),
     title: "Nineteenth to first",
     text: "Kimi Antonelli started near the back and won. His teammate started on the front row in the same car.",
   },
   replay: { frame: circuit, pic: pic("monza-circuit", "The Monza circuit from above, set in the trees of the royal park") },
   sky: { pic: pic("sky", "The Monza circuit from above, set in the trees of the royal park", { halves: true }), frame: { center: [283, 853.2], width: 3724.4, turn: 90 } },
   blocks: [
-    { type: "sky", film: filmed("hero", "A silver and teal racing car alone on the last row of the grid, the other cars far ahead under the start lights", { silent: true, focus: "78% 50%" }), title: "19th to 1st", car: { code: "ANT", at: [-21, 12], text: "Antonelli, 19th" },
+    { type: "sky", film: filmed("hero", "A silver and teal racing car alone on the last row of the grid, the other cars far ahead under the start lights", { silent: true, focus: "66% 50%" }), title: "19th to 1st", car: { code: "ANT", at: [-21, 12], text: "Antonelli, 19th" },
       text: "Monza, Italy, September 2026. Kimi Antonelli starts near the back, with 18 cars in front of him and 53 laps to pass them." },
     { type: "cast", people: [
       { code: "ANT", number: "19", text: "Where he starts. The story follows him. Look for his name in this colour." },
@@ -60,7 +60,7 @@ export const story: Story = {
         [44, "Every lap, a little closer."],
         [47, "Russell can see him in his mirrors."],
       ] },
-    { type: "ask", pic: filmed("chase", "Car 63 with car 12 right behind it, from the side, trees and fence blurred by the speed", { focus: "46% 50%" }), title: "Can he pass Russell again?",
+    { type: "ask", pic: filmed("chase", "Car 63 with car 12 right behind it, coming over a kerb towards the camera, trees and a fence behind", { focus: "28% 50%" }), title: "Can he pass Russell again?",
       text: "Lap 49 of 53. Antonelli tries to pass Russell, but goes off the track and has to give the place back. Four laps left.", yes: "Yes, in four laps", no: "No, not any more" },
     { type: "duel", cut: 0, tries: [
       { clip: "straight", pic: pic("back-straight", "A straight through the forest from above", { halves: true }), zoom: 2.2, car: 110, end: 0.78, title: "26 km/h faster",

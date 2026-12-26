@@ -10,13 +10,13 @@ LEAD = {"straight", "onboard", "grid-restart", "chase", "finish", "pitstop", "op
 SOUND = {"straight": ("fuji-2007", 0.0), "onboard": ("melbourne-2012", 1.0), "grid-restart": ("melbourne-2012", 100.0),
          "chase": ("fuji-2007", 16.0), "finish": ("fuji-2007", 23.0), "open": ("fuji-2007", 16.0)}
 # The generated clips are all 5.2 s and drive too slowly. How many times faster each one plays: up to a second of the clip, then the next speed
-SPEED = {"2026-monza/onboard": [(9, 2)], "2026-monza/grid-restart": [(2, 1.4), (9, 2)], "2026-monza/pitstop": [(9, 1.3)], "2026-monza/finish": [(4.8, 2.4), (9, 1)],
-         "2026-hungary/open": [(9, 1.3)], "2026-hungary/hero": [(1.0, 1), (9, 0.7)], "2026-hungary/pitstop": [(9, 1.6)], "2026-hungary/finish": [(4.7, 2.4), (9, 1)],
-         "2026-las-vegas/safety-car": [(9, 1.5)], "2026-las-vegas/finish": [(9, 1.2)],
-         "2026-abu-dhabi/pitstop": [(9, 1.3)], "2026-abu-dhabi/finish": [(4, 2.4), (9, 1)]}
+SPEED = {"2026-monza/hero": [(2.2, 2.2), (9, 1)], "2026-monza/onboard": [(9, 2)], "2026-monza/grid-restart": [(2, 1.4), (9, 2)], "2026-monza/pitstop": [(9, 1.3)], "2026-monza/finish": [(4.8, 2.4), (9, 1)],
+         "2026-hungary/open": [(9, 1.3)], "2026-hungary/hero": [(9, 0.6)], "2026-hungary/pitstop": [(9, 1.6)], "2026-hungary/finish": [(4.7, 2.4), (9, 1)],
+         "2026-las-vegas/hero": [(9, 0.65)], "2026-las-vegas/safety-car": [(9, 1.5)], "2026-las-vegas/finish": [(9, 0.8)],
+         "2026-abu-dhabi/hero": [(9, 1)], "2026-abu-dhabi/pitstop": [(9, 1.3)], "2026-abu-dhabi/finish": [(4, 2.4), (9, 1)]}
 # Clips that are only good up to a second: after it the Las Vegas one brings a car with lettering, the others show an empty road
-CUT = {"2026-las-vegas/open": 3.0, "2026-las-vegas/finish": 4.2, "2026-hungary/open": 4.2, "2026-abu-dhabi/open": 3.2,
-       "2026-monza/hero": 3.3, "2026-hungary/hero": 1.9, "2026-las-vegas/hero": 3.0, "2026-abu-dhabi/hero": 2.7}
+CUT = {"2026-las-vegas/open": 3.4, "2026-las-vegas/finish": 2.2, "2026-hungary/open": 4.2, "2026-abu-dhabi/open": 2.2,
+       "2026-monza/hero": 4.8, "2026-monza/chase": 3.0, "2026-hungary/hero": 1.35, "2026-las-vegas/hero": 1.45, "2026-abu-dhabi/hero": 2.9}
 LONG = 5.2
 def faster(parts, LONG=LONG):
     """The filter that plays a clip at those speeds, with every frame kept, and how long it then is."""

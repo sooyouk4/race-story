@@ -8,7 +8,7 @@ import data from "./race.json";
 const at = (file: string) => `/races/2026-las-vegas/${file}`;
 const pic = (name: string, alt: string, more: Partial<Pic> = {}): Pic => ({ src: at(`shots/${name}.jpg`), alt, ...more });
 const filmed = (name: string, alt: string, more: Partial<Pic> = {}) => pic(name, alt, { film: at(`films/${name}`), ...more });
-const opening = pic("open", "A line of cars on a city street at night, seen from a balcony, a dark blue one in front", { focus: "60% 50%" });
+const opening = pic("open", "A line of cars on a city street at night, seen from a balcony, a dark blue one in front", { focus: "80% 50%" });
 
 export const story: Story = {
   replay: { frame: fitFrame(data.track.outline as [number, number][]) },
@@ -24,7 +24,7 @@ export const story: Story = {
   },
   sky: { pic: pic("sky", "Las Vegas at night from above, the race track running through its lit streets", { halves: true }), frame: { center: [-373.1, 1125], width: 3440, turn: 90 } },
   blocks: [
-    { type: "sky", show: "overtakes", film: filmed("hero", "Four racing cars side by side on a city street at night, sparks flying under them", { silent: true }), title: "352 overtakes",
+    { type: "sky", show: "overtakes", film: filmed("hero", "Five racing cars two and three abreast on a city street at night, seen through a fence", { silent: true, focus: "62% 50%" }), title: "352 overtakes",
       text: "Las Vegas, November 2026. No Formula 1 race has ever had more. Every streak of light on the road is one of them." },
     { type: "sky", show: "overtakes", len: 2.6, from: 0, to: 1, zoom: [1, 1.8], look: [150, -60], title: "{count} in the first lap",
       text: "Most of them in the first corners, before the cars have spread out." },
@@ -63,7 +63,7 @@ export const story: Story = {
         [35.99, "Russell, twice in two laps."],
         [37.1, "Lap 38. He has lost first place 11 times, and taken it back 11 times."],
       ] },
-    { type: "ask", pic: filmed("open", "A line of cars on a city street at night, seen from a balcony, a dark blue one in front", { focus: "60% 50%" }), title: "How many more times?",
+    { type: "ask", pic: filmed("open", "A line of cars on a city street at night, seen from a balcony, a dark blue one in front", { focus: "80% 50%" }), title: "How many more times?",
       text: "Twelve laps left. Verstappen is first, and Kimi Antonelli is right behind him. How many more times will he lose first place?", yes: "Twice at most", no: "More than twice" },
     { type: "still", high: true, pic: filmed("finish", "A dark blue car crosses the finish line at night, an orange car behind it"), title: "Five times in nine laps",
       text: "Antonelli takes first place from him five times, and each time Verstappen takes it back. Verstappen crosses the line first.",
